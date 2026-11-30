@@ -624,10 +624,11 @@ const LS_TALLY_QUEUE='mg_tally_queue_'+CONTRACTOR_SLUG; /* per-cell offline queu
 const LS_TALLY_DEAD='mg_tally_dead_'+CONTRACTOR_SLUG; /* v4.6.3g — quarantined cells (permanent rejection). Replayed once on boot in case the server-side blocker (e.g. missing kind constraint) was since fixed. */
 const LS_TALLY_META_QUEUE='mg_tally_meta_queue_'+CONTRACTOR_SLUG; /* v4.6.4 — offline/failed mob metadata (type/desc) updates to existing count cells; flushed alongside the tally queue. */
 const ROLE_TIMEOUT_HOURS=12; /* auto-reset after 12h inactivity */
-const APP_VERSION='v4.6.73v';
+const APP_VERSION='v4.6.73w';
 /* v4.6.73r (18 Nov 2026): HOME SCREEN KNOWS ALL MY RECORDS. Craig (Knights) is three crew records on one phone; 'My jobs' only matched the one his phone picked, so Deltroit was missing. My jobs and My tallies now count every record that shares my phone number (same rule as broadcasts since 72m). Chat identity, Viewed markers and pay unchanged. */
 /* v4.6.73q (16 Nov 2026): 'Also works as' is a one-line picker - rows only for people with a second role, '+ Add a second role' opens Who / Also as. No change to data, save or pay. */
 /* v4.6.73p (16 Nov 2026): ONE PERSON, SEVERAL ROLES ON A JOB. Jamie (CJ) shears and pens the same day. crewDetails[id].extraRoles (optional) + 'Also works as' in Edit Job. The board, shed grid, ganger pick, summary and the shed-runs pay loop read any of the person's roles; shed runs are paid as the person's shed role (primary when it is one, else the first extra). pieceIds unchanged in effect (counts already paid to whoever has them). Stand fee stays primary-role only. Without extraRoles nothing changes: replay harness 0 pay differences across every job in the database. */
+/* v4.6.73w (30 Nov 2026): BOOK PHOTO CAMERA BUTTON. Android's file picker opened the gallery with no camera; now 'Take photo' (capture=environment) opens the camera on Android and iOS, 'Choose from gallery' picks an existing photo. Same compress + upload path. */
 /* v4.6.73v (30 Nov 2026): Back on New Job / Edit Job asks 'Leave without saving?' first; Cancel puts the history entry back. */
 /* v4.6.73u (30 Nov 2026): PHONE BACK BUTTON. Every open layer (job, schedule, new/edit job, database, SMS, broadcast, job card, job PIN) mirrors into browser history; the phone's Back closes the top layer instead of leaving the app. In-app closes pop their own entry. History depth is the count of open layers, nothing else is stored, nothing is saved differently. */
 /* v4.6.73t (28 Nov 2026): COOK TALLIES FOR LEADS. The Cook row's Day/Meals buttons were admin-only since v4.6.19a; leads set shed runs, which is the same class of pay item, so leads can now set the cook's day and meals too (Tete, Bonafide). */
@@ -5191,7 +5192,9 @@ function BookPhotoPanel({job,viewDate,role,dayRuns,shearers,onApply}){
   },[job.id,viewDate,canSee]);
   if(!canSee)return null;
   const NOSIG="No signal \u2014 hold the phone, take it when you've got bars.";
+  const camRef=useRef(null); /* v4.6.73w */
   const doPick=()=>{if(!navigator.onLine){setMsg(NOSIG);return;}fileRef.current&&fileRef.current.click();};
+  const doCam=()=>{if(!navigator.onLine){setMsg(NOSIG);return;}camRef.current&&camRef.current.click();};
   const onFile=async ev=>{
     const file=ev.target.files&&ev.target.files[0];
     ev.target.value='';
@@ -5274,7 +5277,9 @@ function BookPhotoPanel({job,viewDate,role,dayRuns,shearers,onApply}){
     !rec&&!busy&&e('div',{style:{color:'var(--muted)',fontSize:13,margin:'6px 0'}},canTake?'Add the tally book at knock-off \u2014 camera or gallery, one photo per day.':'No book photo for this day yet.'),
     busy&&e('div',{style:{color:'var(--muted)',fontSize:13,margin:'6px 0'}},'Uploading\u2026'),
     msg&&e('div',{style:{color:'var(--amber)',fontSize:13,margin:'6px 0',fontWeight:700}},msg),
-    canTake&&e('button',{className:'btn-g',style:{width:'100%',marginTop:6},disabled:busy,onClick:doPick},rec?'Replace photo':'📷 Add book photo'),
+    canTake&&e('div',{style:{display:'flex',gap:6,marginTop:6}},
+      e('button',{className:'btn-g',style:{flex:1},disabled:busy,onClick:doCam},rec?'📷 Re-take photo':'📷 Take photo of the book'),
+      e('button',{className:'btn-g',style:{flex:1,opacity:.85},disabled:busy,onClick:doPick},'🖼 From gallery')),
     canRead&&!prop&&e('button',{className:'btn-g',style:{width:'100%',marginTop:6},disabled:reading||busy,onClick:doRead},reading?'Reading the page…':'🔍 Read this page onto the board'),
     applied>0&&!prop&&e('div',{style:{color:'var(--green)',fontSize:13,margin:'6px 0',fontWeight:700}},applied+' cells applied from the book. Check the board above.'),
     reviewSheet,
@@ -5282,7 +5287,8 @@ function BookPhotoPanel({job,viewDate,role,dayRuns,shearers,onApply}){
        a photo already taken on the phone could not be used. Dropping the
        attribute lets the OS offer camera OR gallery; taking one there and then
        still works exactly as before. */
-    canTake&&e('input',{type:'file',accept:'image/*',style:{display:'none'},ref:fileRef,onChange:onFile})
+    canTake&&e('input',{type:'file',accept:'image/*',style:{display:'none'},ref:fileRef,onChange:onFile}),
+    canTake&&e('input',{type:'file',accept:'image/*',capture:'environment',style:{display:'none'},ref:camRef,onChange:onFile})
   );
 }
 /* ════════════════════════
