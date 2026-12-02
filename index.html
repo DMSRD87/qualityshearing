@@ -624,10 +624,11 @@ const LS_TALLY_QUEUE='mg_tally_queue_'+CONTRACTOR_SLUG; /* per-cell offline queu
 const LS_TALLY_DEAD='mg_tally_dead_'+CONTRACTOR_SLUG; /* v4.6.3g — quarantined cells (permanent rejection). Replayed once on boot in case the server-side blocker (e.g. missing kind constraint) was since fixed. */
 const LS_TALLY_META_QUEUE='mg_tally_meta_queue_'+CONTRACTOR_SLUG; /* v4.6.4 — offline/failed mob metadata (type/desc) updates to existing count cells; flushed alongside the tally queue. */
 const ROLE_TIMEOUT_HOURS=12; /* auto-reset after 12h inactivity */
-const APP_VERSION='v4.6.73w';
+const APP_VERSION='v4.6.73x';
 /* v4.6.73r (18 Nov 2026): HOME SCREEN KNOWS ALL MY RECORDS. Craig (Knights) is three crew records on one phone; 'My jobs' only matched the one his phone picked, so Deltroit was missing. My jobs and My tallies now count every record that shares my phone number (same rule as broadcasts since 72m). Chat identity, Viewed markers and pay unchanged. */
 /* v4.6.73q (16 Nov 2026): 'Also works as' is a one-line picker - rows only for people with a second role, '+ Add a second role' opens Who / Also as. No change to data, save or pay. */
 /* v4.6.73p (16 Nov 2026): ONE PERSON, SEVERAL ROLES ON A JOB. Jamie (CJ) shears and pens the same day. crewDetails[id].extraRoles (optional) + 'Also works as' in Edit Job. The board, shed grid, ganger pick, summary and the shed-runs pay loop read any of the person's roles; shed runs are paid as the person's shed role (primary when it is one, else the first extra). pieceIds unchanged in effect (counts already paid to whoever has them). Stand fee stays primary-role only. Without extraRoles nothing changes: replay harness 0 pay differences across every job in the database. */
+/* v4.6.73x (3 Dec 2026): ERROR BOUNDARY + RENDER/JS ERROR LOGGING TO save_failures (reason render_error / js_error), settings load timeout (8s, logged), and a 'still loading settings' gate on the Lead button so a device that has never cached app_settings is not dropped onto the shared 6-digit Lead PIN. Trigger: Heinrich lead got a blank screen after Lead+PIN on a phone timing out every load. No pay change. */
 /* v4.6.73w (30 Nov 2026): BOOK PHOTO CAMERA BUTTON. Android's file picker opened the gallery with no camera; now 'Take photo' (capture=environment) opens the camera on Android and iOS, 'Choose from gallery' picks an existing photo. Same compress + upload path. */
 /* v4.6.73v (30 Nov 2026): Back on New Job / Edit Job asks 'Leave without saving?' first; Cancel puts the history entry back. */
 /* v4.6.73u (30 Nov 2026): PHONE BACK BUTTON. Every open layer (job, schedule, new/edit job, database, SMS, broadcast, job card, job PIN) mirrors into browser history; the phone's Back closes the top layer instead of leaving the app. In-app closes pop their own entry. History depth is the count of open layers, nothing else is stored, nothing is saved differently. */
@@ -4671,14 +4672,19 @@ let _accessLoaded=false;
    the dashboard Settings tab becomes the UI in a later build). Field-level seed layer for
    new jobs: contractor default -> last-used sticky -> hardcoded. Cached to localStorage so
    offline job creation keeps the last-known defaults. Missing column/row degrades silently. */
+let _settingsLoaded=false; /* v4.6.73x - true once app_settings has been read from the server this boot */
 async function loadDefaultRates(){
   try{
-    const result=await sb.from('contractor_settings').select('default_rates,app_settings').eq('contractor_slug',CONTRACTOR_SLUG).maybeSingle();
+    /* v4.6.73x - 8s cap + logged. This call had no timeout and swallowed every error, so a
+       device on a bad link could run for days on whatever app_settings it cached last
+       (or none), and nothing in the log said so. */
+    const result=await withTimeout(sb.from('contractor_settings').select('default_rates,app_settings').eq('contractor_slug',CONTRACTOR_SLUG).maybeSingle(),8000,'settings_load_timeout');
     if(result&&!result.error&&result.data){
       if(result.data.default_rates&&typeof result.data.default_rates==='object')lsSet(LS_DEFAULT_RATES,result.data.default_rates);
       if(result.data.app_settings&&typeof result.data.app_settings==='object')lsSet(LS_APP_SETTINGS,result.data.app_settings); /* v4.6.11b */
+      _settingsLoaded=true;
     }
-  }catch(e){}
+  }catch(e){logSaveFailure(e&&e.message==='settings_load_timeout'?'timeout':'error','settings_load',(e&&e.message)||'settings_load_error');}
 }
 
 async function loadAccessHash(){
@@ -5005,11 +5011,23 @@ function TopBar({role,setRole,onBack,backLabel,onSchedule}){
   const leadIds=leadCrewIds();
   const leadCandidates=(CREW||[]).filter(c=>leadIds.has(c.id)&&c.pin);
   const perPersonLead=designatedLeadsOn()&&leadCandidates.length>0;
+  const [settingsWait,setSettingsWait]=useState(false); /* v4.6.73x */
   const requestRole=rv=>{
-    if(rv==='shed_lead'&&role!=='shed_lead'&&role!=='admin'&&perPersonLead){
+    /* v4.6.73x - a device that has NEVER cached app_settings and has not loaded them this
+       boot cannot know whether this contractor runs designated leads. Falling through to
+       the shared 6-digit Lead PIN there is wrong for a designated-leads contractor (they
+       may never have set one). Say so and retry, rather than guess. */
+    if(rv==='shed_lead'&&role!=='shed_lead'&&role!=='admin'&&!_settingsLoaded&&!lsGet(LS_APP_SETTINGS)){
+      setSettingsWait(true);loadDefaultRates().then(()=>{if(_settingsLoaded)setSettingsWait(false);});return;
+    }
+    /* v4.6.73x - evaluate at TAP time, not render time: settings can land between the
+       render that drew this bar and the tap (found by the errbound e2e - the stale closure
+       dropped a designated lead onto the shared 6-digit pad). */
+    const _lids=leadCrewIds();const _ppl=designatedLeadsOn()&&(CREW||[]).some(c=>_lids.has(c.id)&&c.pin);
+    if(rv==='shed_lead'&&role!=='shed_lead'&&role!=='admin'&&_ppl){
       /* If this device is already bound to someone who is a designated lead, skip the
          picker and go straight to their PIN — one tap, one number, same as the shed. */
-      const bound=(CREW||[]).find(c=>c.id===(lsGet(LS_MY_ID)||null)&&leadIds.has(c.id)&&c.pin);
+      const bound=(CREW||[]).find(c=>c.id===(lsGet(LS_MY_ID)||null)&&_lids.has(c.id)&&c.pin); /* v4.6.73x fresh */
       setLeadPick(bound||null);setShowPin('leadPerson');
     }
     else if(rv==='shed_lead'&&role!=='shed_lead'&&role!=='admin')setShowPin('lead');
@@ -5075,6 +5093,15 @@ function TopBar({role,setRole,onBack,backLabel,onSchedule}){
           !farmerPick&&e('button',{className:'pin-change-btn',onClick:()=>setFarmerBrowse(true)},
             'Lost your PIN? Find your farm')
         )
+      )
+    ),
+    settingsWait&&e('div',{className:'pin-modal'},
+      e('div',{className:'pin-modal-box'},
+        e('div',{style:{fontFamily:'var(--h)',fontSize:18,fontWeight:800,marginBottom:4}},'Still loading'),
+        e('div',{style:{color:'var(--muted)',fontSize:13,marginBottom:12}},'Waiting on '+CONTRACTOR_NAME+"'s settings. Check your signal, then try again."),
+        e('div',{style:{display:'flex',gap:8}},
+          e('button',{className:'pin-change-btn',style:{flex:1},onClick:()=>setSettingsWait(false)},'Cancel'),
+          e('button',{style:{flex:1,padding:'10px',borderRadius:10,border:'none',background:'var(--amber)',color:'#000',fontWeight:800,cursor:'pointer'},onClick:()=>{loadDefaultRates().then(()=>{if(_settingsLoaded){setSettingsWait(false);requestRole('shed_lead');}});}},'Try again'))
       )
     ),
     /* v4.6.13 - DESIGNATED LEAD GATE. Tara unlocks with her own 4-digit crew PIN, the
@@ -11506,7 +11533,38 @@ function App(){
     )
   );
 }
-ReactDOM.createRoot(document.getElementById('root')).render(e(App));
+/* v4.6.73x - ERROR BOUNDARY. A throw while drawing used to leave a white screen and no
+   log row. Now: the error goes to save_failures (reason render_error: message, top of the
+   stack, screen/role from localStorage) and the user gets a Reload button. Reload does a
+   plain location.reload(); nothing in localStorage is cleared, so queued saves survive. */
+const _errSeen={n:0};
+function _logClientError(reason,err,extra){
+  try{
+    if(_errSeen.n>=5)return; _errSeen.n++;
+    const msg=(err&&(err.message||String(err)))||'unknown';
+    const stack=(err&&err.stack?String(err.stack).split('\n').slice(0,4).join(' | '):'');
+    const ctx='role='+(lsGet(LS_ROLE)||'')+';lead='+(lsGet(LS_LEAD_ID)||'')+';my='+(lsGet(LS_MY_ID)||'')+';online='+navigator.onLine;
+    logSaveFailure(reason,null,msg+' @ '+(extra||'')+' ; '+ctx+' ; '+stack);
+  }catch(e2){}
+}
+class ErrorBoundary extends React.Component{
+  constructor(p){super(p);this.state={err:null};}
+  static getDerivedStateFromError(err){return {err};}
+  componentDidCatch(err,info){_logClientError('render_error',err,(info&&info.componentStack?String(info.componentStack).split('\n').filter(Boolean).slice(0,3).join('>'):''));}
+  render(){
+    if(!this.state.err)return this.props.children;
+    return e('div',{style:{minHeight:'100vh',display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',padding:24,textAlign:'center',background:'var(--bg,#0f1115)',color:'var(--text,#e6e6e6)',fontFamily:'system-ui,sans-serif'}},
+      e('div',{style:{fontSize:40,marginBottom:8}},'\u26A0\uFE0F'),
+      e('div',{style:{fontSize:20,fontWeight:800,marginBottom:6}},'Something went wrong'),
+      e('div',{style:{fontSize:14,opacity:.7,marginBottom:18,maxWidth:320}},'Your tallies are safe. Reload the app and try again. If it keeps happening, tell '+CONTRACTOR_NAME+' what you tapped.'),
+      e('button',{onClick:()=>{try{window.location.reload();}catch(e2){}},style:{padding:'12px 28px',borderRadius:10,border:'none',background:'#c2410c',color:'#fff',fontWeight:800,fontSize:16,cursor:'pointer'}},'Reload'),
+      e('div',{style:{fontSize:11,opacity:.4,marginTop:16}},APP_VERSION+' \u00B7 '+String((this.state.err&&this.state.err.message)||'').slice(0,80))
+    );
+  }
+}
+window.addEventListener('error',ev=>{_logClientError('js_error',ev&&ev.error?ev.error:(ev&&ev.message),(ev&&ev.filename?ev.filename.split('/').pop()+':'+ev.lineno:''));});
+window.addEventListener('unhandledrejection',ev=>{const r=ev&&ev.reason;const m=r&&(r.message||String(r))||'';if(/timeout/i.test(m))return;_logClientError('js_error',r,'unhandledrejection');});
+ReactDOM.createRoot(document.getElementById('root')).render(e(ErrorBoundary,null,e(App)));
 /* ── SERVICE WORKER REGISTRATION ── */
 if('serviceWorker' in navigator){
   window.addEventListener('load',()=>{
