@@ -624,10 +624,11 @@ const LS_TALLY_QUEUE='mg_tally_queue_'+CONTRACTOR_SLUG; /* per-cell offline queu
 const LS_TALLY_DEAD='mg_tally_dead_'+CONTRACTOR_SLUG; /* v4.6.3g — quarantined cells (permanent rejection). Replayed once on boot in case the server-side blocker (e.g. missing kind constraint) was since fixed. */
 const LS_TALLY_META_QUEUE='mg_tally_meta_queue_'+CONTRACTOR_SLUG; /* v4.6.4 — offline/failed mob metadata (type/desc) updates to existing count cells; flushed alongside the tally queue. */
 const ROLE_TIMEOUT_HOURS=12; /* auto-reset after 12h inactivity */
-const APP_VERSION='v4.6.73y';
+const APP_VERSION='v4.6.73z';
 /* v4.6.73r (18 Nov 2026): HOME SCREEN KNOWS ALL MY RECORDS. Craig (Knights) is three crew records on one phone; 'My jobs' only matched the one his phone picked, so Deltroit was missing. My jobs and My tallies now count every record that shares my phone number (same rule as broadcasts since 72m). Chat identity, Viewed markers and pay unchanged. */
 /* v4.6.73q (16 Nov 2026): 'Also works as' is a one-line picker - rows only for people with a second role, '+ Add a second role' opens Who / Also as. No change to data, save or pay. */
 /* v4.6.73p (16 Nov 2026): ONE PERSON, SEVERAL ROLES ON A JOB. Jamie (CJ) shears and pens the same day. crewDetails[id].extraRoles (optional) + 'Also works as' in Edit Job. The board, shed grid, ganger pick, summary and the shed-runs pay loop read any of the person's roles; shed runs are paid as the person's shed role (primary when it is one, else the first extra). pieceIds unchanged in effect (counts already paid to whoever has them). Stand fee stays primary-role only. Without extraRoles nothing changes: replay harness 0 pay differences across every job in the database. */
+/* v4.6.73z (3 Dec 2026): READ THE BOOK v2 - the check sheet has a column strip (run / mob / type per page column, proposed from the shed staff run count, written headings and marks; never from number size); Apply builds missing runs and mobs then writes counts through writeTallyCell. SEND JOB CARDS - each farm contact has its own Send row. No pay change. */
 /* v4.6.73y (3 Dec 2026): MERGED CREW RECORDS. A crew record with data.mergedInto=<id> is a tombstone from the duplicate-record merge: hidden from every list and picker, and any id still pointing at it (job.crew, job.leadId, this device's bound identity) resolves to the surviving record at load. No pay change. */
 /* v4.6.73x (3 Dec 2026): ERROR BOUNDARY + RENDER/JS ERROR LOGGING TO save_failures (reason render_error / js_error), settings load timeout (8s, logged), and a 'still loading settings' gate on the Lead button so a device that has never cached app_settings is not dropped onto the shared 6-digit Lead PIN. Trigger: Heinrich lead got a blank screen after Lead+PIN on a phone timing out every load. No pay change. */
 /* v4.6.73w (30 Nov 2026): BOOK PHOTO CAMERA BUTTON. Android's file picker opened the gallery with no camera; now 'Take photo' (capture=environment) opens the camera on Android and iOS, 'Choose from gallery' picks an existing photo. Same compress + upload path. */
@@ -5214,7 +5215,7 @@ async function compressPhoto(file,maxDim,quality){
     return blob;
   }finally{URL.revokeObjectURL(url);}
 }
-function BookPhotoPanel({job,viewDate,role,dayRuns,shearers,onApply}){
+function BookPhotoPanel({job,viewDate,role,dayRuns,shearers,onApply,onApplyBook,staff}){
   const canSee=role==='admin'||role==='shed_lead'||role==='farmer';
   const canTake=role==='admin'||role==='shed_lead';
   const [rec,setRec]=useState(null);
@@ -5224,7 +5225,8 @@ function BookPhotoPanel({job,viewDate,role,dayRuns,shearers,onApply}){
   const [edits,setEdits]=useState({});   /* cellKey -> {value,use} */
   const [assign,setAssign]=useState({}); /* unmatched row index -> crewId */
   const [applied,setApplied]=useState(0);
-  useEffect(()=>{setProp(null);setEdits({});setAssign({});setApplied(0);},[job.id,viewDate]);
+  const [cols,setCols]=useState(null);   /* v4.6.73z - v2 column mapping: [{col,heading,mark,run,mob,type,desc,reason,ask}] */
+  useEffect(()=>{setProp(null);setEdits({});setAssign({});setApplied(0);setCols(null);},[job.id,viewDate]);
   const [busy,setBusy]=useState(false);
   const [msg,setMsg]=useState('');
   const fileRef=useRef();
@@ -5266,17 +5268,19 @@ function BookPhotoPanel({job,viewDate,role,dayRuns,shearers,onApply}){
   const pubUrl=rec?sb.storage.from('book-photos').getPublicUrl(rec.path).data.publicUrl+'?t='+encodeURIComponent(rec.taken_at):null;
   /* ── v4.6.73s READ THE BOOK ─────────────────────────────────────────────
      Proposal only. The broker never writes; Apply goes through onApply (= setMobCnt). */
-  const canRead=canTake&&!!onApply&&!!rec&&(dayRuns||[]).length>0;
+  const canRead=canTake&&!!onApply&&!!rec&&((dayRuns||[]).length>0||!!onApplyBook); /* v4.6.73z - v2 can build the day's runs from the page */
   const boardVal=(runId,mobId,cid)=>{const r=(dayRuns||[]).find(x=>x.id===runId);const m=r?mobsOf(r).find(x=>x.id===mobId):null;return m&&m.counts?(m.counts[cid]||0):0;};
   const ck=c=>c.crewId+'|'+c.runId+'|'+c.mobId;
   const doRead=async()=>{
     if(!navigator.onLine){setMsg(NOSIG);return;}
-    setReading(true);setMsg('');setProp(null);setEdits({});setAssign({});setApplied(0);
+    setReading(true);setMsg('');setProp(null);setEdits({});setAssign({});setApplied(0);setCols(null);
     try{
       const j=await xeroFetch('/api/book/read',{timeoutMs:70000,body:{jobId:job.id,date:viewDate,
+        v:onApplyBook?2:1,jobType:job.type||'',staff:(staff||[]).map(x=>({id:x.id,name:x.name,role:x.role||''})),
         shearers:(shearers||[]).map(x=>({id:x.id,name:x.name})),
         runs:(dayRuns||[]).map(r=>({id:r.id,mobs:mobsOf(r).map(m=>({id:m.id,type:m.type,desc:m.desc||''}))}))}});
       if(!j||!j.ok)throw new Error((j&&j.error)||'The reader did not answer.');
+      if(j.v===2&&onApplyBook){initV2(j);setReading(false);return;}
       const ed={};(j.cells||[]).forEach(c=>{const b=boardVal(c.runId,c.mobId,c.crewId);ed[ck(c)]={value:c.value,use:!(b>0&&b!==c.value)};});
       setEdits(ed);setProp(j);
     }catch(err){setMsg(err.code==='no_photo'?'No photo for this day yet.':err.code==='photo_big'?err.message:('Could not read the page — '+(err.message||'try again with signal.')));}
@@ -5289,9 +5293,84 @@ function BookPhotoPanel({job,viewDate,role,dayRuns,shearers,onApply}){
     (prop.unmatched||[]).forEach((u,i)=>{const cid=assign[i];if(!cid)return;(u.cells||[]).forEach(cell=>{const run=(dayRuns||[]).find(r=>r.id===((prop.ctx&&prop.ctx.runs||[]).find(x=>x.index===Number(cell.run))||{}).id);if(!run)return;const nums=(cell.numbers||[]).map(Number).filter(x=>x>=0);if(!nums.length)return;const mobs=mobsOf(run);if(mobs.length===1||nums.length===1){onApply(run.id,mobs[0].id,cid,nums.reduce((a,b)=>a+b,0));n++;}else nums.forEach((v,k)=>{const m=mobs[Math.min(k,mobs.length-1)];onApply(run.id,m.id,cid,v);n++;});});});
     setApplied(n);setProp(null);
   };
+  /* ── v4.6.73z READ THE BOOK v2 - the page as written, one question per column ─────────
+     Nothing goes on the board for a column until it has a run, a mob and a type. Type is the
+     written heading or the job type - never guessed from the size of the numbers. */
+  const jt=(job.type==='Crutching'?'Crutching':'Shearing');
+  const numsOf=v=>String(v==null?'':v).split(/\D+/).filter(Boolean).map(Number);
+  function initV2(j){
+    setCols((j.columns||[]).map(c=>({col:c.col,heading:c.heading||'',mark:c.mark||'',run:c.run?String(c.run):'',mob:c.run?(c.mobId||'new'):'',type:c.type||jt,typeFrom:c.typeFrom||'job',desc:c.desc||'',reason:c.reason||'',ask:!!c.ask})));
+    const ed={};(j.rows||[]).forEach((r,i)=>(r.cells||[]).forEach(c=>{const nums=(c.numbers||[]).map(Number).filter(x=>x>=0);if(!nums.length)return;ed[i+'|'+c.col]={value:nums.join('/'),flag:(Number(c.confidence)<0.8)||nums.length>1};}));
+    setEdits(ed);setProp(j);
+  }
+  const colRun=c=>{const n=Number(c.run);return n>=1?((dayRuns||[])[n-1]||null):null;};
+  const colReady=c=>Number(c.run)>=1&&!!c.mob&&!!c.type;
+  const setCol=(col,patch)=>setCols(cs=>cs.map(c=>{if(c.col!==col)return c;const n={...c,...patch,ask:false};
+    if('run' in patch){const run=(dayRuns||[])[Number(patch.run)-1];const taken=cs.filter(x=>x.col!==col&&String(x.run)===String(patch.run)).map(x=>x.mob);const free=run?mobsOf(run).find(m=>taken.indexOf(m.id)<0):null;n.mob=patch.run?(free?free.id:'new'):'';if(free)n.type=free.type;}
+    if('mob' in patch&&patch.mob&&patch.mob!=='new'){const run=colRun(n);const m=run?mobsOf(run).find(x=>x.id===patch.mob):null;if(m)n.type=m.type;}
+    return n;}));
+  const dupCols=(()=>{const seen={},d=[];(cols||[]).forEach(c=>{if(!colReady(c)||c.mob==='new')return;const k=c.run+'|'+c.mob;if(seen[k])d.push([seen[k],c.col]);else seen[k]=c.col;});return d;})();
+  const rowCrew=(r,i)=>r.crewId||assign[i]||'';
+  const cellBoard=(c,cid)=>{const run=colRun(c);if(!run||!c.mob||c.mob==='new')return 0;const m=mobsOf(run).find(x=>x.id===c.mob);return m&&m.counts?(m.counts[cid]||0):0;};
+  const cellSum=ed=>numsOf(ed.value).reduce((a,x)=>a+x,0);
+  const cellUse=(c,cid,ed)=>{if(!colReady(c)||!cid)return false;if(typeof ed.use==='boolean')return ed.use;const b=cellBoard(c,cid);return !(b>0&&b!==cellSum(ed));};
+  const applyV2=()=>{
+    if(!prop||!cols||!onApplyBook||dupCols.length)return;
+    const ready=cols.filter(colReady);const cells=[];
+    (prop.rows||[]).forEach((r,i)=>{const cid=rowCrew(r,i);if(!cid)return;ready.forEach(c=>{const ed=edits[i+'|'+c.col];if(!ed||!cellUse(c,cid,ed))return;const nums=numsOf(ed.value);if(!nums.length)return;cells.push({col:c.col,crewId:cid,nums});});});
+    if(!cells.length){setMsg('Nothing ticked to apply.');return;}
+    const n=onApplyBook(ready.map(c=>({col:c.col,run:Number(c.run),mob:c.mob,type:c.type,desc:c.desc})),cells);
+    setApplied(n||cells.length);setProp(null);setCols(null);
+  };
+  const maxRun=cols?Math.max((dayRuns||[]).length,Number(prop&&prop.staffRuns)||0,cols.length):0;
+  const mobLbl=m=>m.type+(m.desc?' \u2013 '+m.desc:'');
+  const selSt={fontSize:13,padding:'4px 6px',borderRadius:6,minHeight:32};
+  const nReady=(cols||[]).filter(colReady).length;
+  const reviewSheet2=prop&&cols&&e('div',{'data-booksheet':'2',style:{marginTop:10,border:'1px solid var(--border)',borderRadius:10,padding:10,background:'var(--card)'}},
+    e('div',{style:{fontWeight:800,marginBottom:4}},'From the book \u2014 set the columns, check, then apply'),
+    e('div',{style:{fontSize:12,color:'var(--muted)',marginBottom:8}},'Each column on the page needs a run, a mob and a type before its numbers can go on the board. Mobs and runs that are not on the board yet are added when you apply. \u26A0 = the reader was not sure, look at the photo.'),
+    cols.length===0&&e('div',{style:{color:'var(--amber)',fontWeight:700,fontSize:13,marginBottom:6}},'The reader could not find a tally table on this photo. Take it again: one page, the right way up, filling the frame.'),
+    cols.map(c=>{const run=colRun(c);const existing=c.mob&&c.mob!=='new';
+      return e('div',{key:c.col,'data-bookcol':c.col,style:{border:'1px solid '+(colReady(c)?'var(--border)':'var(--amber)'),borderRadius:8,padding:'6px 8px',marginBottom:6}},
+        e('div',{style:{display:'flex',gap:6,alignItems:'center',flexWrap:'wrap'}},
+          e('span',{style:{fontWeight:800,fontSize:13,minWidth:74}},'Column '+c.col+(c.mark?' '+c.mark:'')+(c.heading?' \u201C'+c.heading+'\u201D':'')),
+          e('select',{'aria-label':'Run for column '+c.col,style:selSt,value:String(c.run||''),onChange:ev=>setCol(c.col,{run:ev.target.value})},
+            e('option',{value:''},'Run?'),Array.from({length:maxRun},(_,i)=>e('option',{key:i+1,value:String(i+1)},'Run '+(i+1)))),
+          e('select',{'aria-label':'Mob for column '+c.col,style:selSt,value:c.mob||'',disabled:!c.run,onChange:ev=>setCol(c.col,{mob:ev.target.value})},
+            e('option',{value:''},'Mob?'),(run?mobsOf(run):[]).map(m=>e('option',{key:m.id,value:m.id},mobLbl(m))),e('option',{value:'new'},'New mob')),
+          e('select',{'aria-label':'Type for column '+c.col,style:selSt,value:c.type,disabled:!!existing,onChange:ev=>setCol(c.col,{type:ev.target.value,typeFrom:'lead'})},
+            e('option',{value:'Shearing'},'Shearing'),e('option',{value:'Crutching'},'Crutching')),
+          c.mob==='new'&&e('input',{type:'text','aria-label':'Mob description for column '+c.col,className:'fi',placeholder:'mob description',value:c.desc,onChange:ev=>setCol(c.col,{desc:ev.target.value}),style:{flex:1,minWidth:110,fontSize:13,padding:'4px 8px'}})),
+        (c.reason||c.ask)&&e('div',{style:{fontSize:11,color:c.ask?'var(--amber)':'var(--muted)',marginTop:3,fontWeight:c.ask?700:400}},(c.ask?'\u26A0 ':'')+(c.reason||'Set the run for this column.')),
+        c.mob==='new'&&c.typeFrom==='job'&&e('div',{style:{fontSize:11,color:'var(--muted)',marginTop:2}},'Type follows the job ('+jt+'). Change it if this mob was '+(jt==='Shearing'?'crutched':'shorn')+'.'));
+    }),
+    dupCols.length>0&&e('div',{style:{color:'var(--amber)',fontWeight:700,fontSize:12,marginBottom:6}},'Columns '+dupCols[0][0]+' and '+dupCols[0][1]+' point at the same mob. Give one of them its own mob.'),
+    (prop.rows||[]).map((r,i)=>{const cid=rowCrew(r,i);
+      return e('div',{key:i,style:{marginBottom:8}},
+        e('div',{style:{display:'flex',alignItems:'center',gap:6,fontWeight:700,fontSize:13,marginBottom:3}},
+          r.crewId?r.name:[e('span',{key:'n'},(r.nameOnPage||'?')+' \u2014 not matched:'),
+            e('select',{key:'s','aria-label':'Who is '+(r.nameOnPage||'this row'),style:selSt,value:assign[i]||'',onChange:ev=>setAssign(p=>({...p,[i]:ev.target.value}))},
+              e('option',{value:''},'skip'),(shearers||[]).filter(x=>!(prop.rows||[]).some((rr,ii)=>ii!==i&&rowCrew(rr,ii)===x.id)).map(x=>e('option',{key:x.id,value:x.id},x.name)))],
+          r.rowTotal!=null&&e('span',{style:{marginLeft:'auto',fontWeight:400,fontSize:11,color:'var(--muted)'}},'book total '+r.rowTotal)),
+        e('div',{style:{display:'flex',flexWrap:'wrap',gap:6}},
+          cols.map(c=>{const k=i+'|'+c.col;const ed=edits[k];if(!ed)return null;const ready=colReady(c)&&!!cid;const use=cellUse(c,cid,ed);const b=cid?cellBoard(c,cid):0;const diff=b>0&&b!==cellSum(ed);
+            return e('label',{key:k,style:{display:'flex',alignItems:'center',gap:4,border:'1px solid '+(use?'var(--green)':'var(--border)'),borderRadius:8,padding:'4px 6px',fontSize:12,opacity:ready?1:.55,background:use?'rgba(46,125,79,.08)':'transparent'}},
+              e('input',{type:'checkbox',checked:!!use,disabled:!ready,onChange:ev=>setEdits(p=>({...p,[k]:{...(p[k]||{}),use:ev.target.checked}}))}),
+              e('span',{style:{color:'var(--muted)'}},colReady(c)?('R'+c.run+(c.mark?' '+c.mark:'')):('Col '+c.col)),
+              e('input',{type:'text',inputMode:'numeric','aria-label':(r.name||r.nameOnPage||'row')+' column '+c.col,value:ed.value==null?'':ed.value,onChange:ev=>setEdits(p=>({...p,[k]:{...(p[k]||{}),value:ev.target.value.replace(/[^0-9\/]/g,'')}})),style:{width:String(ed.value||'').length>4?68:44,textAlign:'center',fontWeight:700}}),
+              ed.flag&&e('span',{title:'unsure',style:{color:'var(--amber)',fontWeight:800}},'\u26A0'),
+              diff&&e('span',{style:{color:'var(--muted)'}},'board '+b));
+          })));
+    }),
+    (prop.staff||[]).length>0&&e('div',{style:{marginTop:6,fontSize:12,color:'var(--muted)'}},'Shed staff on the page: '+(prop.staff||[]).map(x=>x.name+' '+x.value).join(' \u00B7 ')+'. Not applied yet \u2014 enter shed runs on the board as usual.'),
+    (prop.warnings||[]).length>0&&e('div',{style:{marginTop:6,fontSize:12,color:'var(--muted)'}},(prop.warnings||[]).map((w,i)=>e('div',{key:i},'\u2022 '+w))),
+    e('div',{style:{display:'flex',gap:8,marginTop:10}},
+      e('button',{className:'btn-g',style:{flex:1,opacity:(nReady&&!dupCols.length)?1:.5},disabled:!nReady||dupCols.length>0,onClick:applyV2},nReady<cols.length?('Apply '+nReady+' of '+cols.length+' columns'):'Apply ticked to the board'),
+      e('button',{className:'btn-g',style:{flex:1,opacity:.8},onClick:()=>{setProp(null);setCols(null);}},'Discard')),
+    prop.meta&&e('div',{style:{fontSize:11,color:'var(--dim)',marginTop:6,textAlign:'right'}},'Read in '+Math.round((prop.meta.ms||0)/1000)+'s'));
   const byShearer=prop?(prop.cells||[]).reduce((a,c)=>{(a[c.crewId]=a[c.crewId]||{name:c.name,cells:[]}).cells.push(c);return a;},{}):{};
   const runLbl=(c)=>'R'+c.runIndex+((prop&&prop.ctx&&prop.ctx.runs||[]).some(r=>r.index===c.runIndex&&r.mobs.length>1)?' '+(c.mobDesc||'').slice(0,10):'');
-  const reviewSheet=prop&&e('div',{style:{marginTop:10,border:'1px solid var(--border)',borderRadius:10,padding:10,background:'var(--card)'}},
+  const reviewSheet=prop&&!cols&&e('div',{style:{marginTop:10,border:'1px solid var(--border)',borderRadius:10,padding:10,background:'var(--card)'}},
     e('div',{style:{fontWeight:800,marginBottom:4}},'From the book — check, then apply'),
     e('div',{style:{fontSize:12,color:'var(--muted)',marginBottom:8}},'Ticked cells go on the board. Where the board already has a different number it is left unticked — tap to use the book’s number instead. ⚠ = the reader was not sure, look at the photo.'),
     Object.keys(byShearer).map(cid=>e('div',{key:cid,style:{marginBottom:8}},
@@ -5331,6 +5410,7 @@ function BookPhotoPanel({job,viewDate,role,dayRuns,shearers,onApply}){
     canRead&&!prop&&e('button',{className:'btn-g',style:{width:'100%',marginTop:6},disabled:reading||busy,onClick:doRead},reading?'Reading the page…':'🔍 Read this page onto the board'),
     applied>0&&!prop&&e('div',{style:{color:'var(--green)',fontSize:13,margin:'6px 0',fontWeight:700}},applied+' cells applied from the book. Check the board above.'),
     reviewSheet,
+    reviewSheet2,
     /* v4.6.51 — `capture:'environment'` forced the camera and hid the gallery, so
        a photo already taken on the phone could not be used. Dropping the
        attribute lets the OS offer camera OR gallery; taking one there and then
@@ -5555,6 +5635,35 @@ const flushMobDesc=(mid,v)=>{
     const _run=(dayRuns||[]).find(r=>r.id===rid);
     const _mob=_run?mobsOf(_run).find(m=>m.id===mid):null;
     writeTallyCell({jobId:job.id,kind:'count',runId:rid,mobId:mid,crewId:cid,date:viewDate,value:val,mobType:_mob?_mob.type:null,mobDesc:_mob?(_mob.desc||''):null});
+  };
+  /* v4.6.73z - READ THE BOOK v2 apply. cols: [{col,run,mob:'new'|id,type,desc}] ; cells: [{col,crewId,nums[]}].
+     Builds any missing runs/mobs the lead confirmed in ONE state update, then writes every count
+     through writeTallyCell with its mob type/desc - the same path as a typed cell. A cell with two
+     numbers (120/35) is split across the run's mobs only when that column is the run's only column
+     and the run has more than one mob; otherwise it is summed. Returns the number of cells written. */
+  const applyBook=(cols,cells)=>{
+    const base=(dayRuns||[]).map(r=>({...r,mobs:mobsOf(r).map(m=>({...m,counts:{...(m.counts||{})}}))}));
+    const t=Date.now();let seq=0;const jt=(job.type==='Crutching'?'Crutching':'Shearing');
+    const tgt={},perRun={},made={};
+    (cols||[]).slice().sort((a,b)=>a.col-b.col).forEach(c=>{
+      const ri=Number(c.run);if(!(ri>=1)||ri>12)return;
+      while(base.length<ri){seq++;const id='r'+(t+seq);made[id]=1;base.push({id,mobs:[]});}
+      const run=base[ri-1];
+      let mob=(c.mob&&c.mob!=='new')?run.mobs.find(m=>m.id===c.mob):null;
+      if(!mob){seq++;mob={id:'m'+(t+seq),type:(c.type==='Crutching'||c.type==='Shearing')?c.type:jt,desc:String(c.desc||'').slice(0,60),counts:{}};run.mobs.push(mob);}
+      tgt[c.col]={run,mob};(perRun[run.id]=perRun[run.id]||[]).push(c.col);
+    });
+    base.forEach(r=>{if(made[r.id]&&!r.mobs.length){seq++;r.mobs.push({id:'m'+(t+seq),type:jt,desc:'',counts:{}});}});
+    const writes=[];
+    (cells||[]).forEach(c=>{const g=tgt[c.col];if(!g||!c.crewId)return;const nums=(c.nums||[]).map(Number).filter(n=>n>=0);if(!nums.length)return;
+      const mobs=g.run.mobs;
+      if(nums.length>1&&perRun[g.run.id].length===1&&mobs.length>1){const by={};nums.forEach((v,k)=>{const m=mobs[Math.min(k,mobs.length-1)];by[m.id]={mob:m,v:(by[m.id]?by[m.id].v:0)+v};});Object.keys(by).forEach(id=>writes.push({run:g.run,mob:by[id].mob,cid:c.crewId,v:by[id].v}));}
+      else writes.push({run:g.run,mob:g.mob,cid:c.crewId,v:nums.reduce((a,b)=>a+b,0)});});
+    if(!writes.length)return 0;
+    writes.forEach(w=>{w.mob.counts[w.cid]=w.v;});
+    setRuns(()=>base);
+    writes.forEach(w=>writeTallyCell({jobId:job.id,kind:'count',runId:w.run.id,mobId:w.mob.id,crewId:w.cid,date:viewDate,value:w.v,mobType:w.mob.type,mobDesc:w.mob.desc||''}));
+    return writes.length;
   };
   const setShed=(cid,v)=>{
     const val=Math.max(0,v);
@@ -6173,7 +6282,8 @@ const flushMobDesc=(mid,v)=>{
           catch(e){return '';}
         })():''))
     ),
-    e(BookPhotoPanel,{job,viewDate,role,dayRuns,shearers:orderedShearers.map(id=>({id,name:(gc(id)||{}).name||id})),onApply:canEdit?setMobCnt:null}), /* v4.6.11; v4.6.73s read */
+    e(BookPhotoPanel,{job,viewDate,role,dayRuns,shearers:orderedShearers.map(id=>({id,name:(gc(id)||{}).name||id})),onApply:canEdit?setMobCnt:null,
+      onApplyBook:canEdit?applyBook:null,staff:(job.crew||[]).filter(id=>orderedShearers.indexOf(id)<0).map(id=>({id,name:(gc(id)||{}).name||id,role:getJobRole(job,id)||''}))}), /* v4.6.11; v4.6.73s read; v4.6.73z v2 */
     e('div',{style:{height:20}})
   );
 }
@@ -8116,11 +8226,11 @@ function CrewSMSRow({id,c,views,status,onPreview,job,farmList,crewList,appUrl}){
    crew. Viewed receipt keyed on the synthetic 'farmer.'+farmId identity the
    farmer SMS link already carries (4.6.11c). Send needs farmerName+farmerPhone
    — the tickbox fields below (or Edit Farm) supply them. */
-function FarmerSMSRow({job,views,onPreview,farmList,appUrl,farmerName,farmerPhone}){
+function FarmerSMSRow({job,views,onPreview,farmList,appUrl,farmerName,farmerPhone,only,second}){
   const [fSending,setFSending]=useState(false);
   const [fSent,setFSent]=useState(false);
   const farmerId='farmer.'+job.farmId;
-  const viewedAt=views[farmerId];
+  const viewedAt=second?null:views[farmerId]; /* v4.6.73z - both contacts share one farm link, so the receipt shows on the first row only */
   const ready=!!farmerPhone; /* v4.6.11f: phone-only - requiring a name too hid Preview/Send entirely on a phone-but-no-name farm record (field case 15 Jul) */
   const sendOne=async()=>{
     if(!ready)return;
@@ -8130,14 +8240,15 @@ function FarmerSMSRow({job,views,onPreview,farmList,appUrl,farmerName,farmerPhon
          see the same view, so each card is identical bar the greeting. */
       const farm=(farmList||[]).find(f=>f.id===job.farmId);
       const contacts=farmerContacts(farm);
-      const list=contacts.length?contacts:[{name:farmerName||'there',phone:farmerPhone}];
+      /* v4.6.73z - each contact has its own row and its own Send; `only` = this row's contact */
+      const list=only?[only]:(contacts.length?contacts:[{name:farmerName||'there',phone:farmerPhone}]);
       const messages=list.map(fc=>({to:fc.phone,
         body:buildFarmerSMS(job,fc.name||'there',fc.phone,farmList,appUrl)}));
       await fetch('/api/send-sms',{method:'POST',headers:{'Content-Type':'application/json','x-mygang-slug':CONTRACTOR_SLUG},
         body:JSON.stringify({messages})});
       /* v4.6.58 — recorded verbatim. */
       logJobEvent(job&&job.id,'farmer_sms_sent',
-        'To '+list.map(fc=>fc.name).join(' and ')+'\n'+messages[0].body);
+        'To '+list.map(fc=>fc.name||'Farmer').join(' and ')+'\n'+messages[0].body);
       setFSent(true);
     }catch(e){
       logJobEvent(job&&job.id,'farmer_sms_failed','NOT SENT \u00b7 '+((e&&e.message)||'no connection'));
@@ -8149,7 +8260,7 @@ function FarmerSMSRow({job,views,onPreview,farmList,appUrl,farmerName,farmerPhon
       e('div',{style:{width:40,height:40,borderRadius:'50%',background:'#5c2018',color:'#f5c518',display:'flex',alignItems:'center',justifyContent:'center',fontFamily:'var(--h)',fontSize:'15px',fontWeight:'700',flexShrink:0}},'F'),
       e('div',null,
         e('div',{className:'sms-name'},'🌾 '+(farmerName||'Farmer')),
-        e('div',{className:'sms-role'},'Farmer (grower)'),
+        e('div',{className:'sms-role'},second?'Second contact':'Farmer (grower)'),
         e('div',{className:'sms-ph'},farmerPhone||e('span',{style:{color:'var(--red)'}},'No number — add below')),
         viewedAt&&e('div',{style:{fontSize:11,color:'var(--green)',fontWeight:700,marginTop:2}},'👁 Viewed '+fmtViewed(viewedAt))
       )
@@ -8242,7 +8353,10 @@ function SMSModal({job,onClose,onPreview,farmList,crewList}){
           return e(CrewSMSRow,{key:id,id,c,views,status,onPreview,job,farmList,crewList,appUrl});
         }),
         /* v4.6.11e — farmer send row (individual send/re-send without re-texting crew) */
-        job.farmId&&e(FarmerSMSRow,{job,views,onPreview,farmList,appUrl,farmerName,farmerPhone})
+        job.farmId&&e(FarmerSMSRow,{key:'farmer1',job,views,onPreview,farmList,appUrl,farmerName,farmerPhone,only:farmerPhone?{name:farmerName,phone:farmerPhone}:null}),
+        /* v4.6.73z - the farm's second contact gets its own row, so they can be texted on their own */
+        job.farmId&&(()=>{const k=p=>String(p||'').replace(/\s+/g,'');const f2=farmerContacts((farmList||[]).find(f=>f.id===job.farmId)).filter(c=>k(c.phone)!==k(farmerPhone))[0];
+          return f2?e(FarmerSMSRow,{key:'farmer2',job,views,onPreview,farmList,appUrl,farmerName:f2.name,farmerPhone:f2.phone,only:f2,second:true}):null;})()
       ),
       status==='sending'&&e('div',{className:'sent-state'},
         e('div',{style:{fontSize:40,marginBottom:8}},'📤'),
