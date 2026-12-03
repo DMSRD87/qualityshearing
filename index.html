@@ -583,6 +583,64 @@ textarea.fi{resize:none;line-height:1.5}
 
 /* v4.6.72a: lift the home-board buttons clear of the add-to-home-screen bar */
 body.a2hs-on .fab-stack{bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}
+/* v5.0.0 home (only under .h5 / .h5c, which exist only when app_settings.ui5 is on) */
+body.h5-on{background:#0E1422}
+.h5 .topbar{height:56px;background:#0A0F1A;padding:0 16px}
+.h5 .logo{font-size:26px;font-weight:700;color:#F08A24;letter-spacing:0}
+.h5 .logo em{color:#C5CDDD;opacity:1;font-weight:700}
+.h5 .topbar button[title="Lock"]{display:none}
+.h5 .role-toggle{background:#171F30;border:0;border-radius:10px;padding:2px;overflow:visible}
+.h5 .rt-btn{height:44px;padding:0 10px;font-size:12px;letter-spacing:.04em;color:#9BA7BE;border-radius:8px}
+.h5 .rt-btn.active{background:#F08A24;color:#14100A;padding:0 12px}
+.h5 .rt-ic{display:none}
+@media(max-width:359px){.h5 .topbar{padding:0 10px}.h5 .rt-btn{padding:0 7px;font-size:11px}.h5 .rt-btn.active{padding:0 8px}.h5 .logo{font-size:22px}}
+.h5c{--bg:#0E1422;--card:#171F30;--card2:#1E2738;--border:#2A3347;--border2:#1E2738;--text:#F2F5FA;--muted:#9BA7BE;--dim:#9BA7BE;--amber:#F08A24;--red:#F58A88;--green:#4FDCAB;--blue:#8FB8FF;background:#0E1422;color:#F2F5FA;font-family:var(--b);height:calc(100dvh - 56px);overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+.h5c.notabs{padding-bottom:32px}
+body.a2hs-on .h5c{padding-bottom:calc(176px + env(safe-area-inset-bottom,0px))}
+.h5c button{font-family:inherit}
+.h5-col{max-width:640px;margin:0 auto}
+.h5-pad{padding:0 16px;display:flex;flex-direction:column;gap:12px}
+.h5-greet{display:grid}
+.h5-greet-txt{grid-area:1 / 1;padding:22px 20px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.h5-hello{font-family:var(--h);font-weight:700;font-size:34px;line-height:1.05;color:#F2F5FA}
+.h5-date{font-size:14px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.h5-link{background:none;border:0;color:#F5A54E;font-size:14px;font-weight:600;text-decoration:underline;cursor:pointer;min-height:44px;padding:0 6px;margin:-12px 0}
+.h5-box{background:#171F30;border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.h5-lbl{font-size:12px;font-weight:600;letter-spacing:.06em;color:#9BA7BE;text-transform:uppercase}
+.h5-primary{height:48px;border:0;border-radius:12px;background:#F08A24;color:#14100A;font-size:16px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;width:100%}
+.h5-card{background:#171F30;border-radius:16px;border-left:4px solid #3A465E;padding:16px;display:flex;flex-direction:column;gap:10px;cursor:pointer;text-align:left;color:#F2F5FA}
+.h5-card:focus-visible,.h5-tab:focus-visible,.h5-row:focus-visible,.h5-primary:focus-visible,.h5-archive:focus-visible{outline:2px solid #F5A54E;outline-offset:2px}
+.h5-card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.h5-card-name{font-family:var(--h);font-weight:700;font-size:26px;line-height:1.1;overflow-wrap:anywhere}
+.h5-card-num{font-size:13px;color:#9BA7BE}
+.h5-chip{font-size:12px;font-weight:600;border-radius:99px;padding:5px 10px;white-space:nowrap;flex-shrink:0}
+.h5-wb{margin-left:8px;background:#F0625F;color:#14100A;border-radius:99px;font-family:var(--b);font-size:11px;font-weight:600;padding:2px 7px;vertical-align:middle;white-space:nowrap}
+.h5-card-meta{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:14px;color:#C5CDDD}
+.h5-type{border:1px solid #3A465E;border-radius:6px;padding:3px 8px;font-weight:600}
+.h5-card-prog{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.h5-pct{font-family:var(--h);font-weight:700;font-size:34px;line-height:1}
+.h5-bar{height:8px;border-radius:99px;background:#2A3347;overflow:hidden}
+.h5-bar>div{height:8px;border-radius:99px;max-width:100%}
+.h5-over{background:#33191C;border-radius:10px;padding:10px 12px;font-size:14px;font-weight:500;color:#F9B4B2;display:flex;gap:8px;align-items:center}
+.h5-archive{min-height:68px;border:1.5px dashed #3A465E;border-radius:16px;background:none;color:#F2F5FA;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;cursor:pointer;width:100%}
+.h5-count{font-family:var(--h);font-weight:700;font-size:24px;background:#171F30;border-radius:10px;padding:6px 12px}
+.h5-row{min-height:56px;border:0;border-radius:14px;background:#171F30;color:#F2F5FA;font-size:16px;font-weight:500;text-align:left;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;width:100%}
+.h5-row-sub{display:block;font-size:13px;font-weight:400;color:#9BA7BE;margin-top:2px}
+.h5-row-val{font-size:14px;color:#9BA7BE;text-align:right}
+.h5-h1{font-family:var(--h);font-weight:700;font-size:30px;color:#F2F5FA}
+.h5-search{width:100%;height:44px;padding:0 12px;border:1px solid #2A3347;border-radius:12px;font-size:16px;background:#171F30;color:#F2F5FA;outline:none;font-family:var(--b)}
+.h5-search::placeholder{color:#9BA7BE}
+.h5-search:focus{border-color:#F5A54E}
+.h5-sort{min-height:44px;padding:0 12px;border-radius:10px;border:1px solid #3A465E;background:none;color:#C5CDDD;font-weight:600;font-size:13px;cursor:pointer}
+.h5-sort.on{background:#F08A24;border-color:#F08A24;color:#14100A}
+.h5-legend{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;font-size:12px;color:#9BA7BE}
+.h5-legend span{display:flex;align-items:center;gap:6px}
+.h5-legend i{width:8px;height:8px;border-radius:99px;display:inline-block}
+.h5-ver{text-align:center;font-size:11px;color:#9BA7BE;font-family:var(--m);letter-spacing:.5px;padding-top:4px}
+.h5-tabs{position:fixed;left:0;right:0;bottom:0;z-index:60;height:calc(68px + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);background:#0A0F1A;border-top:1px solid #1E2738;display:flex;justify-content:center}
+.h5-tab{flex:1;max-width:150px;min-width:0;background:none;border:0;color:#9BA7BE;font-family:var(--b);font-size:12px;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer}
+.h5-tab.on{color:#F08A24}
+.h5-dot{grid-area:1 / 1;justify-self:end;width:9px;height:9px;border-radius:99px;background:#F0625F;margin:-2px -4px 0 0}
 </style>
 </head>
 <body>
@@ -624,10 +682,12 @@ const LS_TALLY_QUEUE='mg_tally_queue_'+CONTRACTOR_SLUG; /* per-cell offline queu
 const LS_TALLY_DEAD='mg_tally_dead_'+CONTRACTOR_SLUG; /* v4.6.3g — quarantined cells (permanent rejection). Replayed once on boot in case the server-side blocker (e.g. missing kind constraint) was since fixed. */
 const LS_TALLY_META_QUEUE='mg_tally_meta_queue_'+CONTRACTOR_SLUG; /* v4.6.4 — offline/failed mob metadata (type/desc) updates to existing count cells; flushed alongside the tally queue. */
 const ROLE_TIMEOUT_HOURS=12; /* auto-reset after 12h inactivity */
-const APP_VERSION='v4.6.75a';
+const APP_VERSION='v5.0.0';
 /* v4.6.73r (18 Nov 2026): HOME SCREEN KNOWS ALL MY RECORDS. Craig (Knights) is three crew records on one phone; 'My jobs' only matched the one his phone picked, so Deltroit was missing. My jobs and My tallies now count every record that shares my phone number (same rule as broadcasts since 72m). Chat identity, Viewed markers and pay unchanged. */
 /* v4.6.73q (16 Nov 2026): 'Also works as' is a one-line picker - rows only for people with a second role, '+ Add a second role' opens Who / Also as. No change to data, save or pay. */
 /* v4.6.73p (16 Nov 2026): ONE PERSON, SEVERAL ROLES ON A JOB. Jamie (CJ) shears and pens the same day. crewDetails[id].extraRoles (optional) + 'Also works as' in Edit Job. The board, shed grid, ganger pick, summary and the shed-runs pay loop read any of the person's roles; shed runs are paid as the person's shed role (primary when it is one, else the first extra). pieceIds unchanged in effect (counts already paid to whoever has them). Stand fee stays primary-role only. Without extraRoles nothing changes: replay harness 0 pay differences across every job in the database. */
+/* v5.0.0 (3 Dec 2026): THE 5.0 HOME SCREEN, behind contractor_settings.app_settings.ui5 (off = the 75b home, untouched). Greeting by name over a dawn/day/night scene, a one-line Today card, one primary action, colour-coded job cards (In progress / Complete / Over-run), dashed Archive card, bottom tab bar (admin: Jobs, Chat, Pay Week, Stats, More; lead and crew: My jobs, My tallies, Chat). Tabs open the existing screens. Farmer screen unchanged. No pay, save, tally, Xero or database change. */
+/* v4.6.75b (3 Dec 2026): SMS HONESTY - every text sender now reads the server's reply through one helper (smsPost). The single job card, the farmer text and the PIN text used to show Sent/Texted when the text was refused; Broadcast and Send Job Cards showed done on a server error and never showed the per-recipient reason. A failed text now says why on screen and is logged as failed. */
 /* v4.6.75a (3 Dec 2026): HOTFIX - changing role (View <-> Lead/Admin/Farmer) with the Tallies tab open crashed the screen. BookPhotoPanel had a hook (the camera input ref, v4.6.73w) after its early return, so the hook count changed with the role (React #310/#300). The ref now sits above the early return. This, not slow settings, was the blank screen after Lead + PIN. */
 /* v4.6.73z (3 Dec 2026): READ THE BOOK v2 - the check sheet has a column strip (run / mob / type per page column, proposed from the shed staff run count, written headings and marks; never from number size); Apply builds missing runs and mobs then writes counts through writeTallyCell. SEND JOB CARDS - each farm contact has its own Send row. No pay change. */
 /* v4.6.73y (3 Dec 2026): MERGED CREW RECORDS. A crew record with data.mergedInto=<id> is a tombstone from the duplicate-record merge: hidden from every list and picker, and any id still pointing at it (job.crew, job.leadId, this device's bound identity) resolves to the surviving record at load. No pay change. */
@@ -4414,15 +4474,16 @@ function CrewPinRow({c,onSave}){
      stable across renders. */
   const [confirmRegen,setConfirmRegen]=useState(false);
   const [smsState,setSmsState]=useState('');
+  const [smsWhyTxt,setSmsWhyTxt]=useState(''); /* v4.6.75b */
   const doRegen=()=>{onSave(Object.assign({},c,{pin:genCrewPin()}));setConfirmRegen(false);};
   const doText=async()=>{
     if(!c.phone||!c.pin)return;
     setSmsState('sending');
     try{
-      const r=await fetch('/api/send-sms',{method:'POST',headers:{'Content-Type':'application/json','x-mygang-slug':CONTRACTOR_SLUG},
-        body:JSON.stringify({messages:[{to:c.phone,body:'Your myGang PIN for '+CONTRACTOR_NAME+' is '+c.pin+'. You need it when picking your name in the app. Keep this message.'}]})});
-      setSmsState(r.ok?'sent':'failed');
-    }catch(e2){setSmsState('failed');}
+      /* v4.6.75b - read the reply: a refused text is HTTP 200 with failed:1 */
+      const r=await smsPost([{to:c.phone,body:'Your myGang PIN for '+CONTRACTOR_NAME+' is '+c.pin+'. You need it when picking your name in the app. Keep this message.'}]);
+      setSmsState(r.ok?'sent':'failed');setSmsWhyTxt(r.ok?'':r.why);
+    }catch(e2){setSmsState('failed');setSmsWhyTxt('No connection. Not sent.');}
   };
   if(!crewPinsEnabled())return null;
   return e('div',{style:{display:'flex',alignItems:'center',gap:8,marginTop:6,flexWrap:'wrap'}},
@@ -4436,7 +4497,8 @@ function CrewPinRow({c,onSave}){
       :e('button',{onClick:()=>setConfirmRegen(true),style:{background:'var(--card2)',border:'1px solid var(--border)',borderRadius:6,padding:'3px 8px',color:'var(--muted)',fontWeight:700,fontSize:11,cursor:'pointer'}},'\u21bb New'),
     c.phone&&c.pin&&e('button',{onClick:doText,disabled:smsState==='sending'||smsState==='sent',
       style:{background:smsState==='sent'?'rgba(34,197,94,.15)':'rgba(245,158,11,.15)',border:'1px solid '+(smsState==='sent'?'rgba(34,197,94,.3)':'rgba(245,158,11,.3)'),borderRadius:6,padding:'3px 8px',color:smsState==='sent'?'var(--green)':'var(--amber)',fontWeight:700,fontSize:11,cursor:'pointer'}},
-      smsState==='sent'?'\u2713 Texted':smsState==='sending'?'\u2026':smsState==='failed'?'Retry text':'\ud83d\udcf1 Text PIN')
+      smsState==='sent'?'\u2713 Texted':smsState==='sending'?'\u2026':smsState==='failed'?'Retry text':'\ud83d\udcf1 Text PIN'),
+    smsState==='failed'&&smsWhyTxt&&e('span',{'data-smserr':'pin',style:{fontSize:11,color:'var(--red)',flexBasis:'100%'}},smsWhyTxt)
   );
 }
 
@@ -7904,6 +7966,26 @@ function broadcastBodies(msg,jobName){
   if(smsSegments(ptr)>1)ptr=smsClean('New update in myGang Team chat - open the app. Do not reply.');
   return {full,chat,ptr};
 }
+/* v4.6.75b - ONE reading of the /api/send-sms reply for every sender.
+   ok = the server accepted the batch AND every text went. `why` is the server's own reason:
+   one sentence when every failure has the same cause (SMS limit, server error), else "number: reason | ...". */
+function smsWhy(data,res){
+  const rs=(data&&Array.isArray(data.results))?data.results:[];
+  const bad=rs.filter(r=>r&&r.ok===false&&r.error);
+  const uniq=Array.from(new Set(bad.map(r=>String(r.error))));
+  if(uniq.length===1)return uniq[0];
+  if(uniq.length>1)return bad.map(r=>(r.to||'?')+': '+r.error).join(' | ');
+  return String((data&&(data.detail||data.error))||(res&&!res.ok?'The server refused the send ('+res.status+').':''));
+}
+async function smsPost(messages){
+  const res=await fetch('/api/send-sms',{method:'POST',headers:{'Content-Type':'application/json','x-mygang-slug':CONTRACTOR_SLUG},body:JSON.stringify({messages})});
+  let data={};try{data=await res.json();}catch(e){data={};}
+  if(!data||typeof data!=='object')data={};
+  const sent=Number(data.sent)||0;
+  const failed=Math.max(Number(data.failed)||0,(res.ok&&sent>0)?0:messages.length-sent);
+  const ok=res.ok&&sent>0&&failed===0;
+  return {ok,sent,failed,results:Array.isArray(data.results)?data.results:[],why:ok?'':(smsWhy(data,res)||'Not sent.')};
+}
 function BroadcastModal({job,onClose,farmList,crewList,role}){
   const gcl=id=>crewList?crewList.find(c=>c.id===id):null;
   const farm=farmList?farmList.find(f=>f.id===job.farmId):null;
@@ -7911,6 +7993,7 @@ function BroadcastModal({job,onClose,farmList,crewList,role}){
   const [msg,setMsg]=useState('');
   const [status,setStatus]=useState('idle');
   const [sentCount,setSentCount]=useState(0);
+  const [failWhy,setFailWhy]=useState(''); /* v4.6.75b - why texts did not go */
   /* v4.6.16a - the farmer is NOT in job.crew, so broadcasts never reached him. Most
      updates are crew-only ("bring your own lunch"), so this is OFF by default and
      ticked deliberately for the ones he does need - wet sheep, start delayed. */
@@ -7953,8 +8036,7 @@ function BroadcastModal({job,onClose,farmList,crewList,role}){
     const messages=crewWithPhone.map(id=>{const c=gcl(id);return{to:c.phone,body};});
     if(alsoFarmer)fContacts.forEach(fc=>{if(!messages.some(m=>phoneKey(m.to)===phoneKey(fc.phone)))messages.push({to:fc.phone,body});}); /* v4.6.72m - a farmer who is also crew gets it once */
     try{
-      const res=await fetch('/api/send-sms',{method:'POST',headers:{'Content-Type':'application/json','x-mygang-slug':CONTRACTOR_SLUG},body:JSON.stringify({messages})});
-      const data=await res.json();
+      const _o=await smsPost(messages);const data={sent:_o.sent,failed:_o.failed};setFailWhy(_o.why); /* v4.6.75b - a server error now counts as failed, with its reason */
       setSentCount(data.sent||0);
       setStatus(data.failed>0?'partial':'done');
       /* v4.6.50 — a broadcast left no trace at all before this. */
@@ -7994,8 +8076,7 @@ function BroadcastModal({job,onClose,farmList,crewList,role}){
     const messages=crewWithPhone.map(id=>{const c=gcl(id);return{to:c.phone,body:_bodies.ptr};});
     if(alsoFarmer)fContacts.forEach(fc=>{const i=messages.findIndex(m=>phoneKey(m.to)===phoneKey(fc.phone));if(i>=0)messages[i]={to:fc.phone,body:_bodies.full};else messages.push({to:fc.phone,body:_bodies.full});}); /* v4.6.72m - a farmer who is also crew gets the full text once, not a pointer as well */
     try{
-      const res=await fetch('/api/send-sms',{method:'POST',headers:{'Content-Type':'application/json','x-mygang-slug':CONTRACTOR_SLUG},body:JSON.stringify({messages})});
-      const data=await res.json();
+      const _o=await smsPost(messages);const data={sent:_o.sent,failed:_o.failed};setFailWhy(_o.why); /* v4.6.75b - a server error now counts as failed, with its reason */
       setSentCount(data.sent||0);
       setStatus(data.failed>0?'partial':'done');
       logJobEvent(job&&job.id,'broadcast_sent','Posted to Team chat \u00b7 pointer text to '+messages.length+' \u00b7 delivered '+(data.sent||0)+(data.failed>0?' \u00b7 failed '+data.failed:'')+'\n'+String(_bodies.chat||''));
@@ -8085,7 +8166,8 @@ function BroadcastModal({job,onClose,farmList,crewList,role}){
       (status==='done'||status==='partial')&&e('div',{className:'sent-state'},
         e('div',{className:'sent-icon'},status==='done'?'✅':'⚠️'),
         e('div',{className:'sent-title',style:{color:status==='done'?'var(--green)':'var(--amber)'}},sentCount+' of '+crewWithPhone.length+' sent'),
-        e('div',{className:'sent-sub'},status==='done'?(mode==='chat'?'Posted to Team chat. Everyone with a phone has been told to open the app.':'All crew notified.'):(mode==='chat'?'The post is in Team chat; some texts failed — check crew phone numbers and signal.':'Some messages failed — check crew phone numbers.'))
+        e('div',{className:'sent-sub'},status==='done'?(mode==='chat'?'Posted to Team chat. Everyone with a phone has been told to open the app.':'All crew notified.'):(mode==='chat'?'The post is in Team chat; some texts failed — check crew phone numbers and signal.':'Some messages failed — check crew phone numbers.')),
+        status==='partial'&&failWhy&&e('div',{'data-smserr':'broadcast',style:{marginTop:10,fontSize:12,color:'var(--red)'}},failWhy)
       ),
       status==='error'&&e('div',{className:'sent-state'},
         e('div',{className:'sent-icon'},'❌'),
@@ -8184,20 +8266,22 @@ function fmtViewed(ts){
 function CrewSMSRow({id,c,views,status,onPreview,job,farmList,crewList,appUrl}){
   const [indivSending,setIndivSending]=useState(false);
   const [indivSent,setIndivSent]=useState(false);
+  const [indivErr,setIndivErr]=useState(''); /* v4.6.75b */
   const viewedAt=views[id];
   const sendOne=async()=>{
     if(!c.phone)return;
-    setIndivSending(true);
+    setIndivSending(true);setIndivErr('');
     try{
       /* v4.6.58 — build once, send it, and log exactly what was sent. */
       const cardBody=buildJobCardSMS(job,id,farmList,crewList,appUrl);
-      await fetch('/api/send-sms',{method:'POST',headers:{'Content-Type':'application/json','x-mygang-slug':CONTRACTOR_SLUG},
-        body:JSON.stringify({messages:[{to:c.phone,body:cardBody}]})});
-      logJobEvent(job&&job.id,'job_card_sent','To '+(c.name||id)+'\n'+cardBody);
-      setIndivSent(true);
+      /* v4.6.75b - the reply was never read: a refused card showed Sent and was logged as sent */
+      const o=await smsPost([{to:c.phone,body:cardBody}]);
+      if(o.ok){logJobEvent(job&&job.id,'job_card_sent','To '+(c.name||id)+'\n'+cardBody);setIndivSent(true);}
+      else{logJobEvent(job&&job.id,'job_card_failed','NOT SENT to '+(c.name||id)+' \u00b7 '+o.why);setIndivErr(o.why);}
     }catch(e){
       /* v4.6.60 — same: a card that did not go is recorded, not silent. */
       logJobEvent(job&&job.id,'job_card_failed','NOT SENT to '+(c.name||id)+' \u00b7 '+((e&&e.message)||'no connection'));
+      setIndivErr('No connection. Not sent.');
     }
     setIndivSending(false);
   };
@@ -8215,8 +8299,9 @@ function CrewSMSRow({id,c,views,status,onPreview,job,farmList,crewList,appUrl}){
       c.phone&&e('button',{className:'prev-btn',onClick:()=>onPreview(id)},'Preview'),
       c.phone&&e('button',{type:'button',onClick:sendOne,disabled:indivSending||indivSent,
         style:{fontSize:11,padding:'4px 10px',borderRadius:6,border:'none',cursor:'pointer',fontWeight:700,
-          background:indivSent?'var(--green)':indivSending?'var(--muted)':'var(--amber)',color:'#000'}},
-        indivSent?'✓ Sent':indivSending?'...':'Send'),
+          background:indivSent?'var(--green)':indivSending?'var(--muted)':indivErr?'var(--red)':'var(--amber)',color:indivErr&&!indivSending?'#fff':'#000'}},
+        indivSent?'✓ Sent':indivSending?'...':indivErr?'Retry':'Send'),
+      indivErr&&e('div',{'data-smserr':'card',style:{fontSize:10,color:'var(--red)',maxWidth:170,textAlign:'right',lineHeight:1.3}},indivErr),
       !viewedAt&&c.phone&&e('div',{style:{fontSize:10,color:'var(--muted)'}},status==='done'||status==='partial'?'Not opened':'')
     )
   );
@@ -8230,12 +8315,13 @@ function CrewSMSRow({id,c,views,status,onPreview,job,farmList,crewList,appUrl}){
 function FarmerSMSRow({job,views,onPreview,farmList,appUrl,farmerName,farmerPhone,only,second}){
   const [fSending,setFSending]=useState(false);
   const [fSent,setFSent]=useState(false);
+  const [fErr,setFErr]=useState(''); /* v4.6.75b */
   const farmerId='farmer.'+job.farmId;
   const viewedAt=second?null:views[farmerId]; /* v4.6.73z - both contacts share one farm link, so the receipt shows on the first row only */
   const ready=!!farmerPhone; /* v4.6.11f: phone-only - requiring a name too hid Preview/Send entirely on a phone-but-no-name farm record (field case 15 Jul) */
   const sendOne=async()=>{
     if(!ready)return;
-    setFSending(true);
+    setFSending(true);setFErr('');
     try{
       /* v4.6.67 — goes to every contact on the farm. They share the farm PIN and
          see the same view, so each card is identical bar the greeting. */
@@ -8245,14 +8331,20 @@ function FarmerSMSRow({job,views,onPreview,farmList,appUrl,farmerName,farmerPhon
       const list=only?[only]:(contacts.length?contacts:[{name:farmerName||'there',phone:farmerPhone}]);
       const messages=list.map(fc=>({to:fc.phone,
         body:buildFarmerSMS(job,fc.name||'there',fc.phone,farmList,appUrl)}));
-      await fetch('/api/send-sms',{method:'POST',headers:{'Content-Type':'application/json','x-mygang-slug':CONTRACTOR_SLUG},
-        body:JSON.stringify({messages})});
-      /* v4.6.58 — recorded verbatim. */
-      logJobEvent(job&&job.id,'farmer_sms_sent',
-        'To '+list.map(fc=>fc.name||'Farmer').join(' and ')+'\n'+messages[0].body);
-      setFSent(true);
+      /* v4.6.75b - the reply was never read: a refused farmer text showed Sent and was logged as sent */
+      const o=await smsPost(messages);
+      if(o.ok){
+        /* v4.6.58 — recorded verbatim. */
+        logJobEvent(job&&job.id,'farmer_sms_sent',
+          'To '+list.map(fc=>fc.name||'Farmer').join(' and ')+'\n'+messages[0].body);
+        setFSent(true);
+      }else{
+        const why=(o.sent>0?o.sent+' of '+messages.length+' sent. ':'')+o.why;
+        logJobEvent(job&&job.id,'farmer_sms_failed','NOT SENT \u00b7 '+why);setFErr(why);
+      }
     }catch(e){
       logJobEvent(job&&job.id,'farmer_sms_failed','NOT SENT \u00b7 '+((e&&e.message)||'no connection'));
+      setFErr('No connection. Not sent.');
     }
     setFSending(false);
   };
@@ -8270,8 +8362,9 @@ function FarmerSMSRow({job,views,onPreview,farmList,appUrl,farmerName,farmerPhon
       ready&&e('button',{className:'prev-btn',onClick:()=>onPreview(farmerId)},'Preview'),
       ready&&e('button',{type:'button',onClick:sendOne,disabled:fSending||fSent,
         style:{fontSize:11,padding:'4px 10px',borderRadius:6,border:'none',cursor:'pointer',fontWeight:700,
-          background:fSent?'var(--green)':fSending?'var(--muted)':'var(--amber)',color:'#000'}},
-        fSent?'✓ Sent':fSending?'...':'Send'),
+          background:fSent?'var(--green)':fSending?'var(--muted)':fErr?'var(--red)':'var(--amber)',color:fErr&&!fSending?'#fff':'#000'}},
+        fSent?'✓ Sent':fSending?'...':fErr?'Retry':'Send'),
+      fErr&&e('div',{'data-smserr':'farmer',style:{fontSize:10,color:'var(--red)',maxWidth:170,textAlign:'right',lineHeight:1.3}},fErr),
       !viewedAt&&ready&&e('div',{style:{fontSize:10,color:'var(--muted)'}},'')
     )
   );
@@ -8288,6 +8381,7 @@ function SMSModal({job,onClose,onPreview,farmList,crewList}){
   const [status,setStatus]=useState('idle'); /* idle | sending | done | error */
   const [results,setResults]=useState([]);
   const [sentCount,setSentCount]=useState(0);
+  const [failWhy,setFailWhy]=useState(''); /* v4.6.75b - why texts did not go */
   const [views,setViews]=useState({});
 
   useEffect(()=>{
@@ -8320,15 +8414,11 @@ function SMSModal({job,onClose,onPreview,farmList,crewList}){
     if(messages.length===0){setStatus('error');return;}
 
     try{
-      const res=await fetch('/api/send-sms',{
-        method:'POST',
-        headers:{'Content-Type':'application/json','x-mygang-slug':CONTRACTOR_SLUG},
-        body:JSON.stringify({messages}),
-      });
-      const data=await res.json();
-      setSentCount(data.sent||0);
-      setResults(data.results||[]);
-      setStatus(data.failed>0?'partial':'done');
+      const _o=await smsPost(messages); /* v4.6.75b */
+      setSentCount(_o.sent);
+      setResults(_o.results);
+      setFailWhy(_o.why);
+      setStatus(_o.failed>0?'partial':'done');
     }catch(err){
       setStatus('error');
     }
@@ -8369,7 +8459,9 @@ function SMSModal({job,onClose,onPreview,farmList,crewList}){
         e('div',{className:'sent-title',style:{color:status==='done'?'var(--green)':'var(--amber)'}},sentCount+' of '+crewWithPhone.length+' sent'),
         e('div',{className:'sent-sub'},status==='done'?'All crew have received their job card':'Some messages failed — check crew phone numbers'),
         status==='partial'&&e('div',{style:{marginTop:12}},
-          results.filter(r=>r.status==='error').map((r,i)=>e('div',{key:i,style:{fontSize:'12px',color:'var(--red)',margin:'4px 0'}},r.to+': '+r.error))
+          /* v4.6.75b - the server marks a failure ok:false (this filtered on status==='error' and never matched). One shared reason shows once. */
+          (failWhy&&failWhy.indexOf(' | ')<0)?e('div',{'data-smserr':'cards',style:{fontSize:'12px',color:'var(--red)',margin:'4px 0'}},failWhy)
+          :results.filter(r=>r&&r.ok===false).map((r,i)=>e('div',{key:i,'data-smserr':'cards',style:{fontSize:'12px',color:'var(--red)',margin:'4px 0'}},(r.to||'?')+': '+r.error))
         )
       ),
       status==='error'&&e('div',{className:'sent-state'},
@@ -9665,6 +9757,502 @@ function HomeScreen({jobs:allJobs,role,setRole,onJob,onNew,onDatabase,onSchedule
     e('div',{style:{position:'fixed',bottom:8,left:0,right:0,textAlign:'center',fontSize:11,color:'var(--muted)',fontFamily:'var(--m)',letterSpacing:'.5px',pointerEvents:'none',fontWeight:600,opacity:.7}},'myGang '+APP_VERSION)
   );
 }
+/* ══ v5.0.0 (3 Dec 2026) THE 5.0 HOME SCREEN ═══════════════════════════════════════════
+   Rendered INSTEAD of HomeScreen when contractor_settings.app_settings.ui5 === true and the
+   role is not farmer (App decides). Read through the same cached lsGet(LS_APP_SETTINGS) path
+   as designatedLeads, so it works offline. Flipping the switch back needs no deploy.
+   Everything below draws from data already loaded. It reuses the existing TopBar, TeamChat,
+   SeasonStats, MyTallies, PayDayNudge and BroadcastModal untouched; PayWeekSheet5 and
+   CrewPicker5 are the Pay Week sheet and the "Who are you?" picker lifted out of HomeScreen
+   word for word by the patcher, so a fix to either must be made in BOTH until the old home
+   is retired. No pay, save, tally or Xero code is touched. */
+const LS_UI5_MOVED='mg_ui5_moved_'+CONTRACTOR_SLUG; /* the one-time "What's moved" card, per device */
+const H5_TAB_LIFT='calc(68px + env(safe-area-inset-bottom,0px))';
+function ui5On(){return (lsGet(LS_APP_SETTINGS)||{}).ui5===true;}
+const H5={ground:'#0E1422',card:'#171F30',hair:'#1E2738',chipB:'#3A465E',text:'#F2F5FA',sec:'#C5CDDD',muted:'#9BA7BE',
+  or:'#F08A24',orT:'#F5A54E',orG:'#2E2416',gr:'#2FBF8F',grT:'#4FDCAB',grG:'#14302A',rd:'#F0625F',rdT:'#F58A88',rdG:'#33191C'};
+function h5svg(size,sw){
+  const kids=Array.prototype.slice.call(arguments,2);
+  return e.apply(null,['svg',{width:size,height:size,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:sw||2,strokeLinecap:'round',strokeLinejoin:'round','aria-hidden':'true',focusable:'false',style:{flexShrink:0}}].concat(kids));
+}
+const h5p=d=>e('path',{d,key:d});
+const H5IC={
+  jobs:()=>h5svg(22,2,e('rect',{key:'r',x:5,y:4,width:14,height:16,rx:2}),h5p('M9 9h6M9 13h6M9 17h3')),
+  chat:()=>h5svg(22,2,h5p('M4 5h16v11H9l-5 4V5z')),
+  pay:()=>h5svg(22,2,e('circle',{key:'c',cx:12,cy:12,r:8.5}),h5p('M14.5 9.5c-.5-1-1.4-1.5-2.5-1.5-1.5 0-2.5.8-2.5 2s1 1.7 2.5 2 2.5.8 2.5 2-1 2-2.5 2c-1.2 0-2.1-.5-2.6-1.5M12 6.5V8M12 16v1.5')),
+  stats:()=>h5svg(22,2.2,h5p('M6 19v-6M12 19V5M18 19v-9')),
+  more:()=>h5svg(22,2,e('ellipse',{key:'e',cx:12,cy:6.5,rx:7,ry:2.5}),h5p('M5 6.5v11c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-11M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5')),
+  plus:()=>h5svg(18,2.5,h5p('M12 5v14M5 12h14')),
+  warn:()=>h5svg(18,2,h5p('M12 4 2.5 20h19L12 4zM12 10v5M12 17.5v.5')),
+  chev:()=>h5svg(20,2.2,h5p('M9 6l6 6-6 6')),
+  lock:()=>h5svg(14,2.2,e('rect',{key:'r',x:6,y:11,width:12,height:9,rx:2}),h5p('M9 11V8a3 3 0 0 1 6 0v3'))
+};
+/* Words by the clock: Morning 04:00-11:59, Afternoon 12:00-16:59, Evening otherwise.
+   Scene: dawn 04:00-09:59, day 10:00-16:59, dusk/night 17:00-03:59. */
+function h5Clock(){
+  const h=new Date().getHours();
+  return {word:(h>=4&&h<12)?'Morning':((h>=12&&h<17)?'Afternoon':'Evening'),
+          pal:(h>=4&&h<10)?'dawn':((h>=10&&h<17)?'day':'night')};
+}
+function h5LongDate(){return new Date().toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long'}).replace(/,/g,'');}
+function h5First(str){return String(str||'').trim().split(/\s+/)[0]||'';}
+/* First name: the bound crew record (lead: who unlocked Lead, else who this phone is);
+   an admin with no bound record gets the contractor name's first word; else nothing. */
+function h5FirstName(role){
+  const id=role==='shed_lead'?(boundLeadId()||lsGet(LS_MY_ID)):lsGet(LS_MY_ID);
+  const c=id?gc(id):null;
+  if(c&&c.name)return h5First(c.name);
+  if(role==='admin')return h5First(CONTRACTOR_NAME);
+  return '';
+}
+function H5Scene({pal}){
+  const P=({day:{sky:'#1C3B63',h1:'#23527A',h2:'#17385A'},dawn:{sky:'#4A3552',low:'#7A4A52',h1:'#35405F',h2:'#232D48'},night:{sky:'#1A1F3D',h1:'#1E2A4D',h2:'#151D38'}})[pal];
+  return e('svg',{viewBox:'0 0 390 150',preserveAspectRatio:'xMidYMid slice','aria-hidden':'true',focusable:'false','data-h5pal':pal,style:{gridArea:'1 / 1',display:'block',width:'100%',height:150}},
+    e('rect',{width:390,height:150,fill:P.sky}),
+    pal==='dawn'&&e('rect',{y:70,width:390,height:80,fill:P.low}),
+    pal==='day'&&e('circle',{cx:318,cy:46,r:24,fill:'#FFD27A'}),
+    pal==='dawn'&&e('circle',{cx:300,cy:100,r:26,fill:'#FFB067'}),
+    pal==='night'&&e('circle',{cx:316,cy:44,r:20,fill:'#E9EDF7'}),
+    pal==='night'&&e('circle',{cx:308,cy:38,r:18,fill:P.sky}),
+    /* stars kept to the right of the greeting so a long name never runs through one */
+    pal==='night'&&[[286,22,1.5],[262,62,1.5],[354,78,1.5],[366,26,1.2]].map((st,i)=>e('circle',{key:i,cx:st[0],cy:st[1],r:st[2],fill:'#C9D2EA'})),
+    e('path',{d:'M0 104 Q70 70 150 96 T300 84 T390 98 V150 H0Z',fill:P.h1}),
+    e('path',{d:'M0 124 Q90 98 190 118 T390 110 V150 H0Z',fill:P.h2}),
+    e('path',{d:'M232 112 L262 96 L292 112 V124 H232Z',fill:H5.ground}),
+    pal==='night'&&e('rect',{x:256,y:113,width:12,height:8,fill:'#F5B13D'}),
+    e('path',{d:'M0 138 Q120 126 240 136 T390 132 V150 H0Z',fill:H5.ground}));
+}
+/* Today's head for one job, counted the way calcProg counts (shearing and crutching apart). */
+function h5DayHead(job,date){
+  const shIds=pieceIds(job);const any=shIds.length===0;let sh=0,cr=0;
+  (((job.runs||{})[date])||[]).forEach(run=>{mobsOf(run).forEach(mob=>{
+    let n=0;const cs=mob.counts||{};
+    if(any)Object.values(cs).forEach(c=>{n+=c||0;});else shIds.forEach(id=>{n+=cs[id]||0;});
+    if(mob.type==='Crutching')cr+=n;else sh+=n;
+  });});
+  return {sh,cr};
+}
+/* "Running today" = Active and either today is inside the planned days, or a tally exists for
+   today, or the shed has run past its planned days and was tallied in the last three days
+   (an over-run shed is still running before the first run of the morning is entered; three
+   days carries it over a weekend). */
+function h5RunningToday(job,today){
+  if(!job||job.status!=='Active')return false;
+  const runs=job.runs||{};
+  if(jobInWindow(job,today,today)||((runs[today]||[]).length>0))return true;
+  if(!job.startDate||job.startDate>today||jobInWindow(job,today,'9999-12-31'))return false; /* not started, or planned days still ahead (today is a day off) */
+  const from=addDays(today,-3);
+  return Object.keys(runs).some(d=>d>=from&&d<=today&&(runs[d]||[]).length>0);
+}
+/* Card state. done = 100% or cycled to Completed; over = more days worked than planned
+   (and not finished); future = Active but not started; other = Draft/Dispatched/Charged Out. */
+function h5JobState(job,p){
+  if(job.status==='Completed')return 'done';
+  if(job.status!=='Active')return 'other';
+  if(p.daysWorked===0&&job.startDate&&job.startDate>localToday())return 'future';
+  if(p.pct>=100)return 'done';
+  const a=Number(job.daysAllocated)||0;
+  if(a>0&&p.daysWorked>a)return 'over';
+  return 'prog';
+}
+function JobCard5({job,onClick,wb}){
+  const farm=gf(job.farmId),p=calcProg(job),stt=h5JobState(job,p);
+  const a=Number(job.daysAllocated)||0;
+  const starts=job.startDate?('Starts '+fmtDateLong(job.startDate)):job.status;
+  const K=({prog:{edge:H5.or,tx:H5.orT,bg:H5.orG,chip:'In progress'},
+    done:{edge:H5.gr,tx:H5.grT,bg:H5.grG,chip:'Complete'},
+    over:{edge:H5.rd,tx:H5.rdT,bg:H5.rdG,chip:'Over-run'},
+    future:{edge:H5.chipB,tx:H5.sec,bg:H5.hair,chip:starts},
+    other:{edge:H5.chipB,tx:H5.sec,bg:H5.hair,chip:job.status==='Dispatched'?starts:job.status}})[stt];
+  const live=(stt==='prog'||stt==='done'||stt==='over')&&p.daysWorked>0;
+  const over=stt==='over'?(p.daysWorked-a):0;
+  const num=(n,lbl)=>e('span',{key:lbl},e('b',{style:{color:H5.text,fontWeight:600}},n.toLocaleString()),' '+lbl);
+  const split=[];
+  if(p.sh>0)split.push(num(p.sh,'shorn'));
+  if(p.cr>0){if(split.length)split.push(' · ');split.push(num(p.cr,'crutched'));}
+  return e('div',{className:'h5-card','data-h5card':stt,role:'button',tabIndex:0,onClick,
+      onKeyDown:ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();if(onClick)onClick();}},style:{borderLeftColor:K.edge}},
+    e('div',{className:'h5-card-top'},
+      e('div',{style:{minWidth:0}},
+        e('div',{className:'h5-card-name'},job.jobName||(farm?farm.name:'Unknown'),
+          job.jobPin&&e('span',{style:{marginLeft:8,color:H5.muted,verticalAlign:'middle'},title:'PIN protected'},H5IC.lock()),
+          (wb||0)>0&&e('span',{className:'h5-wb',title:'Unread whiteboard notes'},(wb>9?'9+':wb)+' new')),
+        e('div',{className:'h5-card-num'},'#'+job.jobNumber)),
+      e('span',{className:'h5-chip',style:{color:K.tx,background:K.bg}},K.chip)),
+    e('div',{className:'h5-card-meta'},
+      e('span',{className:'h5-type'},job.type),
+      e('span',null,(job.totalSheep||0).toLocaleString()+' sheep'),
+      e('span',null,(job.crew||[]).length+' crew')),
+    live&&e('div',{className:'h5-card-prog'},
+      e('div',{style:{fontSize:14,color:H5.sec}},
+        e('div',null,split.length?split:'—'),
+        e('div',{style:stt==='over'?{color:H5.rdT,fontWeight:600}:null},fmtDays(p.daysWorked,job.daysAllocated))),
+      e('div',{className:'h5-pct',style:{color:K.tx}},Math.round(p.pct)+'%')),
+    live&&e('div',{className:'h5-bar'},e('div',{style:{width:p.pct+'%',background:K.edge}})),
+    stt==='prog'&&p.daysWorked===0&&e('div',{style:{fontSize:14,color:H5.muted}},'No tallies yet'),
+    stt==='over'&&e('div',{className:'h5-over'},H5IC.warn(),'Over-run: '+over+' day'+(over===1?'':'s')+' past the planned '+a),
+    stt==='other'&&(p.sh>0||p.cr>0)&&e('div',{style:{fontSize:14,color:H5.sec}},fmtSplit(p.sh,p.cr))
+  );
+}
+/* The Pay Week sheet, lifted from HomeScreen by the patcher. The body between the two
+   markers is the same text; setShowPayWeek(false) inside it closes through onClose. */
+function PayWeekSheet5({jobs,contractorName,onClose,initialView}){
+  const [pwOffset,setPwOffset]=useState(0);
+  const [pwCopied,setPwCopied]=useState(false);
+  const [pwCsv,setPwCsv]=useState(false);
+  const [pwView,setPwView]=useState(initialView||'pay');
+  const [xeroPush,setXeroPush]=useState(null);
+  const setShowPayWeek=v=>{if(!v&&onClose)onClose();};
+  return e(React.Fragment,null,
+    /* <lifted from HomeScreen: pay week sheet> */
+    (function(){
+      var last=lsGet(LS_LAST_RATES)||{};
+      /* v4.6.9 - derive payday from the latest job so the report never depends on a stale device template.
+         v4.6.11j - contractor_settings.default_rates comes FIRST: the latest-job rule was itself
+         poisoned by stale templates re-seeding every new job (proven 20 Jul: deliberate Saturday
+         picks overridden by payday-4 template jobs -> Thu-Wed periods). default_rates is
+         admin-set and device-proof; unset falls through to the previous behaviour exactly. */
+      var dfltPW=lsGet(LS_DEFAULT_RATES)||{};
+      var srcJob=(jobs||[]).filter(function(j){return j&&j.rates&&j.rates.payDayOfWeek!=null&&j.status!=='Draft';})
+        .sort(function(a,b){return String(b.startDate||'').localeCompare(String(a.startDate||''));})[0];
+      var srcRates=srcJob?srcJob.rates:{};
+      var pd=dfltPW.payDayOfWeek!=null?dfltPW.payDayOfWeek:(srcRates.payDayOfWeek!=null?srcRates.payDayOfWeek:(last.payDayOfWeek!=null?last.payDayOfWeek:5));
+      var fq=(dfltPW.payFrequency&&dfltPW.payFrequency!=='shed')?dfltPW.payFrequency
+        :((srcRates.payFrequency&&srcRates.payFrequency!=='shed')?srcRates.payFrequency
+        :((last.payFrequency&&last.payFrequency!=='shed')?last.payFrequency:'weekly'));
+      var period=getPeriodByOffset(localToday(),pd,pwOffset,fq);
+      var txt=(pwView==='tallies')?generateTallyTrends(jobs,period,fq,4):generatePayWeekReport(jobs,period,contractorName);
+      var doCopy=function(t,set){navigator.clipboard.writeText(t).then(function(){set(true);setTimeout(function(){set(false);},2000);}).catch(function(){});};
+      var doPrint=function(){var w=window.open('','_blank','width=800,height=900');if(!w){alert('Pop-up blocked. Please allow pop-ups to print.');return;}
+        var safe=txt.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+        w.document.write('<!DOCTYPE html><html><head><title>Pay Week Report</title><style>body{font-family:"Courier New",monospace;font-size:12px;padding:24px;color:#1a1e2e;background:#fff}pre{white-space:pre-wrap;word-wrap:break-word;margin:0}</style></head><body><pre>'+safe+'</pre></body></html>');
+        w.document.close();setTimeout(function(){try{w.focus();w.print();}catch(err){}},300);};
+      var navBtn={background:'var(--card)',border:'1px solid var(--border)',borderRadius:8,padding:'8px 14px',color:'var(--muted)',fontWeight:700,cursor:'pointer',fontSize:13};
+      var ftBtn={flex:1,background:'var(--amber)',border:'none',borderRadius:10,padding:'12px',color:'#000',fontWeight:800,cursor:'pointer',fontSize:13};
+      return e('div',{style:{position:'fixed',inset:0,background:'var(--bg)',zIndex:300,overflowY:'auto',WebkitOverflowScrolling:'touch'}},
+        e('div',{style:{padding:'14px 16px',display:'flex',alignItems:'center',gap:10,borderBottom:'1px solid var(--border)',position:'sticky',top:0,background:'var(--bg)',zIndex:2}},
+          e('button',{onClick:function(){setShowPayWeek(false);},style:navBtn},'\u2190 Close'),
+          e('div',{style:{fontWeight:800,fontSize:15}},'💰 Pay Week Report'),
+          e('div',{style:{marginLeft:'auto',fontSize:12,color:'var(--muted)'}},(fq==='fortnightly'?'Fortnightly':'Weekly')+' \u00b7 '+DAY_FULL[pd]+' pays')),
+        e('div',{style:{display:'flex',gap:8,justifyContent:'center',paddingTop:12}},
+          e('button',{onClick:function(){setPwView('pay');},style:Object.assign({},navBtn,{background:pwView==='pay'?'var(--amber)':'var(--card)',color:pwView==='pay'?'#000':'var(--muted)'})},'Pay Report'),
+          e('button',{onClick:function(){setPwView('tallies');},style:Object.assign({},navBtn,{background:pwView==='tallies'?'var(--amber)':'var(--card)',color:pwView==='tallies'?'#000':'var(--muted)'})},'Tally Trends')),
+        e('div',{style:{display:'flex',alignItems:'center',justifyContent:'center',gap:12,padding:'12px'}},
+          e('button',{onClick:function(){setPwOffset(function(o){return o-1;});},style:navBtn},'\u2039 Prev'),
+          e('div',{style:{fontWeight:700,fontSize:13}},fmtPeriodLabel(period.start,period.end)+(pwOffset===0?' \u00b7 current':'')),
+          e('button',{onClick:function(){setPwOffset(function(o){return o+1;});},disabled:pwOffset>=0,style:Object.assign({},navBtn,{opacity:pwOffset>=0?0.4:1})},'Next \u203a')),
+        e('pre',{style:{fontFamily:'var(--m)',fontSize:11.5,whiteSpace:'pre-wrap',wordWrap:'break-word',padding:'0 16px 96px',lineHeight:1.55}},txt),
+        e('div',{style:{position:'fixed',bottom:0,left:0,right:0,display:'flex',gap:8,padding:'12px 16px',background:'var(--card)',borderTop:'1px solid var(--border)'}},
+          e('button',{onClick:function(){doCopy(txt,setPwCopied);},style:ftBtn},pwCopied?'\u2713 Copied':'Copy'),
+          pwView==='pay'&&e('button',{onClick:function(){doCopy(generatePayWeekCSV(jobs,period),setPwCsv);},style:ftBtn},pwCsv?'\u2713 CSV copied':'Copy CSV'),
+          pwView==='pay'&&e('button',{onClick:function(){setXeroPush({period:period,fq:fq});},style:ftBtn},'Push to Xero'),
+          e('button',{onClick:doPrint,style:ftBtn},'Print')));
+    })(),
+    /* </lifted> */
+    xeroPush&&e(XeroPushModal,{jobs:jobs,period:xeroPush.period,fq:xeroPush.fq,onClose:function(){setXeroPush(null);}}));
+}
+/* The "Who are you?" picker and its PIN gate, lifted from HomeScreen by the patcher. */
+function CrewPicker5({onBound}){
+  const [crewSearch,setCrewSearch]=useState('');
+  const [pinErr,setPinErr]=useState('');
+  const [pinClaim,setPinClaim]=useState(null);
+  const setMyId=id=>{if(onBound)onBound(id);};
+  return e('div',null,
+    /* <lifted from HomeScreen: crew picker> */
+    e('div',null,
+        e('div',{style:{fontFamily:'var(--h)',fontSize:20,fontWeight:800,margin:'8px 0 4px'}},'Who are you?'),
+        e('div',{style:{color:'var(--muted)',fontSize:13,marginBottom:12}},'Pick your name to see your jobs. Leads and admins: use the role switch top-right.'),
+        e('input',{type:'text',placeholder:'Search name…',value:crewSearch,onChange:ev=>setCrewSearch(ev.target.value),className:'fi',style:{marginBottom:10}}),
+        pinErr&&e('div',{style:{color:'var(--red)',fontSize:13,fontWeight:600,marginBottom:8}},pinErr),
+        /* v4.6.16 - grouped by role. One flat list is fine at 8 names and unreadable
+           at 50; four short labelled lists can be scanned. Search still spans all. */
+        (function(){
+          const q=crewSearch.trim().toLowerCase();
+          const hits=(CREW||[]).filter(c=>!q||(c.name||'').toLowerCase().includes(q));
+          const ORDER=['Shearer','Crutcher','Wool Handler','Wool Classer','Presser','Penner'];
+          const groups=ORDER.map(r=>({role:r,members:hits.filter(c=>c.role===r)})).filter(g=>g.members.length);
+          const other=hits.filter(c=>!ORDER.includes(c.role));
+          if(other.length)groups.push({role:'Other',members:other});
+          if(!hits.length)return e('div',{style:{color:'var(--muted)',fontSize:13,padding:'20px 0',textAlign:'center'}},'No names match.');
+          return groups.map(g=>e('div',{key:g.role},
+            e('div',{style:{fontSize:11,fontWeight:800,color:'var(--muted)',letterSpacing:'.5px',
+              textTransform:'uppercase',margin:'12px 0 6px'}},g.role+' ('+g.members.length+')'),
+            g.members.map(c=>
+          e('button',{key:c.id,onClick:()=>{
+            /* v4.6.12 - PIN gate: a name with a PIN always challenges; requireCrewPin
+               blocks pinless names entirely; neither -> bind as v4.6.10. */
+            setPinErr('');
+            if(c.pin)setPinClaim(c);
+            else if((lsGet(LS_APP_SETTINGS)||{}).requireCrewPin===true)setPinErr('No PIN set for '+c.name+' yet. Ask your contractor.');
+            else{lsSet(LS_MY_ID,c.id);setMyId(c.id);}
+          },style:{display:'block',width:'100%',textAlign:'left',background:'var(--card)',border:'1px solid var(--border)',borderRadius:10,padding:'12px 14px',color:'inherit',fontWeight:700,marginBottom:8,cursor:'pointer'}},c.name,c.pin&&e('span',{style:{marginLeft:6,fontSize:11,opacity:.6}},'\ud83d\udd12'))
+            )));
+        })()
+      ),
+    /* </lifted> */
+    pinClaim&&e(CrewPinVerifyModal,{claim:pinClaim,
+      onCancel:()=>setPinClaim(null),
+      onBound:()=>{lsSet(LS_MY_ID,pinClaim.id);setMyId(pinClaim.id);setPinClaim(null);}}));
+}
+function HomeScreen5({jobs:allJobs,role,setRole,onJob,onNew,onDatabase,onSchedule,contractorName,tab,setTab,farmList,crewList}){
+  /* Same scoping as HomeScreen: a designated lead sees only the sheds they lead. */
+  const _leadScope=(role==='shed_lead')?boundLeadId():null;
+  const jobs=_leadScope?(allJobs||[]).filter(j=>leadCanSeeJob(j,_leadScope)):(allJobs||[]);
+  const [search,setSearch]=useState('');
+  const [sort,setSort]=useState('date');
+  const [showArchive,setShowArchive]=useState(false);
+  const [archiveMonth,setArchiveMonth]=useState(null);
+  const [wbCounts,setWbCounts]=useState({});
+  const [myId,setMyId]=useState(lsGet(LS_MY_ID)||null);
+  const [sub,setSub]=useState(null);           /* stats: 'season' | 'trends'; more: 'broadcast' */
+  const [bcJob,setBcJob]=useState(null);       /* More > Broadcast: the shed picked */
+  const [chatUnread,setChatUnread]=useState(0);
+  const [sms,setSms]=useState(null);           /* null loading | 'err' | {segs,texts,rate} */
+  const [moved,setMoved]=useState(()=>!lsGet(LS_UI5_MOVED));
+  const [,setClockTick]=useState(0);
+  const scRef=useRef(null);
+
+  const crewMode=role==='read_only'&&((lsGet(LS_APP_SETTINGS)||{}).crewView!=='all'); /* crew see their own jobs */
+  const needPick=crewMode&&!myId;
+  const tallyId=role==='read_only'?(myId||null):(role==='shed_lead'?(boundLeadId()||lsGet(LS_MY_ID)||null):null);
+  const tallyMe=tallyId?((CREW||[]).find(c=>c.id===tallyId)||null):null;
+  const TABS=role==='admin'
+    ?[['jobs','Jobs','jobs'],['chat','Chat','chat'],['pay','Pay Week','pay'],['stats','Stats','stats'],['more','More','more']]
+    :[['jobs',(crewMode||_leadScope)?'My jobs':'Jobs','jobs']].concat(tallyMe?[['tallies','My tallies','stats']]:[],[['chat','Chat','chat']]);
+  const showTabs=!needPick;
+  const curTab=(showTabs&&TABS.some(t=>t[0]===tab))?tab:'jobs';
+
+  /* whiteboard unread counts for the cards (same query as HomeScreen) */
+  useEffect(()=>{let alive=true;(async()=>{try{
+    const since=new Date(Date.now()-14*24*3600*1000).toISOString();
+    const {data}=await sb.from('job_whiteboard').select('job_id,created_at').eq('contractor_slug',CONTRACTOR_SLUG).gt('created_at',since).limit(500);
+    if(!alive||!data)return;
+    const seen=lsGet(LS_WB_SEEN)||{};const cutoff=new Date(Date.now()-48*3600*1000).toISOString();
+    const m={};data.forEach(r=>{const sn=seen[r.job_id]||cutoff;if(r.created_at>sn)m[r.job_id]=(m[r.job_id]||0)+1;});
+    setWbCounts(m);
+  }catch(err){}})();return()=>{alive=false;};},[]);
+  /* opened from a notification (same as HomeScreen): the service worker posts mg-open-chat, or /#chat cold */
+  useEffect(()=>{
+    const openIfHash=()=>{if(String(window.location.hash||'')==='#chat'){setTab('chat');try{history.replaceState(null,'',window.location.pathname);}catch(e2){}}};
+    openIfHash();
+    const onMsg=ev=>{if(ev&&ev.data&&ev.data.type==='mg-open-chat')setTab('chat');if(ev&&ev.data&&ev.data.type==='mg-push-resub'){_pushSynced=false;pushSync(role);}};
+    try{if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',onMsg);}catch(e2){}
+    window.addEventListener('hashchange',openIfHash);
+    return()=>{try{if(navigator.serviceWorker)navigator.serviceWorker.removeEventListener('message',onMsg);}catch(e2){}window.removeEventListener('hashchange',openIfHash);};
+  },[]);
+  /* Chat tab dot. Same poll, app-icon badge and push sync the Team chat bar did on the old home. */
+  useEffect(()=>{
+    if(needPick)return;
+    let dead=false;const me=chatIdentity(role);
+    const tick=async()=>{try{const m=await chatLoad();if(dead)return;const n=chatUnreadCount(m,me);setChatUnread(n);appBadge(n);}catch(e2){}};
+    tick();const t=setInterval(tick,60000);
+    pushSync(role);
+    return()=>{dead=true;clearInterval(t);};
+  },[role,myId,needPick,curTab==='chat']); /* re-read on the way out of Chat, so the dot clears */
+  /* SMS this month: loaded when More is opened (the old home loaded it on every visit). */
+  useEffect(()=>{
+    if(role!=='admin'||curTab!=='more')return;
+    let dead=false;setSms(null);
+    (async()=>{try{
+      const now=new Date();const start=new Date(now.getFullYear(),now.getMonth(),1).toISOString();
+      const [u,c]=await Promise.all([
+        withTimeout(sb.from('sms_usage').select('segments,sent,kind').eq('contractor_slug',CONTRACTOR_SLUG).gte('sent_at',start).limit(5000),8000,'sms_usage_timeout'),
+        withTimeout(sb.from('billing_config').select('v').eq('k','sms_aud_per_segment').maybeSingle(),8000,'billing_cfg_timeout').catch(()=>null)
+      ]);
+      if(dead)return;
+      if(!u||u.error){setSms('err');return;}
+      const rows=u.data||[];const segs=rows.reduce((acc,r)=>acc+(Number(r.segments)||0),0);const texts=rows.reduce((acc,r)=>acc+(Number(r.sent)||0),0);
+      const rate=(c&&c.data&&Number(c.data.v)>0)?Number(c.data.v):SMS_BILL_AUD_PER_SEGMENT_DEFAULT;
+      setSms({segs,texts,rate});
+    }catch(e2){if(!dead)setSms('err');}})();
+    return()=>{dead=true;};
+  },[role,curTab]);
+  /* the dark ground runs to the edges while this screen is up */
+  useEffect(()=>{document.body.classList.add('h5-on');return()=>document.body.classList.remove('h5-on');},[]);
+  /* greeting and scene follow the clock */
+  useEffect(()=>{const t=setInterval(()=>setClockTick(n=>n+1),300000);return()=>clearInterval(t);},[]);
+  /* a role change lands on Jobs / My jobs (not on mount: a cold open from a chat notification must stay on Chat) */
+  const roleRef=useRef(role);
+  useEffect(()=>{if(roleRef.current!==role){roleRef.current=role;setTab('jobs');}},[role]);
+  useEffect(()=>{setSub(null);setBcJob(null);if(scRef.current)scRef.current.scrollTop=0;},[curTab]);
+
+  const today=localToday();
+  const jobName=j=>{const f=gf(j.farmId);return j.jobName||(f?f.name:'Unknown');};
+  const jobProg=j=>calcProg(j).pct;
+  const sortFn=(a,b)=>{
+    if(sort==='name')return jobName(a).localeCompare(jobName(b));
+    if(sort==='size')return b.totalSheep-a.totalSheep;
+    if(sort==='progress')return jobProg(b)-jobProg(a);
+    return new Date(b.startDate)-new Date(a.startDate);
+  };
+  const q=search.toLowerCase().trim();
+  const matches=j=>!q||jobName(j).toLowerCase().includes(q)||String(j.type||'').toLowerCase().includes(q);
+  /* same lists, start-date gate and two-week horizon as HomeScreen */
+  const drafts=jobs.filter(j=>j.status==='Draft'&&matches(j));
+  const _horizon=addDays(today,14);
+  const jobStarted=j=>!j.startDate||j.startDate<=_horizon;
+  const _activeAll=jobs.filter(j=>j.status==='Active'&&matches(j)).sort(sortFn);
+  const active=q?_activeAll:_activeAll.filter(jobStarted);
+  const upcoming=_activeAll.filter(j=>!jobStarted(j)).sort((a,b)=>String(a.startDate||'').localeCompare(String(b.startDate||'')));
+  const completed=jobs.filter(j=>j.status==='Completed'&&matches(j)).sort(sortFn);
+  const charged=jobs.filter(j=>j.status==='Charged Out'&&matches(j)).sort(sortFn);
+  const isEmpty=jobs.length===0;
+  const archiveByMonth=charged.reduce((acc,j)=>{
+    const d=new Date(j.startDate);
+    const key=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+    const label=d.toLocaleDateString('en-AU',{month:'long',year:'numeric'});
+    if(!acc[key])acc[key]={label,jobs:[]};
+    acc[key].jobs.push(j);
+    return acc;
+  },{});
+  const archiveMonths=Object.entries(archiveByMonth).sort((a,b)=>b[0].localeCompare(a[0]));
+  /* crew: own jobs, two days back and a week ahead, across all of this person's records (as HomeScreen) */
+  const mine=(crewMode&&myId)?(function(){
+    const from=addDays(today,-2),to=addDays(today,7);const ids=myRecordIds(myId);
+    return jobs.filter(j=>j.status!=='Draft'&&(j.crew||[]).some(id=>ids.includes(id))&&jobInWindow(j,from,to))
+      .sort((a,b)=>String(a.startDate||'').localeCompare(String(b.startDate||'')));
+  })():[];
+
+  /* ── Today: one true sentence, or nothing ── */
+  const dayBit=j=>{const p=calcProg(j);return p.daysWorked>0?(' · '+fmtDays(p.daysWorked,j.daysAllocated)):'';};
+  const byStart=(a,b)=>String(a.startDate||'').localeCompare(String(b.startDate||''));
+  const running=jobs.filter(j=>h5RunningToday(j,today)).sort(byStart);
+  let todayLine='';let leadShed=null;
+  if(crewMode){
+    if(myId){
+      const on=mine.filter(j=>(j.status==='Active'||j.status==='Dispatched')&&(jobInWindow(j,today,today)||((((j.runs||{})[today])||[]).length>0)));
+      todayLine=on.length?("You're on "+jobName(on[0])+dayBit(on[0])):'No shed today';
+    }
+  }else if(role==='shed_lead'&&_leadScope){
+    if(running.length===1){leadShed=running[0];todayLine="You're running "+jobName(leadShed)+dayBit(leadShed);}
+    else if(running.length>1){leadShed=running[0];todayLine="You're running "+running.length+' sheds';}
+  }else{
+    const parts=[];let sh=0,cr=0;
+    running.forEach(j=>{const d=h5DayHead(j,today);sh+=d.sh;cr+=d.cr;});
+    let payClause='';
+    if(role==='admin'){const pp=resolvePayDay(allJobs);if(pp.fq==='weekly')payClause='pay week closes '+DAY_FULL[(pp.pd+6)%7];}
+    if(running.length>0)parts.push(running.length+' shed'+(running.length===1?'':'s')+' running');
+    else if(payClause&&!isEmpty)parts.push('No sheds running today');
+    if(sh>0)parts.push(sh.toLocaleString()+' shorn today');
+    if(cr>0)parts.push(cr.toLocaleString()+' crutched today');
+    if(payClause&&parts.length)parts.push(payClause);
+    todayLine=parts.join(' · ');
+  }
+
+  const clock=h5Clock();const first=h5FirstName(role);
+  const hello=first?(clock.word+', '+first):"G'day";
+  const lockPhone=()=>{setRole('read_only');lsSet(LS_ROLE,'read_only');lsSet(LS_ROLE_TS,0);};
+  const dismissMoved=()=>{lsSet(LS_UI5_MOVED,true);setMoved(false);};
+  const card=j=>e(JobCard5,{key:j.id,job:j,wb:wbCounts[j.id]||0,onClick:()=>onJob(j.id)});
+  const lbl=(t,n)=>e('div',{className:'h5-lbl',style:{marginTop:4}},t+(n?(' · '+n):''));
+  const row=(key,title,subT,onClick,right)=>e('button',{key,type:'button',className:'h5-row',onClick},
+    e('span',null,title,subT&&e('span',{className:'h5-row-sub'},subT)),right===undefined?H5IC.chev():right);
+  const SortBtn=(v,t)=>e('button',{key:v,type:'button',className:'h5-sort'+(sort===v?' on':''),'aria-pressed':sort===v,onClick:()=>setSort(v)},t);
+  const showSearch=!isEmpty&&!crewMode&&(role==='admin'||(role==='shed_lead'&&!_leadScope)||role==='read_only');
+  const anyCards=crewMode?mine.length>0:(active.length+completed.length>0);
+  const version=e('div',{className:'h5-ver'},'myGang '+APP_VERSION);
+
+  /* ── Jobs / My jobs ── */
+  const jobsPage=e('div',{className:'h5-col'},
+    e('div',{className:'h5-greet','data-h5':'greet'},
+      e(H5Scene,{pal:clock.pal}),
+      e('div',{className:'h5-greet-txt'},
+        e('div',{className:'h5-hello'},hello),
+        e('div',{className:'h5-date',style:{color:clock.pal==='dawn'?'#EADFE6':'#D5DDEA'}},h5LongDate(),
+          crewMode&&myId&&e('button',{type:'button',className:'h5-link',onClick:()=>{lsSet(LS_MY_ID,'');setMyId(null);}},'Not you?')))),
+    e(PayDayNudge,{jobs:allJobs,role}),
+    e('div',{className:'h5-pad',style:{paddingTop:12}},
+      moved&&e('div',{className:'h5-box','data-h5':'moved'},
+        e('div',{style:{fontSize:15,fontWeight:600}},"What's moved"),
+        e('div',{style:{fontSize:14,color:H5.sec,lineHeight:1.45}},role==='admin'
+          ?'New job is at the top of Jobs. Pay Week, Stats and Chat are along the bottom. Database, Schedule and Broadcast are under More.'
+          :'Your jobs, your tallies and Chat are along the bottom. Everything inside a shed is where it was.'),
+        e('button',{type:'button',className:'h5-link',style:{alignSelf:'flex-start',margin:'0 0 -8px -6px'},onClick:dismissMoved},'Got it')),
+      todayLine&&e('div',{className:'h5-box','data-h5':'today'},
+        e('div',{className:'h5-lbl'},'Today'),
+        e('div',{style:{fontSize:16,fontWeight:500}},todayLine)),
+      role==='admin'&&e('button',{type:'button',className:'h5-primary',onClick:onNew},H5IC.plus(),'New job'),
+      leadShed&&e('button',{type:'button',className:'h5-primary',style:{height:52},onClick:()=>onJob(leadShed.id)},"Open today's board"),
+      showSearch&&e('div',{style:{display:'flex',flexDirection:'column',gap:8}},
+        e('input',{type:'search',className:'h5-search','aria-label':'Search jobs',placeholder:'Search jobs',value:search,onChange:ev=>setSearch(ev.target.value)}),
+        e('div',{style:{display:'flex',gap:6,flexWrap:'wrap',alignItems:'center'}},
+          e('span',{className:'h5-lbl',style:{marginRight:2}},'Sort'),
+          SortBtn('date','Date'),SortBtn('name','Name'),SortBtn('size','Size'),SortBtn('progress','Progress'))),
+      /* drafts and jobs further ahead: one row each, as on the old home */
+      !crewMode&&drafts.length>0&&onSchedule&&role==='admin'&&row('drafts',drafts.length+' draft'+(drafts.length>1?'s':'')+' planned','Tap to open Schedule and publish',onSchedule),
+      !crewMode&&upcoming.length>0&&!q&&(function(){
+        const n=upcoming[0];const sT='Next: '+jobName(n)+' — '+fmtDateLong(n.startDate);const t=upcoming.length+' job'+(upcoming.length>1?'s':'')+' further ahead';
+        return (role==='admin'&&onSchedule)?row('upcoming',t,sT,onSchedule)
+          :e('div',{key:'upcoming',className:'h5-box'},e('div',{style:{fontSize:16,fontWeight:500}},t),e('div',{style:{fontSize:13,color:H5.muted}},sT));
+      })(),
+      isEmpty&&!crewMode&&e('div',{className:'h5-box',style:{padding:'24px 20px',gap:8,textAlign:'center'}},
+        e('div',{className:'h5-h1',style:{fontSize:26}},'Welcome to myGang'),
+        e('div',{style:{fontSize:14,color:H5.sec,lineHeight:1.6}},role==='admin'
+          ?'Your digital tally book. Tap New job to set up your first shed.'
+          :'No jobs on the board yet.')),
+      crewMode?e('div',{style:{display:'flex',flexDirection:'column',gap:12}},
+        lbl('Your jobs · recent and the week ahead'),
+        mine.length===0?e('div',{className:'h5-box',style:{color:H5.muted,textAlign:'center',padding:'28px 16px'}},'No jobs on your board for this window.'):mine.map(card),
+        tallyMe&&row('mytallies','My tallies','Your own counts, day by day',()=>setTab('tallies'))
+      ):e('div',{style:{display:'flex',flexDirection:'column',gap:12}},
+        active.length>0&&lbl(_leadScope?'Your sheds':'Active',active.length),
+        active.map(card),
+        completed.length>0&&lbl('Completed',completed.length),
+        completed.map(card),
+        /* Archive: admin only, as before. Charged-out work is the contractor's billing record. */
+        role==='admin'&&charged.length>0&&e('button',{type:'button',className:'h5-archive','data-h5':'archive','aria-expanded':showArchive,onClick:()=>{setShowArchive(p=>!p);setArchiveMonth(null);}},
+          e('span',{style:{display:'flex',flexDirection:'column',gap:2}},
+            e('span',{style:{fontSize:16,fontWeight:600}},'Archive'),
+            e('span',{style:{fontSize:13,color:H5.muted}},'Charged Out jobs — tap to '+(showArchive?'hide':'show'))),
+          e('span',{className:'h5-count'},charged.length)),
+        role==='admin'&&showArchive&&!archiveMonth&&archiveMonths.map(([key,m])=>row('am'+key,m.label,m.jobs.length+' job'+(m.jobs.length!==1?'s':''),()=>setArchiveMonth(key))),
+        role==='admin'&&showArchive&&archiveMonth&&e('button',{type:'button',className:'h5-link',style:{alignSelf:'flex-start',margin:'0 0 0 -6px'},onClick:()=>setArchiveMonth(null)},'← All months'),
+        role==='admin'&&showArchive&&archiveMonth&&((archiveByMonth[archiveMonth]||{}).jobs||[]).map(card),
+        q&&active.length===0&&completed.length===0&&charged.length===0&&e('div',{className:'h5-box',style:{textAlign:'center',color:H5.muted,padding:'28px 16px'}},'No jobs match "'+search+'"')
+      ),
+      role==='shed_lead'&&e('div',{className:'h5-box'},
+        e('div',{style:{fontSize:15,fontWeight:600}},'Keeping the paper book?'),
+        e('div',{style:{fontSize:14,color:H5.sec,lineHeight:1.45}},'Take a photo at knock-off and myGang reads it onto the board for you to check.')),
+      anyCards&&e('div',{className:'h5-legend','data-h5':'legend'},
+        e('span',null,e('i',{style:{background:H5.or}}),'In progress'),
+        e('span',null,e('i',{style:{background:H5.gr}}),'Complete'),
+        e('span',null,e('i',{style:{background:H5.rd}}),'Over-run')),
+      version));
+
+  const page=(title,kids)=>e('div',{className:'h5-col'},e('div',{className:'h5-pad',style:{paddingTop:20}},e('div',{className:'h5-h1'},title),kids,version));
+  const smsVal=sms===null?'Loading':(sms==='err'?'Could not load — check signal':(sms.texts+' text'+(sms.texts===1?'':'s')+' · '+sms.segs+' segment'+(sms.segs===1?'':'s')+' · ~A$'+(sms.segs*sms.rate).toFixed(2)));
+  const body=needPick?e('div',{className:'h5-col'},e('div',{className:'h5-pad',style:{paddingTop:16}},e(CrewPicker5,{onBound:id=>setMyId(id)}),version))
+    :curTab==='tallies'?page('My tallies',e(MyTallies,{myId:tallyId,me:tallyMe,jobs}))
+    :curTab==='stats'?page('Stats',[
+        row('season','Season stats','Head, runs and days by person, shed or month',()=>setSub('season')),
+        row('trends','Tally Trends','Head counts per worker over the last four pay periods',()=>setSub('trends'))])
+    :curTab==='more'?page('More',sub==='broadcast'
+      ?[e('button',{key:'bk',type:'button',className:'h5-link',style:{alignSelf:'flex-start',margin:'0 0 0 -6px'},onClick:()=>setSub(null)},'← More'),
+        e('div',{key:'t',style:{fontSize:15,color:H5.sec}},'Which shed is the message about? It goes to that shed’s crew.'),
+        active.length===0?e('div',{key:'n',className:'h5-box',style:{color:H5.muted}},'No sheds on the board to broadcast to.')
+          :active.map(j=>row('bc'+j.id,jobName(j),'#'+j.jobNumber+' · '+(j.crew||[]).length+' crew',()=>setBcJob(j)))]
+      :[row('db','My Database',null,onDatabase),
+        row('sched','Schedule',null,onSchedule),
+        row('bc','Broadcast to crew',null,()=>setSub('broadcast')),
+        e('div',{key:'sms',className:'h5-row',style:{cursor:'default'},'data-h5':'sms'},e('span',null,'SMS this month'),e('span',{className:'h5-row-val'},smsVal)),
+        row('lock','Lock this phone',null,lockPhone,null)])
+    :jobsPage;
+
+  return e('div',{className:'h5','data-h5':'home','data-h5role':role},
+    e(TopBar,{role,setRole}),
+    e('div',{className:'h5c'+(showTabs?'':' notabs'),ref:scRef},body),
+    showTabs&&e('nav',{className:'h5-tabs','aria-label':'Sections'},
+      TABS.map(t=>e('button',{key:t[0],type:'button',className:'h5-tab'+(curTab===t[0]?' on':''),'data-h5tab':t[0],'aria-current':curTab===t[0]?'page':undefined,onClick:()=>setTab(t[0])},
+        t[0]==='chat'?e('span',{style:{display:'grid'}},e('span',{style:{gridArea:'1 / 1',display:'flex'}},H5IC.chat()),chatUnread>0&&e('span',{className:'h5-dot','data-h5':'chatdot','aria-label':chatUnread+' unread'})):H5IC[t[2]](),
+        t[1]))),
+    /* the tabs open the existing screens */
+    showTabs&&curTab==='chat'&&e(TeamChat,{role,onClose:()=>setTab('jobs')}),
+    curTab==='pay'&&e(PayWeekSheet5,{jobs,contractorName,onClose:()=>setTab('jobs')}),
+    curTab==='stats'&&sub==='season'&&e(SeasonStats,{jobs:allJobs,onClose:()=>setSub(null)}),
+    curTab==='stats'&&sub==='trends'&&e(PayWeekSheet5,{jobs,contractorName,initialView:'tallies',onClose:()=>setSub(null)}),
+    curTab==='more'&&bcJob&&e(BroadcastModal,{job:bcJob,onClose:()=>setBcJob(null),farmList,crewList,role})
+  );
+}
 /* ── EDIT CREW FORM (reused in database) ── */
 function EditCrewForm({member,onSave,onClose}){
   const [name,setName]=useState(member.name||'');
@@ -10734,7 +11322,7 @@ function PayDayNudge({jobs,role}){
     e('button',{onClick:dismiss,'aria-label':'Dismiss',style:{background:'transparent',color:'var(--muted)',border:0,fontSize:20,lineHeight:1,padding:'0 4px',cursor:'pointer'}},'\u00d7')
   );
 }
-function InstallNudge(){
+function InstallNudge({lift}){ /* v5.0.0 - lift: bottom offset when the 5.0 tab bar is showing */
   const [gone,setGone]=useState(()=>!!lsGet(LS_A2HS_DISMISSED));
   const [canInstall,setCanInstall]=useState(!!_a2hsPromptEvt);
   useEffect(()=>{
@@ -10760,7 +11348,7 @@ function InstallNudge(){
     :(canInstall
       ?e('span',null,'Add myGang to your home screen')
       :e('span',null,'Add myGang to your home screen — tap ',e('b',null,'\u22EE'),' then ',e('b',null,'Add to Home screen')));
-  return e('div',{style:{position:'fixed',left:0,right:0,bottom:0,zIndex:190,background:'var(--hdr)',color:'#fff',borderTop:'2px solid var(--amber)',padding:'10px 12px',paddingBottom:'calc(10px + env(safe-area-inset-bottom,0px))',display:'flex',alignItems:'center',gap:10,fontSize:13,lineHeight:1.3,boxShadow:'0 -2px 10px rgba(0,0,0,.25)'}},
+  return e('div',{style:{position:'fixed',left:0,right:0,bottom:lift||0,zIndex:190,background:'var(--hdr)',color:'#fff',borderTop:'2px solid var(--amber)',padding:'10px 12px',paddingBottom:'calc(10px + env(safe-area-inset-bottom,0px))',display:'flex',alignItems:'center',gap:10,fontSize:13,lineHeight:1.3,boxShadow:'0 -2px 10px rgba(0,0,0,.25)'}},
     e('span',{style:{fontFamily:'var(--h)',fontWeight:800,color:'var(--amber)',fontSize:18,lineHeight:1}},'m'),
     e('div',{style:{flex:1}},msg),
     env.android&&canInstall&&e('button',{onClick:install,style:{background:'var(--amber)',color:'#1e2a3a',border:0,borderRadius:8,padding:'7px 12px',fontWeight:800,fontSize:13,cursor:'pointer'}},'Install'),
@@ -10790,6 +11378,7 @@ function App(){
   const [screen,setScreen]=useState('home');
   const [deepLinkTab,setDeepLinkTab]=useState(null);
   const persistRole=r=>{setRole(r);lsSet(LS_ROLE,r);lsSet(LS_ROLE_TS,Date.now());};
+  const [h5Tab,setH5Tab]=useState('jobs'); /* v5.0.0 - which tab of the 5.0 home is open; only read when app_settings.ui5 is on */
   const [selJobId,setSelJobId]=useState(null);
   const [jobs,setJobs]=useState([]);
   /* v4.6.13 - mirror jobs for TopBar's lead picker (same pattern as syncLookups) */
@@ -11491,7 +12080,7 @@ function App(){
      exactly that many entries above the base: open a layer -> pushState; close a
      layer in-app -> history.go(-n) (popstate suppressed); phone Back -> popstate
      -> close the topmost layer. Nothing but {d} is stored in history. */
-  const navDepth=(screen!=='home'?1:0)+(showNew?1:0)+(showEdit?1:0)+(showDatabase?1:0)+(showSMS?1:0)+(showBroadcast?1:0)+(previewId?1:0)+(jobPinPending?1:0);
+  const navDepth=(screen!=='home'?1:0)+(showNew?1:0)+(showEdit?1:0)+(showDatabase?1:0)+(showSMS?1:0)+(showBroadcast?1:0)+(previewId?1:0)+(jobPinPending?1:0)+((ui5On()&&role!=='farmer'&&h5Tab!=='jobs')?1:0); /* v5.0.0 - a non-Jobs tab is one layer, so phone Back returns to Jobs first */
   const histRef=useRef({d:0,suppress:0,ready:false});
   const closeTopRef=useRef(()=>{});
   closeTopRef.current=()=>{
@@ -11507,6 +12096,7 @@ function App(){
     if(jobPinPending){setJobPinPending(null);return;}
     if(showDatabase){setShowDatabase(false);return;}
     if(screen!=='home'){goHome();return;}
+    if(ui5On()&&h5Tab!=='jobs'){setH5Tab('jobs');return;} /* v5.0.0 */
   };
   useEffect(()=>{
     try{window.history.replaceState({mg:true,d:0},'');}catch(e){}
@@ -11631,8 +12221,9 @@ function App(){
   return e('div',{style:{paddingTop:(!isOnline||(isOnline&&!isFreshState&&isLoaded.current)||(isOnline&&isFreshState&&isLoaded.current&&pendingCount>0))?20:0}},
     e(StatusBar),
     e(VersionWatch,{idle:screen==='home'&&!showNew&&!showEdit&&!showDatabase&&!showSMS&&!showBroadcast&&!jobPinPending}), /* v4.6.72m */
-    screen==='home'&&role!=='farmer'&&e(InstallNudge),
-    screen==='home'&&e(HomeScreen,{jobs,role,setRole:persistRole,onJob:goJob,onNew:()=>setShowNew(true),onDatabase:()=>setShowDatabase(true),onSchedule:goSchedule,contractorName:CONTRACTOR_NAME}),
+    screen==='home'&&role!=='farmer'&&e(InstallNudge,{lift:ui5On()?H5_TAB_LIFT:0}),
+    /* v5.0.0 - the 5.0 home, per contractor, behind app_settings.ui5. Farmer devices keep the existing screen. */
+    screen==='home'&&e((ui5On()&&role!=='farmer')?HomeScreen5:HomeScreen,{jobs,role,setRole:persistRole,onJob:goJob,onNew:()=>setShowNew(true),onDatabase:()=>setShowDatabase(true),onSchedule:goSchedule,contractorName:CONTRACTOR_NAME,tab:h5Tab,setTab:setH5Tab,farmList,crewList}),
     screen==='schedule'&&role!=='read_only'&&role!=='shed_lead'&&e(ScheduleScreen,{jobs,role,setRole:persistRole,onBack:goHome,onJob:goJob,onNew:()=>setShowNew(true),onNewDraft:()=>setShowNew(true),
       /* v4.6.59 — the roster writes straight to the job and saves it, so a week
          can be planned without opening each shed. */
