@@ -682,10 +682,11 @@ const LS_TALLY_QUEUE='mg_tally_queue_'+CONTRACTOR_SLUG; /* per-cell offline queu
 const LS_TALLY_DEAD='mg_tally_dead_'+CONTRACTOR_SLUG; /* v4.6.3g — quarantined cells (permanent rejection). Replayed once on boot in case the server-side blocker (e.g. missing kind constraint) was since fixed. */
 const LS_TALLY_META_QUEUE='mg_tally_meta_queue_'+CONTRACTOR_SLUG; /* v4.6.4 — offline/failed mob metadata (type/desc) updates to existing count cells; flushed alongside the tally queue. */
 const ROLE_TIMEOUT_HOURS=12; /* auto-reset after 12h inactivity */
-const APP_VERSION='v5.0.0';
+const APP_VERSION='v5.0.2';
 /* v4.6.73r (18 Nov 2026): HOME SCREEN KNOWS ALL MY RECORDS. Craig (Knights) is three crew records on one phone; 'My jobs' only matched the one his phone picked, so Deltroit was missing. My jobs and My tallies now count every record that shares my phone number (same rule as broadcasts since 72m). Chat identity, Viewed markers and pay unchanged. */
 /* v4.6.73q (16 Nov 2026): 'Also works as' is a one-line picker - rows only for people with a second role, '+ Add a second role' opens Who / Also as. No change to data, save or pay. */
 /* v4.6.73p (16 Nov 2026): ONE PERSON, SEVERAL ROLES ON A JOB. Jamie (CJ) shears and pens the same day. crewDetails[id].extraRoles (optional) + 'Also works as' in Edit Job. The board, shed grid, ganger pick, summary and the shed-runs pay loop read any of the person's roles; shed runs are paid as the person's shed role (primary when it is one, else the first extra). pieceIds unchanged in effect (counts already paid to whoever has them). Stand fee stays primary-role only. Without extraRoles nothing changes: replay harness 0 pay differences across every job in the database. */
+/* v5.0.2 (4 Dec 2026): 5.0 home, ADMIN GREETING. In Admin the greeting no longer uses the crew name picked on the phone (a phone that had picked Sara in View greeted the admin as Sara). It is app_settings.adminName when set, else the contractor name. Lead and crew unchanged. */
 /* v5.0.0 (3 Dec 2026): THE 5.0 HOME SCREEN, behind contractor_settings.app_settings.ui5 (off = the 75b home, untouched). Greeting by name over a dawn/day/night scene, a one-line Today card, one primary action, colour-coded job cards (In progress / Complete / Over-run), dashed Archive card, bottom tab bar (admin: Jobs, Chat, Pay Week, Stats, More; lead and crew: My jobs, My tallies, Chat). Tabs open the existing screens. Farmer screen unchanged. No pay, save, tally, Xero or database change. */
 /* v4.6.75b (3 Dec 2026): SMS HONESTY - every text sender now reads the server's reply through one helper (smsPost). The single job card, the farmer text and the PIN text used to show Sent/Texted when the text was refused; Broadcast and Send Job Cards showed done on a server error and never showed the per-recipient reason. A failed text now says why on screen and is logged as failed. */
 /* v4.6.75a (3 Dec 2026): HOTFIX - changing role (View <-> Lead/Admin/Farmer) with the Tallies tab open crashed the screen. BookPhotoPanel had a hook (the camera input ref, v4.6.73w) after its early return, so the hook count changed with the role (React #310/#300). The ref now sits above the early return. This, not slow settings, was the blank screen after Lead + PIN. */
@@ -9796,13 +9797,14 @@ function h5Clock(){
 }
 function h5LongDate(){return new Date().toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long'}).replace(/,/g,'');}
 function h5First(str){return String(str||'').trim().split(/\s+/)[0]||'';}
-/* First name: the bound crew record (lead: who unlocked Lead, else who this phone is);
-   an admin with no bound record gets the contractor name's first word; else nothing. */
+/* First name. Lead: who unlocked Lead, else who this phone is. Crew: who this phone is.
+   Admin (v5.0.2): app_settings.adminName when set, else the contractor name's first word; never
+   the phone's crew pick, because Admin is a shared PIN and the pick may be somebody else. */
 function h5FirstName(role){
+  if(role==='admin')return h5First((lsGet(LS_APP_SETTINGS)||{}).adminName)||h5First(CONTRACTOR_NAME);
   const id=role==='shed_lead'?(boundLeadId()||lsGet(LS_MY_ID)):lsGet(LS_MY_ID);
   const c=id?gc(id):null;
   if(c&&c.name)return h5First(c.name);
-  if(role==='admin')return h5First(CONTRACTOR_NAME);
   return '';
 }
 function H5Scene({pal}){
