@@ -624,10 +624,11 @@ const LS_TALLY_QUEUE='mg_tally_queue_'+CONTRACTOR_SLUG; /* per-cell offline queu
 const LS_TALLY_DEAD='mg_tally_dead_'+CONTRACTOR_SLUG; /* v4.6.3g — quarantined cells (permanent rejection). Replayed once on boot in case the server-side blocker (e.g. missing kind constraint) was since fixed. */
 const LS_TALLY_META_QUEUE='mg_tally_meta_queue_'+CONTRACTOR_SLUG; /* v4.6.4 — offline/failed mob metadata (type/desc) updates to existing count cells; flushed alongside the tally queue. */
 const ROLE_TIMEOUT_HOURS=12; /* auto-reset after 12h inactivity */
-const APP_VERSION='v4.6.73x';
+const APP_VERSION='v4.6.73y';
 /* v4.6.73r (18 Nov 2026): HOME SCREEN KNOWS ALL MY RECORDS. Craig (Knights) is three crew records on one phone; 'My jobs' only matched the one his phone picked, so Deltroit was missing. My jobs and My tallies now count every record that shares my phone number (same rule as broadcasts since 72m). Chat identity, Viewed markers and pay unchanged. */
 /* v4.6.73q (16 Nov 2026): 'Also works as' is a one-line picker - rows only for people with a second role, '+ Add a second role' opens Who / Also as. No change to data, save or pay. */
 /* v4.6.73p (16 Nov 2026): ONE PERSON, SEVERAL ROLES ON A JOB. Jamie (CJ) shears and pens the same day. crewDetails[id].extraRoles (optional) + 'Also works as' in Edit Job. The board, shed grid, ganger pick, summary and the shed-runs pay loop read any of the person's roles; shed runs are paid as the person's shed role (primary when it is one, else the first extra). pieceIds unchanged in effect (counts already paid to whoever has them). Stand fee stays primary-role only. Without extraRoles nothing changes: replay harness 0 pay differences across every job in the database. */
+/* v4.6.73y (3 Dec 2026): MERGED CREW RECORDS. A crew record with data.mergedInto=<id> is a tombstone from the duplicate-record merge: hidden from every list and picker, and any id still pointing at it (job.crew, job.leadId, this device's bound identity) resolves to the surviving record at load. No pay change. */
 /* v4.6.73x (3 Dec 2026): ERROR BOUNDARY + RENDER/JS ERROR LOGGING TO save_failures (reason render_error / js_error), settings load timeout (8s, logged), and a 'still loading settings' gate on the Lead button so a device that has never cached app_settings is not dropped onto the shared 6-digit Lead PIN. Trigger: Heinrich lead got a blank screen after Lead+PIN on a phone timing out every load. No pay change. */
 /* v4.6.73w (30 Nov 2026): BOOK PHOTO CAMERA BUTTON. Android's file picker opened the gallery with no camera; now 'Take photo' (capture=environment) opens the camera on Android and iOS, 'Choose from gallery' picks an existing photo. Same compress + upload path. */
 /* v4.6.73v (30 Nov 2026): Back on New Job / Edit Job asks 'Leave without saving?' first; Cancel puts the history entry back. */
@@ -1610,14 +1611,16 @@ async function dbLoad(){
       lsSet(LS_FARMS,result.farms);
       lsSet(LS_CREW,result.crew);
     }
+    result.crew=applyCrewMerges(result.crew,result.jobs); /* v4.6.73y - after the cache write, so the alias survives offline */
     return result;
   }catch(e){
     /* Offline or load_timeout — serve from cache */
     if(e.message==='load_timeout')logSaveFailure('timeout','dbLoad',e.message);
+    const _cj=lsGet(LS_JOBS)||[]; /* v4.6.73y */
     return{
-      jobs:lsGet(LS_JOBS)||[],
+      jobs:_cj,
       farms:lsGet(LS_FARMS)||[],
-      crew:lsGet(LS_CREW)||[],
+      crew:applyCrewMerges(lsGet(LS_CREW)||[],_cj),
       fromCache:true,
     };
   }
@@ -2300,6 +2303,24 @@ async function dbSaveCrew(member){
 let FARMS=[];
 let CREW=[];
 function syncLookups(farms,crew){FARMS.length=0;FARMS.push(...(farms||[]));CREW.length=0;CREW.push(...(crew||[]));}
+/* v4.6.73y - MERGED CREW RECORDS. mergedInto on a record = tombstone; MERGED_ALIAS maps the old
+   id to the survivor so nothing that still holds the old id (a stale job blob, a device bound
+   months ago) shows "Unknown" or a second copy of the person. */
+const MERGED_ALIAS={};
+function mergedTargetId(id){let x=id,n=0;while(x&&MERGED_ALIAS[x]&&n<5){x=MERGED_ALIAS[x];n++;}return x;}
+function applyCrewMerges(crew,jobs){
+  Object.keys(MERGED_ALIAS).forEach(k=>{delete MERGED_ALIAS[k];});
+  (crew||[]).forEach(c=>{if(c&&c.id&&c.mergedInto&&c.mergedInto!==c.id)MERGED_ALIAS[c.id]=c.mergedInto;});
+  const live=(crew||[]).filter(c=>!(c&&c.mergedInto));
+  if(!Object.keys(MERGED_ALIAS).length)return live;
+  (jobs||[]).forEach(j=>{ if(!j)return;
+    if(Array.isArray(j.crew)){const seen=new Set();j.crew=j.crew.map(mergedTargetId).filter(id=>{if(seen.has(id))return false;seen.add(id);return true;});}
+    if(j.leadId&&MERGED_ALIAS[j.leadId])j.leadId=mergedTargetId(j.leadId);
+  });
+  try{const my=lsGet(LS_MY_ID);if(my&&MERGED_ALIAS[my])lsSet(LS_MY_ID,mergedTargetId(my));
+      const ld=lsGet(LS_LEAD_ID);if(ld&&MERGED_ALIAS[ld])lsSet(LS_LEAD_ID,mergedTargetId(ld));}catch(e){}
+  return live;
+}
 /* v4.6.13 — DESIGNATED LEAD.
    Same shape as FARMS/CREW: a module-level mirror of the jobs array so TopBar can
    answer "is this person a lead anywhere?" without prop-drilling jobs through three
@@ -2343,7 +2364,7 @@ classerPerFleece:pick('classerPerFleece',undefined),classerFleeceThreshold:pick(
 };
 const INIT_JOBS=[];
 const gf=id=>FARMS.find(f=>f.id===id);
-const gc=id=>CREW.find(c=>c.id===id);
+const gc=id=>CREW.find(c=>c.id===id)||(MERGED_ALIAS[id]?CREW.find(c=>c.id===mergedTargetId(id)):undefined); /* v4.6.73y alias */
 /* getJobRole — returns the role this crew member had ON THIS JOB.
    Once a crew member is added to a job, their role is snapshotted in
    job.rates.crewDetails[id].role. Reads should always go through this so
