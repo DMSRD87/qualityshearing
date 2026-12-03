@@ -624,10 +624,11 @@ const LS_TALLY_QUEUE='mg_tally_queue_'+CONTRACTOR_SLUG; /* per-cell offline queu
 const LS_TALLY_DEAD='mg_tally_dead_'+CONTRACTOR_SLUG; /* v4.6.3g — quarantined cells (permanent rejection). Replayed once on boot in case the server-side blocker (e.g. missing kind constraint) was since fixed. */
 const LS_TALLY_META_QUEUE='mg_tally_meta_queue_'+CONTRACTOR_SLUG; /* v4.6.4 — offline/failed mob metadata (type/desc) updates to existing count cells; flushed alongside the tally queue. */
 const ROLE_TIMEOUT_HOURS=12; /* auto-reset after 12h inactivity */
-const APP_VERSION='v4.6.73z';
+const APP_VERSION='v4.6.75a';
 /* v4.6.73r (18 Nov 2026): HOME SCREEN KNOWS ALL MY RECORDS. Craig (Knights) is three crew records on one phone; 'My jobs' only matched the one his phone picked, so Deltroit was missing. My jobs and My tallies now count every record that shares my phone number (same rule as broadcasts since 72m). Chat identity, Viewed markers and pay unchanged. */
 /* v4.6.73q (16 Nov 2026): 'Also works as' is a one-line picker - rows only for people with a second role, '+ Add a second role' opens Who / Also as. No change to data, save or pay. */
 /* v4.6.73p (16 Nov 2026): ONE PERSON, SEVERAL ROLES ON A JOB. Jamie (CJ) shears and pens the same day. crewDetails[id].extraRoles (optional) + 'Also works as' in Edit Job. The board, shed grid, ganger pick, summary and the shed-runs pay loop read any of the person's roles; shed runs are paid as the person's shed role (primary when it is one, else the first extra). pieceIds unchanged in effect (counts already paid to whoever has them). Stand fee stays primary-role only. Without extraRoles nothing changes: replay harness 0 pay differences across every job in the database. */
+/* v4.6.75a (3 Dec 2026): HOTFIX - changing role (View <-> Lead/Admin/Farmer) with the Tallies tab open crashed the screen. BookPhotoPanel had a hook (the camera input ref, v4.6.73w) after its early return, so the hook count changed with the role (React #310/#300). The ref now sits above the early return. This, not slow settings, was the blank screen after Lead + PIN. */
 /* v4.6.73z (3 Dec 2026): READ THE BOOK v2 - the check sheet has a column strip (run / mob / type per page column, proposed from the shed staff run count, written headings and marks; never from number size); Apply builds missing runs and mobs then writes counts through writeTallyCell. SEND JOB CARDS - each farm contact has its own Send row. No pay change. */
 /* v4.6.73y (3 Dec 2026): MERGED CREW RECORDS. A crew record with data.mergedInto=<id> is a tombstone from the duplicate-record merge: hidden from every list and picker, and any id still pointing at it (job.crew, job.leadId, this device's bound identity) resolves to the surviving record at load. No pay change. */
 /* v4.6.73x (3 Dec 2026): ERROR BOUNDARY + RENDER/JS ERROR LOGGING TO save_failures (reason render_error / js_error), settings load timeout (8s, logged), and a 'still loading settings' gate on the Lead button so a device that has never cached app_settings is not dropped onto the shared 6-digit Lead PIN. Trigger: Heinrich lead got a blank screen after Lead+PIN on a phone timing out every load. No pay change. */
@@ -5230,6 +5231,7 @@ function BookPhotoPanel({job,viewDate,role,dayRuns,shearers,onApply,onApplyBook,
   const [busy,setBusy]=useState(false);
   const [msg,setMsg]=useState('');
   const fileRef=useRef();
+  const camRef=useRef(null); /* v4.6.73w; v4.6.75a - must stay ABOVE the early return below: a hook after it crashed the screen on every role change */
   useEffect(()=>{
     if(!canSee)return;
     let alive=true;setRec(null);setMsg('');
@@ -5242,7 +5244,6 @@ function BookPhotoPanel({job,viewDate,role,dayRuns,shearers,onApply,onApplyBook,
   },[job.id,viewDate,canSee]);
   if(!canSee)return null;
   const NOSIG="No signal \u2014 hold the phone, take it when you've got bars.";
-  const camRef=useRef(null); /* v4.6.73w */
   const doPick=()=>{if(!navigator.onLine){setMsg(NOSIG);return;}fileRef.current&&fileRef.current.click();};
   const doCam=()=>{if(!navigator.onLine){setMsg(NOSIG);return;}camRef.current&&camRef.current.click();};
   const onFile=async ev=>{
