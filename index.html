@@ -606,6 +606,10 @@ body.a2hs-on .h5c{padding-bottom:calc(176px + env(safe-area-inset-bottom,0px))}
 .h5-date{font-size:14px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .h5-link{background:none;border:0;color:#F5A54E;font-size:14px;font-weight:600;text-decoration:underline;cursor:pointer;min-height:44px;padding:0 6px;margin:-12px 0}
 .h5-box{background:#171F30;border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.h5-tally{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 6px}
+.h5-tile{background:#1F2A40;border-radius:12px;padding:10px 6px 9px;text-align:center;min-width:0}
+.h5-tile-n{font-family:var(--h);font-weight:700;font-size:30px;line-height:1.05;color:#F2F5FA;font-variant-numeric:tabular-nums}
+.h5-tile-l{font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:#9BA7BE;margin-top:3px}
 .h5-lbl{font-size:12px;font-weight:600;letter-spacing:.06em;color:#9BA7BE;text-transform:uppercase}
 .h5-primary{height:48px;border:0;border-radius:12px;background:#F08A24;color:#14100A;font-size:16px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;width:100%}
 .h5-card{background:#171F30;border-radius:16px;border-left:4px solid #3A465E;padding:16px;display:flex;flex-direction:column;gap:10px;cursor:pointer;text-align:left;color:#F2F5FA}
@@ -641,6 +645,95 @@ body.a2hs-on .h5c{padding-bottom:calc(176px + env(safe-area-inset-bottom,0px))}
 .h5-tab{flex:1;max-width:150px;min-width:0;background:none;border:0;color:#9BA7BE;font-family:var(--b);font-size:12px;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer}
 .h5-tab.on{color:#F08A24}
 .h5-dot{grid-area:1 / 1;justify-self:end;width:9px;height:9px;border-radius:99px;background:#F0625F;margin:-2px -4px 0 0}
+/* v5.0.5 pay week cards */
+.pw5-wrap{padding:0 16px 104px;max-width:760px;margin:0 auto}
+.pw5-pre{font-family:var(--m);font-size:11.5px;white-space:pre;overflow-x:auto;-webkit-overflow-scrolling:touch;line-height:1.55;margin:0;padding-bottom:6px}
+.pw5-sec{font-family:var(--h);font-size:13px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);margin:18px 2px 8px}
+.pw5-card{background:var(--card);border:1px solid var(--border);border-radius:16px;box-shadow:0 6px 18px rgba(16,24,40,.07);margin-bottom:12px;overflow:hidden}
+.pw5-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:14px 16px 12px}
+.pw5-name{font-family:var(--h);font-size:22px;font-weight:800;line-height:1.1;color:var(--text)}
+.pw5-role{font-size:12.5px;color:var(--muted);margin-top:3px}
+.pw5-net{text-align:right;flex-shrink:0}
+.pw5-netl{font-size:10.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+.pw5-netv{font-family:var(--n);font-size:22px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--text)}
+.pw5-line{padding:10px 16px;border-top:1px solid var(--border2)}
+.pw5-lmeta{font-size:12px;color:var(--muted);margin-bottom:2px}
+.pw5-lrow{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:14.5px;color:var(--text)}
+.pw5-amt{font-family:var(--n);font-weight:600;font-variant-numeric:tabular-nums;flex-shrink:0}
+.pw5-foot{display:flex;flex-wrap:wrap;gap:6px 18px;padding:10px 16px 12px;border-top:1px solid var(--border2);background:var(--card2)}
+.pw5-kv{font-size:12.5px;color:var(--muted)}
+.pw5-kv b{font-family:var(--n);font-weight:600;color:var(--text);font-variant-numeric:tabular-nums;margin-left:5px}
+.pw5-sum{background:var(--ink);border-color:var(--ink)}
+.pw5-sum .pw5-name,.pw5-sum .pw5-netv{color:#fff}
+.pw5-sum .pw5-netv{font-size:30px}
+.pw5-sum .pw5-role,.pw5-sum .pw5-netl,.pw5-sum .pw5-kv{color:rgba(255,255,255,.66)}
+.pw5-sum .pw5-kv b{color:#fff}
+.pw5-sum .pw5-foot{background:transparent;border-top-color:rgba(255,255,255,.14)}
+.pw5-note{padding:0 16px 12px;font-size:12.5px;color:rgba(255,255,255,.66)}
+.pw5-ok{padding:0 16px 14px;font-size:12.5px;color:#4ADE80;font-weight:600}
+.pw5-bad{padding:0 16px 14px;font-size:13px;color:#FF8A8A;font-weight:700}
+.pw5-empty{text-align:center;color:var(--muted);font-size:14px;padding:36px 0}
+.pw5-seg{display:flex;gap:4px;background:var(--card);border:1px solid var(--border);border-radius:999px;padding:4px;margin:0 auto 14px;max-width:320px}
+.pw5-segb{flex:1;min-height:40px;border:none;border-radius:999px;background:transparent;font-family:var(--b);font-size:13px;font-weight:700;color:var(--muted);cursor:pointer}
+.pw5-segb.on{background:var(--ink);color:#fff}
+/* v5.0.3 tally tab refresh (styling only; overrides the rules above) */
+:root{--amber:#F08A24;--amberD:rgba(240,138,36,.13);--amberB:rgba(240,138,36,.35);--n:'DM Sans',system-ui,sans-serif;--or:#F08A24;--orD:rgba(240,138,36,.13);--orB:rgba(240,138,36,.35);--ink:#171F30}
+/* date strip */
+.date-strip{padding:12px 16px;gap:8px}
+/* day totals as one card */
+.day-totals{margin:14px 16px 0;background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:0 6px 18px rgba(16,24,40,.07)}
+.dt-cell{padding:14px 16px}
+.dt-lbl{color:var(--or);font-size:11px;letter-spacing:1px}
+.dt-val{font-size:28px}
+.ds-chip{border-radius:14px;padding:9px 13px}
+.ds-chip.act{background:var(--or);border-color:var(--or)}
+.ds-chip.act .ds-day,.ds-chip.act .ds-num{color:#14100A}
+/* run card */
+.run-card{margin:14px 16px 0;border-radius:16px;border:1px solid var(--border);box-shadow:0 6px 18px rgba(16,24,40,.07)}
+.run-hdr{background:var(--card);border-bottom:1px solid var(--border2);padding:14px 16px}
+.run-num{width:34px;height:34px;border-radius:10px;background:var(--or);color:#14100A;font-size:19px}
+.run-title{color:var(--text);font-size:22px;font-weight:800}
+.run-total-lbl{color:var(--muted);font-size:11px;font-weight:600;letter-spacing:.3px}
+.run-total-val{font-family:var(--n);font-size:24px;font-weight:600;color:var(--text);font-variant-numeric:tabular-nums}
+.run-del{color:var(--dim)}
+/* mob */
+.mob-entry{padding:14px 16px 0}
+.mob-type-row{gap:10px;margin-bottom:10px}
+.mob-type-btn{border-radius:999px;padding:6px 13px;font-size:12.5px}
+.mob-type-btn.cr{background:var(--orD);border-color:var(--orB);color:#B45F0C}
+.mob-desc{font-size:15px;color:var(--text);padding:6px 0}
+.mob-desc:focus{border-bottom-color:var(--or)}
+.ro-inp,.ro-eff{font-family:var(--n)}
+.ro-eff{color:#B45F0C;font-weight:600}
+.ro-inp:focus{border-bottom-color:var(--or)}
+/* tally cells: 4 stands + total fit a 390px phone; total stays in view when there are more */
+.sh-grid{padding-bottom:16px}
+.sh-col{min-width:64px;padding:0 3px}
+.sh-col-name{font-size:12px;color:var(--muted);margin-bottom:8px}
+.sh-col-inp{width:58px;height:58px;border-radius:14px;border:1.5px solid var(--border);background:var(--card2);font-family:var(--n);font-size:24px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.2px}
+.sh-col-inp:not(:placeholder-shown){background:#fff;border-color:#C9D0E0;box-shadow:0 2px 6px rgba(16,24,40,.06)}
+.sh-col-inp:focus{border-color:var(--or);background:#fff;box-shadow:0 0 0 4px rgba(240,138,36,.22)}
+.sh-col-inp:disabled:not(:placeholder-shown){opacity:1;color:var(--text);-webkit-text-fill-color:var(--text)}
+.sh-col-inp::placeholder{color:#C3CADB}
+.sh-col-tot{min-width:64px;padding:0 3px;position:sticky;right:0;background:var(--card);box-shadow:-10px 0 10px -10px rgba(16,24,40,.18)}
+.sh-col-tot-lbl{font-size:10px;color:var(--muted);margin-bottom:8px;white-space:nowrap}
+.sh-col-tot-val{border-radius:14px;background:var(--ink);color:#fff;font-family:var(--n);font-size:21px;font-weight:600;font-variant-numeric:tabular-nums}
+/* add mob / add run */
+.add-mob-row{padding:12px 16px;gap:10px}
+.amsh,.amcr{border-radius:999px;padding:12px;font-size:13px}
+.amcr{background:var(--orD);border-color:var(--orB);color:#B45F0C}
+.add-run-btn{border-radius:16px;padding:16px;font-size:15px}
+/* totals tables + shed staff */
+.mob-totals,.sh-totals,.shed-section{margin:14px 16px 0;border-radius:16px;box-shadow:0 6px 18px rgba(16,24,40,.07)}
+.mt-hdr,.sht-hdr{background:var(--card);color:var(--or);font-size:12px;padding:12px 16px 8px;border-bottom:none;letter-spacing:1px}
+.mt-v,.sht-v,.s-val,.rs-val{font-family:var(--n);font-variant-numeric:tabular-nums}
+.mt-v,.sht-v{font-size:14px}
+.mt-row,.sht-row{padding:10px 14px}
+.shed-hdr{background:var(--card);color:var(--or);border-bottom:1px solid var(--border2);padding:12px 16px 8px}
+.role-grp-lbl{color:var(--muted);background:var(--bg)}
+.staff-rate-lbl{color:#B45F0C}
+.rs-btn{width:36px;height:36px;border-radius:10px}
+.jlc-num,.ds-num,.pct-lbl,.prog-of,.spr-tot,.spr-avg,.rate-inp,.rate-prefix,.lr-inp,.lr-prefix,.tr-inp,.sms-ph{font-family:var(--n);font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
@@ -682,10 +775,18 @@ const LS_TALLY_QUEUE='mg_tally_queue_'+CONTRACTOR_SLUG; /* per-cell offline queu
 const LS_TALLY_DEAD='mg_tally_dead_'+CONTRACTOR_SLUG; /* v4.6.3g — quarantined cells (permanent rejection). Replayed once on boot in case the server-side blocker (e.g. missing kind constraint) was since fixed. */
 const LS_TALLY_META_QUEUE='mg_tally_meta_queue_'+CONTRACTOR_SLUG; /* v4.6.4 — offline/failed mob metadata (type/desc) updates to existing count cells; flushed alongside the tally queue. */
 const ROLE_TIMEOUT_HOURS=12; /* auto-reset after 12h inactivity */
-const APP_VERSION='v5.0.2';
+const APP_VERSION='v5.0.10';
 /* v4.6.73r (18 Nov 2026): HOME SCREEN KNOWS ALL MY RECORDS. Craig (Knights) is three crew records on one phone; 'My jobs' only matched the one his phone picked, so Deltroit was missing. My jobs and My tallies now count every record that shares my phone number (same rule as broadcasts since 72m). Chat identity, Viewed markers and pay unchanged. */
 /* v4.6.73q (16 Nov 2026): 'Also works as' is a one-line picker - rows only for people with a second role, '+ Add a second role' opens Who / Also as. No change to data, save or pay. */
 /* v4.6.73p (16 Nov 2026): ONE PERSON, SEVERAL ROLES ON A JOB. Jamie (CJ) shears and pens the same day. crewDetails[id].extraRoles (optional) + 'Also works as' in Edit Job. The board, shed grid, ganger pick, summary and the shed-runs pay loop read any of the person's roles; shed runs are paid as the person's shed role (primary when it is one, else the first extra). pieceIds unchanged in effect (counts already paid to whoever has them). Stand fee stays primary-role only. Without extraRoles nothing changes: replay harness 0 pay differences across every job in the database. */
+/* v5.0.10 (7 Dec 2026): JOB COST CALCULATOR, answer B is a MARK-UP on cost again (Lachlan: cost plus 20% is what contractors use; call the box Mark-up %; the % at the end is the margin). B = cost x (1 + mark-up/100); rates.chargeMarkupPct, starts at 20, so 20 in shows a 16.7% margin. rates.chargeMarginPct (v5.0.8, test site only) is no longer read. Nothing here feeds pay. */
+/* v5.0.9 (6 Dec 2026): 5.0 home, TODAY IS A RUNNING TALLY. For Admin, the shared Lead PIN and View with no name picked, when a shed is running today the Today card shows three tiles (Shorn, Crutched, Crew out) above the sentence, which keeps the sheds count and the pay-week clause. A designated lead and crew keep their one sentence. Same figures as before; screen only. */
+/* v5.0.8 (6 Dec 2026): JOB COST CALCULATOR. (1) The settings can be typed freely: on-costs, mark-up and fee per head could not be emptied (the starting value sprang back as the last digit was deleted), so a phone could only change the last digit - mark-up stopped at 29, the fee at 1.99; there was never a limit. (2) Answer B is a profit MARGIN on the charge (cost / (1 - m)), not a mark-up on cost: 20 in shows 20.0% out. rates.chargeMarginPct; chargeMarkupPct is no longer read. (3) Answer C: enter the rate you charge per head (rates.chargeRateShear / chargeRateCrutch) and see the margin it leaves. Nothing here feeds pay. */
+/* v5.0.7 (6 Dec 2026): GIVE A PIN FROM THE SHED LEAD PICKER. In New Job / Edit Job, a person on the job with no PIN is a button under the Shed Lead list: tap, confirm, and they get a PIN and become the lead (before, the admin was sent to My Database, which has no PIN row when crew PINs are off). The chosen lead's PIN is shown under the list. Who can be lead, what a lead sees, the job card text and My Database are unchanged. */
+/* v5.0.6 (6 Dec 2026): pay week cards: the week totals are added up in the same order as the text report, so the week NET agrees to the cent (v5.0.5 could be one cent out on the total). */
+/* v5.0.5 (6 Dec 2026): PAY WEEK ON A PHONE. The Pay Week Report screen shows cards (week totals, then each worker: lines, gross, super, deductions, net) instead of the raw copy/print text, which wrapped on a phone. A Shed view / Office view switch flips between the cards and the text (phones open on Shed view, wide screens on Office view; the pick sticks on the device); Copy, Copy CSV, Print and Push to Xero are unchanged. Screen only: no pay function is touched. */
+/* v5.0.4 (6 Dec 2026): JOB COST CALCULATOR. Job > Admin: the unused Farmer Charge-out Rates inputs are replaced by a calculator (cost per head, shearing and crutching always apart; on-costs; fee per head or mark-up; week by week; this shed over time) and a Cost per shed list. A working tool: reads the pay figures, changes nothing in pay or Xero. */
+/* v5.0.3 (6 Dec 2026): TALLY TAB REFRESH, styling only. Numbers on the job screen move from JetBrains Mono (barred zero: 80 read as 88) to DM Sans via --n; run cards go light with the 5.0 home's orange; four stands and the mob total fit a phone and the mob total stays pinned; a filled cell in View mode is full contrast. Reports keep the fixed-width font. */
 /* v5.0.2 (4 Dec 2026): 5.0 home, ADMIN GREETING. In Admin the greeting no longer uses the crew name picked on the phone (a phone that had picked Sara in View greeted the admin as Sara). It is app_settings.adminName when set, else the contractor name. Lead and crew unchanged. */
 /* v5.0.0 (3 Dec 2026): THE 5.0 HOME SCREEN, behind contractor_settings.app_settings.ui5 (off = the 75b home, untouched). Greeting by name over a dawn/day/night scene, a one-line Today card, one primary action, colour-coded job cards (In progress / Complete / Over-run), dashed Archive card, bottom tab bar (admin: Jobs, Chat, Pay Week, Stats, More; lead and crew: My jobs, My tallies, Chat). Tabs open the existing screens. Farmer screen unchanged. No pay, save, tally, Xero or database change. */
 /* v4.6.75b (3 Dec 2026): SMS HONESTY - every text sender now reads the server's reply through one helper (smsPost). The single job card, the farmer text and the PIN text used to show Sent/Texted when the text was refused; Broadcast and Send Job Cards showed done on a server error and never showed the per-recipient reason. A failed text now says why on screen and is logged as failed. */
@@ -6005,7 +6106,7 @@ const flushMobDesc=(mid,v)=>{
     /* DAY TOTALS */
     e('div',{className:'day-totals'},
       e('div',{className:'dt-cell'},e('div',{className:'dt-lbl'},dtLbl),e('div',{className:'dt-val',style:{fontSize:(daySh>0&&dayCr>0)?'18px':undefined}},fmtSplit(daySh,dayCr))),
-      e('div',{className:'dt-cell'},e('div',{className:'dt-lbl'},'Shed Totals'),e('div',{className:'dt-sub'},e('span',{style:{fontFamily:'var(--m)',fontSize:'15px',fontWeight:700,color:'var(--muted)'}},fmtSplit(jobP.sh,jobP.cr))))
+      e('div',{className:'dt-cell'},e('div',{className:'dt-lbl'},'Shed Totals'),e('div',{className:'dt-sub'},e('span',{style:{fontFamily:'var(--n)',fontSize:'15px',fontWeight:600,color:'var(--muted)'}},fmtSplit(jobP.sh,jobP.cr))))
     ),
     !canEdit&&e('div',{className:'read-hint'},'👁 View only — shed lead or admin can edit tallies'),
     canEdit&&orderedShearers.length>=2&&e('div',{style:{padding:'10px 16px 0',display:'flex',gap:8,alignItems:'center'}},
@@ -6610,6 +6711,204 @@ function RCell({lbl,k,draft,onSet,hi,prefix,suffix,step}){
   );
 }
 
+/* == v5.0.4 (6 Dec 2026; built 4 Dec as v5.0.1) JOB COST CALCULATOR ==========================================
+   Reads payWeekJobData and the tallies; never writes to them. Shearing and crutching are
+   costed apart everywhere (Dale, 4 Dec: a blended cost per head "would never work out").
+   The day's shed-staff bill does not change with the work, so it is only DIVIDED:
+   every run with head carries an equal share of the day; a run of one type goes wholly to
+   that type; a mixed run (ewes and lambs) is divided by its tallies with a crutched sheep
+   weighted by crutch rate / shear rate, which tracks time on the board. The two sides
+   always add back to the pay figure. */
+const CC_ALL={start:'0000-00-00',end:'9999-99-99'};
+function ccNum(v,d){const n=parseFloat(v);return isFinite(n)?n:d;}
+function cc$(v){return '$'+(Math.round(v*100)/100).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});}
+function ccHd(cost,head){return head>0?('$'+(cost/head).toFixed(2)):'—';}
+function ccMobHead(mob,shIds){const cs=mob.counts||{};let n=0;if(!shIds.length)Object.values(cs).forEach(c=>{n+=c||0;});else shIds.forEach(id=>{n+=cs[id]||0;});return n;}
+/* share (0..1) of one day's shared costs that belongs to crutching */
+function ccDayCrShare(job,date,shIds){
+  const r=job.rates||{};const rS=Number(r.shearingPerHead)||0,rC=Number(r.crutchingPerHead)||0;
+  const both=rS>0&&rC>0;const wS=both?rS:1,wC=both?rC:1;
+  let sum=0,n=0;
+  (((job.runs||{})[date])||[]).forEach(run=>{let sv=0,cv=0;
+    mobsOf(run).forEach(mob=>{const h=ccMobHead(mob,shIds);if(mob.type==='Crutching')cv+=h*wC;else sv+=h*wS;});
+    if(sv+cv>0){sum+=cv/(sv+cv);n++;}});
+  return n?sum/n:(job.type==='Crutching'?1:0);
+}
+/* {sh,cr,days}: head, piece (incl. loadings and stand fees), staff (shed staff, pressing, cook), travel, wages */
+function ccSplit(job,period){
+  const P=period||CC_ALL;const inP=d=>d>=P.start&&d<=P.end;const shIds=pieceIds(job);
+  const mk=()=>({head:0,piece:0,staff:0,travel:0,wages:0});const sh=mk(),cr=mk();
+  const share={};let days=0,shareSum=0;
+  Object.keys(job.runs||{}).forEach(date=>{if(!inP(date))return;let sv=0,cv=0;
+    (job.runs[date]||[]).forEach(run=>mobsOf(run).forEach(mob=>{const h=ccMobHead(mob,shIds);if(mob.type==='Crutching')cv+=h;else sv+=h;}));
+    sh.head+=sv;cr.head+=cv;
+    if(sv+cv>0){days++;share[date]=ccDayCrShare(job,date,shIds);shareSum+=share[date];}});
+  const pShare=days?shareSum/days:(job.type==='Crutching'?1:0);
+  const head=sh.head+cr.head;
+  const put=(key,amt,f)=>{cr[key]+=amt*f;sh[key]+=amt*(1-f);};
+  Object.values(payWeekJobData(job,P)).forEach(w=>{(w.lines||[]).forEach(l=>{
+    const a=Number(l.amount)||0;if(!a)return;
+    if(l.kind==='shearing')sh.piece+=a;
+    else if(l.kind==='crutching')cr.piece+=a;
+    else if(l.kind==='team_loading')put('piece',a,head>0?cr.head/head:pShare);
+    else if(l.kind==='stand_fee')put('piece',a,pShare);
+    else if(l.kind==='travel')put('travel',a,pShare);
+    else put('staff',a,l.date?(share[l.date]!=null?share[l.date]:ccDayCrShare(job,l.date,shIds)):pShare);
+  });});
+  [sh,cr].forEach(x=>{x.wages=x.piece+x.staff+x.travel;});
+  return {sh,cr,days};
+}
+function ccJobOncost(job){return ccNum((job.rates||{}).chargeOncostPct,22);}
+function ccCost(x,oncostPct){return x.wages*(1+oncostPct/100);}
+/* every pay week of the contractor's from the job's first dated entry to its last (runs, shed
+   staff, cook, travel), so a week with pay but no head is not left out */
+function ccWeeks(job){
+  const pd=resolvePayDay([job]).pd;const ds={};
+  Object.keys(job.runs||{}).forEach(d=>{ds[d]=1;});
+  Object.values(payWeekJobData(job,CC_ALL)).forEach(w=>(w.lines||[]).forEach(l=>{if(l.date)ds[l.date]=1;}));
+  Object.values(job.travelTallies||{}).forEach(t=>Object.keys(t||{}).forEach(d=>{ds[d]=1;}));
+  const all=Object.keys(ds).filter(d=>/^\d{4}-\d\d-\d\d$/.test(d)).sort();if(!all.length)return [];
+  const out=[];let p=getPeriodForDate(all[0],pd);const last=all[all.length-1];
+  for(let i=0;i<520&&p.start<=last;i++){out.push(p);p=getPeriodForDate(addDays(p.start,7),pd);}
+  return out;
+}
+function ccWeekLabel(p){
+  const mo=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const a=p.start.split('-').map(Number),b=p.end.split('-').map(Number);
+  return a[2]+(a[1]===b[1]?'':' '+mo[a[1]-1])+'–'+b[2]+' '+mo[b[1]-1];
+}
+/* every tallied job on a farm, newest first, each costed at its own saved on-cost % */
+function ccFarmVisits(farmId,exceptId){
+  return (JOBS_LU||[]).filter(j=>j&&j.farmId===farmId&&j.id!==exceptId&&j.status!=='Draft').map(j=>{
+    const sp=ccSplit(j,CC_ALL);const oc=ccJobOncost(j);
+    return {job:j,sh:sp.sh,cr:sp.cr,shCost:ccCost(sp.sh,oc),crCost:ccCost(sp.cr,oc)};
+  }).filter(v=>v.sh.head+v.cr.head>0).sort((a,b)=>String(b.job.startDate||'').localeCompare(String(a.job.startDate||'')));
+}
+/* head-weighted: total cost / total head, each type on its own */
+function ccAvg(visits){
+  let sc=0,shh=0,cc=0,crh=0;
+  visits.forEach(v=>{if(v.sh.head>0){sc+=v.shCost;shh+=v.sh.head;}if(v.cr.head>0){cc+=v.crCost;crh+=v.cr.head;}});
+  return {sh:shh>0?sc/shh:null,cr:crh>0?cc/crh:null};
+}
+const ccPer=v=>v==null?'—':('$'+v.toFixed(2));
+const CC_G3={display:'grid',gridTemplateColumns:'1.3fr 1fr 1fr',gap:8,padding:'7px 0',borderBottom:'1px solid var(--border)',fontSize:12.5,alignItems:'baseline'};
+const CC_NUM={fontVariantNumeric:'tabular-nums',textAlign:'right'};
+function CostPerShed({onClose}){
+  const [sort,setSort]=useState('sh');
+  const [open,setOpen]=useState(null);
+  const farms=React.useMemo(()=>{
+    const ids={};(JOBS_LU||[]).forEach(j=>{if(j&&j.farmId&&j.status!=='Draft')ids[j.farmId]=1;});
+    return Object.keys(ids).map(fid=>{const v=ccFarmVisits(fid,null);if(!v.length)return null;const f=gf(fid);
+      return {fid,name:f?f.name:(v[0].job.jobName||'Unknown'),visits:v,avg:ccAvg(v)};}).filter(Boolean);
+  },[]);
+  const val=(f,k)=>f.avg[k]==null?-1:f.avg[k];
+  const list=farms.slice().sort((a,b)=>sort==='name'?a.name.localeCompare(b.name):(val(b,sort)-val(a,sort))||a.name.localeCompare(b.name));
+  const SB=(k,t)=>e('button',{key:k,type:'button','aria-pressed':sort===k,onClick:()=>setSort(k),style:{padding:'8px 12px',minHeight:40,borderRadius:8,border:'1px solid '+(sort===k?'var(--amber)':'var(--border)'),background:sort===k?'var(--amber)':'var(--card)',color:sort===k?'#000':'var(--muted)',fontWeight:700,fontSize:12,cursor:'pointer'}},t);
+  return e('div',{className:'overlay'},e('div',{className:'sheet',style:{maxWidth:760}},
+    e('div',{className:'sheet-handle'}),
+    e('div',{className:'sheet-title'},'Cost per shed'),
+    e('div',{className:'sheet-scroll'},e('div',{style:{padding:'12px 16px 20px'}},
+      e('div',{style:{fontSize:12.5,color:'var(--muted)',lineHeight:1.5,marginBottom:10}},'Average cost per head including on-costs, over every tallied job on the farm. Shearing and crutching are kept apart. Tap a farm for each visit.'),
+      e('div',{style:{display:'flex',gap:6,flexWrap:'wrap',marginBottom:6}},SB('sh','Dearest to shear'),SB('cr','Dearest to crutch'),SB('name','Name')),
+      list.length===0?e('div',{style:{padding:'24px 0',textAlign:'center',color:'var(--muted)',fontSize:13}},'No tallied jobs yet.')
+      :e('div',null,
+        e('div',{style:{...CC_G3,fontSize:10.5,fontWeight:800,letterSpacing:.4,textTransform:'uppercase',color:'var(--dim)'}},e('div',null,'Farm'),e('div',{style:CC_NUM},'Per head shorn'),e('div',{style:CC_NUM},'Per head crutched')),
+        list.map(f=>e('div',{key:f.fid,'data-cc':'farm'},
+          e('button',{type:'button','aria-expanded':open===f.fid,onClick:()=>setOpen(open===f.fid?null:f.fid),style:{...CC_G3,width:'100%',background:'none',border:'none',borderBottom:'1px solid var(--border)',color:'var(--text)',textAlign:'left',cursor:'pointer',minHeight:44,fontFamily:'inherit'}},
+            e('div',null,e('div',{style:{fontWeight:700}},f.name),e('div',{style:{fontSize:11,color:'var(--dim)'}},f.visits.length+' visit'+(f.visits.length===1?'':'s'))),
+            e('div',{style:{...CC_NUM,fontWeight:800}},ccPer(f.avg.sh)),e('div',{style:{...CC_NUM,fontWeight:800}},ccPer(f.avg.cr))),
+          open===f.fid&&f.visits.map(v=>e('div',{key:v.job.id,style:{...CC_G3,color:'var(--muted)',paddingLeft:10}},
+            e('div',null,(v.job.startDate?fmtDate(v.job.startDate):'')+' · #'+v.job.jobNumber),
+            e('div',{style:CC_NUM},ccHd(v.shCost,v.sh.head)),e('div',{style:CC_NUM},ccHd(v.crCost,v.cr.head))))))))),
+    e('div',{className:'sheet-footer'},e('button',{onClick:onClose,style:{width:'100%',padding:'12px',borderRadius:8,border:'none',background:'var(--card2)',color:'var(--text)',fontWeight:700,fontSize:14,cursor:'pointer'}},'Close'))));
+}
+/* v5.0.8 - one calculator setting. The box keeps the text being typed, so it can be emptied and
+   retyped (before, `draft[k] ?? default` put the starting value back the moment the box was
+   empty, and a phone could only change the last digit). Empty = the starting value applies, shown
+   greyed as the placeholder. What goes to the draft is a number or undefined, as before. */
+function CcIn({lbl,name,dflt,ph,step,val,onSet}){
+  const show=v=>v==null?(dflt==null?'':String(dflt)):String(v);
+  const [txt,setTxt]=useState(()=>show(val));
+  /* the draft changed from outside this box (not by typing here): show it */
+  useEffect(()=>{const n=parseFloat(txt);const mine=isFinite(n)?n:undefined;const cur=val==null?undefined:val;
+    if(mine!==cur&&!(txt===''&&cur===undefined))setTxt(show(val));},[val]);
+  return e('div',{className:'rate-cell'},e('div',{className:'rate-lbl'},lbl),
+    e('input',{className:'rate-inp',type:'number',inputMode:'decimal',step:step||'0.05','aria-label':lbl,placeholder:ph||(dflt==null?'':String(dflt)),onWheel:ev=>ev.currentTarget.blur(),'data-cc-in':name,
+      value:txt,onChange:ev=>{const v=ev.target.value;setTxt(v);const n=parseFloat(v);onSet(name,v===''||!isFinite(n)?undefined:n);}}));
+}
+function CostCalc({job,draft,onSet}){
+  const [showAll,setShowAll]=useState(false);
+  const all=ccSplit(job,CC_ALL);
+  const oc=ccNum(draft.chargeOncostPct,22),mku=ccNum(draft.chargeMarkupPct,20); /* v5.0.10 - a mark-up on cost (v5.0.8 had a margin on the charge) */
+  const feeS=ccNum(draft.chargeFeePerHead,1.25),feeC=ccNum(draft.chargeFeePerHeadCrutch,null);
+  const rateS=ccNum(draft.chargeRateShear,null),rateC=ccNum(draft.chargeRateCrutch,null); /* v5.0.8 - the rate the contractor charges; blank until set */
+  const weeks=React.useMemo(()=>ccWeeks(job).map(p=>({p,sp:ccSplit(job,p)})).filter(w=>w.sp.sh.head+w.sp.cr.head>0||w.sp.sh.wages+w.sp.cr.wages>0.005),[job]);
+  const visits=React.useMemo(()=>ccFarmVisits(job.farmId,job.id),[job.farmId,job.id]);
+  const avg=ccAvg(visits);
+  const cols=[];
+  if(all.sh.head>0)cols.push({k:'sh',t:'Shearing',unit:'shorn',x:all.sh,fee:feeS,rate:rateS});
+  if(all.cr.head>0)cols.push({k:'cr',t:'Crutching',unit:'crutched',x:all.cr,fee:feeC,rate:rateC});
+  const g={...CC_G3,gridTemplateColumns:'1.3fr'+cols.map(()=>' 1fr').join('')};
+  const row=(lbl,f,hi)=>e('div',{key:lbl,style:{...g,fontWeight:hi?800:500}},e('div',{style:{color:hi?'var(--text)':'var(--muted)'}},lbl),cols.map(c=>e('div',{key:c.k,style:CC_NUM,'data-cc':c.k},f(c))));
+  const inp=(lbl,k,dflt,ph,step)=>e(CcIn,{key:k,lbl,name:k,dflt,ph,step,val:draft[k],onSet}); /* v5.0.8 */
+  const charge=c=>{const cost=ccCost(c.x,oc),h=c.x.head;
+    const line=(tag,sub,total,margin)=>e('div',{key:tag,style:{marginTop:6,fontSize:12,lineHeight:1.5}},
+      e('div',{style:{color:'var(--dim)',fontSize:11}},sub),
+      e('div',null,e('b',{style:{fontSize:17,fontVariantNumeric:'tabular-nums'}},ccHd(total,h)),' per head · total ',e('b',null,cc$(total))),
+      e('div',{'data-cc-margin':tag,style:{color:margin<-0.005?'var(--red)':'var(--muted)'}},(margin<-0.005?'Loss ':'Margin ')+cc$(Math.abs(margin))+' · '+ccHd(Math.abs(margin),h)+'/hd · '+(total>0?((margin/total)*100).toFixed(1):'0.0')+'%'));
+    const note=(tag,txt)=>e('div',{key:tag,'data-cc-note':tag,style:{marginTop:6,fontSize:12,color:'var(--muted)'}},txt);
+    return e('div',{key:c.k,'data-cc-charge':c.k,style:{flex:1,minWidth:150,padding:'10px 12px',borderRadius:10,background:'var(--card2)',border:'1px solid var(--border)'}},
+      e('div',{style:{fontSize:12,fontWeight:800}},'Charge for '+c.t.toLowerCase()),
+      c.fee==null?e('div',{style:{marginTop:6,fontSize:12,color:'var(--muted)'}},'A · Set a crutching fee per head to see this.')
+        :line('A','A · cost + $'+c.fee.toFixed(2)+' a head',cost+c.fee*h,c.fee*h),
+      line('B','B · cost + '+mku+'% mark-up',cost*(1+mku/100),cost*mku/100),
+      c.rate==null?note('C','C · Enter the rate you charge to see your margin.')
+        :line('C','C · at your rate of $'+c.rate.toFixed(2)+' a head',c.rate*h,c.rate*h-cost));};
+  const sec=t=>e('div',{style:{fontSize:10.5,fontWeight:800,letterSpacing:.4,textTransform:'uppercase',color:'var(--dim)',padding:'14px 0 2px'}},t);
+  const g5={...CC_G3,gridTemplateColumns:'1.2fr 1fr 1fr 1fr 1fr .5fr',fontSize:12};
+  const wkRow=(key,lbl,sp,hi)=>(sp.sh.head+sp.cr.head===0)
+    ?e('div',{key,'data-cc-week':key,style:g5},e('div',null,lbl),e('div',{style:{gridColumn:'2 / -1',textAlign:'right',color:'var(--muted)'}},'No head tallied \u00b7 '+cc$(sp.sh.wages+sp.cr.wages)+' wages'))
+    :e('div',{key,'data-cc-week':key,style:{...g5,fontWeight:hi?800:500}},e('div',null,lbl),
+    e('div',{style:CC_NUM},sp.sh.head?sp.sh.head.toLocaleString():'–'),e('div',{style:CC_NUM},sp.sh.head?ccHd(ccCost(sp.sh,oc),sp.sh.head):'–'),
+    e('div',{style:CC_NUM},sp.cr.head?sp.cr.head.toLocaleString():'–'),e('div',{style:CC_NUM},sp.cr.head?ccHd(ccCost(sp.cr,oc),sp.cr.head):'–'),
+    e('div',{style:CC_NUM},sp.days));
+  return e('div',{className:'admin-section','data-cc':'calc'},
+    e('div',{className:'admin-sec-hdr'},
+      e('div',{className:'admin-sec-title'},'Job Cost Calculator'),
+      e('div',{className:'admin-sec-sub'},'What this job costs you per head, shearing and crutching apart, and what to charge. A working tool: nothing here changes pay or Xero.')),
+    e('div',{style:{padding:'4px 14px 14px'}},
+      cols.length===0?e('div',{style:{fontSize:12.5,color:'var(--muted)',padding:'10px 0'}},'No head tallied yet. Figures appear as the job is tallied.')
+      :e('div',null,
+        e('div',{style:{...g,fontSize:10.5,fontWeight:800,letterSpacing:.4,textTransform:'uppercase',color:'var(--dim)'}},e('div',null,'Job so far'),cols.map(c=>e('div',{key:c.k,style:CC_NUM},c.t))),
+        row('Head',c=>c.x.head.toLocaleString()+' '+c.unit),
+        row('Shearer / crutcher wages',c=>cc$(c.x.piece)),
+        row('Shed staff, pressing, cook',c=>cc$(c.x.staff)),
+        row('Travel',c=>cc$(c.x.travel)),
+        row('Wages',c=>cc$(c.x.wages),true),
+        row('Cost incl. on-costs ('+oc+'%)',c=>cc$(ccCost(c.x,oc)),true),
+        e('div',{style:{...g,borderBottom:'none',fontWeight:800,fontSize:14}},e('div',null,'Cost per head'),cols.map(c=>e('div',{key:c.k,style:{...CC_NUM,fontSize:18},'data-cc-hd':c.k},ccHd(ccCost(c.x,oc),c.x.head)))))),
+    e('div',{className:'rate-grid',style:{borderTop:'1px solid var(--border)'}},
+      inp('On-costs % (super, WorkCover; on wages and travel)','chargeOncostPct',22,null,'1'),
+      inp('Mark-up % (added to your cost)','chargeMarkupPct',20,null,'1'),
+      inp('Fee per head, shearing $','chargeFeePerHead',1.25),
+      inp('Fee per head, crutching $','chargeFeePerHeadCrutch',null,'not set'),
+      inp('Rate you charge per head, shearing $','chargeRateShear',null,'not set'),
+      inp('Rate you charge per head, crutching $','chargeRateCrutch',null,'not set')),
+    e('div',{style:{padding:'0 14px 14px'}},
+      cols.length>0&&e('div',{style:{display:'flex',gap:10,flexWrap:'wrap',marginTop:12}},cols.map(charge)),
+      weeks.length>1&&e('div',{'data-cc':'weeks'},sec('Week by week'),
+        e('div',{style:{...g5,fontSize:10,fontWeight:800,textTransform:'uppercase',color:'var(--dim)'}},e('div',null,'Pay week'),e('div',{style:CC_NUM},'Shorn'),e('div',{style:CC_NUM},'$/hd'),e('div',{style:CC_NUM},'Crutched'),e('div',{style:CC_NUM},'$/hd'),e('div',{style:CC_NUM},'Days')),
+        weeks.map(w=>wkRow(w.p.start,ccWeekLabel(w.p),w.sp)),
+        wkRow('all','Whole job',all,true)),
+      visits.length>0&&e('div',{'data-cc':'history'},sec('This shed over time'),
+        e('div',{style:{...CC_G3,fontSize:10,fontWeight:800,textTransform:'uppercase',color:'var(--dim)'}},e('div',null,'Earlier visit'),e('div',{style:CC_NUM},'Per head shorn'),e('div',{style:CC_NUM},'Per head crutched')),
+        visits.map(v=>e('div',{key:v.job.id,style:CC_G3},e('div',{style:{color:'var(--muted)'}},(v.job.startDate?fmtDate(v.job.startDate):'')+' · #'+v.job.jobNumber),
+          e('div',{style:CC_NUM},ccHd(v.shCost,v.sh.head)),e('div',{style:CC_NUM},ccHd(v.crCost,v.cr.head)))),
+        e('div',{style:{...CC_G3,fontWeight:800,borderBottom:'none'},'data-cc':'avg'},e('div',null,'Average of '+visits.length+' earlier visit'+(visits.length===1?'':'s')),e('div',{style:CC_NUM},ccPer(avg.sh)),e('div',{style:CC_NUM},ccPer(avg.cr)))),
+      e('button',{type:'button','data-cc':'open-all',onClick:()=>setShowAll(true),style:{marginTop:14,width:'100%',minHeight:44,borderRadius:8,border:'1px solid var(--border)',background:'var(--card2)',color:'var(--text)',fontWeight:700,fontSize:13,cursor:'pointer'}},'Cost per shed: all farms'),
+      e('div',{style:{fontSize:11,color:'var(--dim)',marginTop:8,lineHeight:1.5}},'Shed staff, cook and travel are divided between shearing and crutching by the runs worked; a mixed run is divided by its tallies. Mess and sundries are deductions from crew, not a cost to you. Save Rates keeps these settings with the job.')),
+    showAll&&e(CostPerShed,{onClose:()=>setShowAll(false)}));
+}
 function AdminTab({job,setJob,onEdit,onDeleteFarm,onDeleteJob,onPublish}){
   /* v4.6.53 — count what the delete will destroy, so the confirm is honest
      rather than a generic warning. */
@@ -7117,14 +7416,8 @@ function AdminTab({job,setJob,onEdit,onDeleteFarm,onDeleteJob,onPublish}){
       )
     ),
 
-    /* FARMER CHARGE-OUT RATES */
-    e('div',{className:'admin-section'},
-      e('div',{className:'admin-sec-hdr'},e('div',{className:'admin-sec-title'},'Farmer Charge-out Rates'),e('div',{className:'admin-sec-sub'},'What the contractor charges the farmer — separate from crew pay rates')),
-      e('div',{className:'rate-grid'},
-        e(RCell,{lbl:'Shearing $/head',k:'farmerShearingRate',prefix:'$',draft,onSet:set}),
-        e(RCell,{lbl:'Crutching $/head',k:'farmerCrutchingRate',prefix:'$',draft,onSet:set})
-      )
-    ),
+    /* JOB COST CALCULATOR (v5.0.4) - replaces the unused farmer charge-out inputs */
+    e(CostCalc,{job,draft,onSet:set}),
 
     /* SAVE BUTTON */
     e('div',{className:'admin-section'},
@@ -7898,7 +8191,7 @@ function JobDetailScreen({job,setJob,role,setRole,stale,onBack,onSend,onBroadcas
             ?e('button',{className:'status-btn',onClick:cycleStatus,title:'Tap to change status'},e(Bdg,{status:job.status}),e('span',{className:'status-hint'},'tap to change'))
             :e(Bdg,{status:job.status}),
           e('span',{className:'pill'},job.type),
-          e('span',{style:{fontFamily:'var(--m)',fontSize:'11px',color:'rgba(255,255,255,.4)'}},'#'+job.jobNumber)
+          e('span',{style:{fontFamily:'var(--n)',fontSize:'12px',fontWeight:600,color:'rgba(255,255,255,.55)'}},'#'+job.jobNumber)
         ),
         (role==='admin'||role==='shed_lead')&&farm&&farm.farmerPhone&&e('div',{style:{marginTop:6,fontSize:13}}, /* v4.6.11 - farmer emergency contact */
           e('a',{href:'tel:'+String(farm.farmerPhone).replace(/\s+/g,''),style:{color:'var(--amber)',textDecoration:'none',fontWeight:700}},'🌾 '+(farm.farmerName||'Farmer')+' \u2014 '+farm.farmerPhone))
@@ -8572,8 +8865,13 @@ function AddCrewForm({onAdd,onCancel}){
 /* v4.6.13 - DESIGNATED LEAD picker. Shared by New Job and Edit Job so the two can never
    drift. Candidates are the crew ALREADY ON THIS JOB — a lead who is not at the shed is
    not a lead. A worker with no PIN cannot be designated (they would have nothing to
-   unlock with); the field says so rather than silently omitting them. */
-function LeadPickField({selCrew,crewList,leadId,setLeadId}){
+   unlock with); the field says so rather than silently omitting them.
+   v5.0.7 - the field no longer sends the admin to My Database for it (which has no PIN row
+   at all when crew PINs are off). Each person with no PIN is a button: tap, confirm, and
+   they get a PIN (genCrewPin, as My Database gives) and become the lead. The chosen lead's
+   PIN is shown here; New Job and Edit Job are admin-only screens, as My Database is. */
+function LeadPickField({selCrew,crewList,leadId,setLeadId,updCrew}){
+  const [askPin,setAskPin]=useState(null); /* v5.0.7 - crew id awaiting the yes/no. Declared BEFORE the early return: hook order. */
   if(!designatedLeadsOn())return null;
   const onJob=(selCrew||[]).map(id=>(crewList||[]).find(c=>c.id===id)).filter(Boolean);
   const eligible=onJob.filter(c=>c.pin);
@@ -8581,6 +8879,14 @@ function LeadPickField({selCrew,crewList,leadId,setLeadId}){
   /* A lead dropped from the job's crew must not stay designated. Resolved for display
      here (never setState during render); the modals sanitise again on submit. */
   const effLead=(selCrew||[]).includes(leadId)?leadId:'';
+  const leadRec=effLead?eligible.find(c=>c.id===effLead):null;
+  const asking=askPin?pinless.find(c=>c.id===askPin):null;
+  const givePin=c=>{
+    if(!updCrew||c.pin)return;
+    updCrew(Object.assign({},c,{pin:genCrewPin()}));
+    setLeadId(c.id);setAskPin(null);
+  };
+  const chip={background:'var(--card2)',border:'1px solid var(--border)',borderRadius:8,padding:'7px 11px',color:'var(--text)',fontWeight:700,fontSize:12,cursor:'pointer'};
   return e(FF,{label:'Shed lead (optional)'},
     e('div',null,
       e('select',{className:'if-sel',value:effLead,onChange:ev=>setLeadId(ev.target.value)},
@@ -8591,8 +8897,20 @@ function LeadPickField({selCrew,crewList,leadId,setLeadId}){
         effLead
           ?'📋 They unlock Lead with their own 4-digit PIN and see only this shed.'
           :'📋 Leave blank and the shared Lead PIN opens this job as usual.'),
-      pinless.length>0&&e('div',{style:{fontSize:'11px',color:'var(--muted)',marginTop:4}},
-        'No PIN yet: '+pinless.map(c=>c.name).join(', ')+' — set one in My Database to designate them.')
+      leadRec&&e('div',{'data-leadpin':leadRec.id,style:{fontSize:'12px',marginTop:4}},
+        leadRec.name+'\u2019s PIN: ',e('b',{style:{letterSpacing:2}},String(leadRec.pin)),'. It is in their job card text when you send it.'),
+      pinless.length>0&&(updCrew
+        ?e('div',{style:{marginTop:8}},
+            e('div',{style:{fontSize:'11px',color:'var(--muted)',marginBottom:6}},'No PIN yet. Tap a name to give them a PIN and make them lead:'),
+            asking
+              ?e('div',{'data-askpin':asking.id,style:{display:'flex',gap:8,alignItems:'center',flexWrap:'wrap'}},
+                  e('span',{style:{fontSize:12,fontWeight:600}},'Give '+asking.name+' a PIN and make them lead?'),
+                  e('button',{type:'button','data-givepin-yes':asking.id,onClick:()=>givePin(asking),style:Object.assign({},chip,{background:'var(--amber)',border:'none',color:'#000'})},'Yes'),
+                  e('button',{type:'button',onClick:()=>setAskPin(null),style:chip},'No'))
+              :e('div',{style:{display:'flex',gap:6,flexWrap:'wrap'}},
+                  pinless.map(c=>e('button',{key:c.id,type:'button','data-givepin':c.id,onClick:()=>setAskPin(c.id),style:chip},c.name))))
+        :e('div',{style:{fontSize:'11px',color:'var(--muted)',marginTop:4}},
+            'No PIN yet: '+pinless.map(c=>c.name).join(', ')+' — set one in My Database to designate them.'))
     )
   );
 }
@@ -8620,7 +8938,7 @@ function positionsShort(job){
     short+=Math.max(0,need-positionsFilled(job,r));});
   return short;
 }
-function NewJobModal({onClose,onCreate,farmList,crewList,addFarm,addCrew,jobs}){
+function NewJobModal({onClose,onCreate,farmList,crewList,addFarm,addCrew,jobs,updCrew}){
   /* Only UI-driving state — NO controlled text inputs */
   const [type,setType]=useState('Shearing');
   const [farmId,setFarmId]=useState('');
@@ -8805,7 +9123,7 @@ function NewJobModal({onClose,onCreate,farmList,crewList,addFarm,addCrew,jobs}){
           showAddCrew&&e(AddCrewForm,{key:'add-crew',onAdd:handleAddCrew,onCancel:()=>setShowAddCrew(false)})
         )
       ),
-      e(LeadPickField,{selCrew,crewList,leadId,setLeadId}),
+      e(LeadPickField,{selCrew,crewList,leadId,setLeadId,updCrew}),
       submitErr&&e('div',{style:{padding:'0 16px 12px',fontSize:'13px',color:'var(--red)',fontWeight:600}},submitErr)
     ),
     e('div',{style:{position:'fixed',bottom:0,left:0,right:0,background:'var(--card)',borderTop:'1px solid var(--border)',padding:'12px 16px',display:'flex',gap:8,zIndex:10}},
@@ -8819,7 +9137,7 @@ function NewJobModal({onClose,onCreate,farmList,crewList,addFarm,addCrew,jobs}){
   );
 }
 /* ── EDIT JOB SCREEN ── */
-function EditJobScreen({job,onSave,onClose,farmList,addFarm,crewList,addCrew}){
+function EditJobScreen({job,onSave,onClose,farmList,addFarm,crewList,addCrew,updCrew}){
   const [farmId,setFarmId]=useState(job.farmId||'');
   const [type,setType]=useState(job.type||'Shearing');
   const [evos,setEvos]=useState(job.evos||'Supplied at shed');
@@ -9020,7 +9338,7 @@ function EditJobScreen({job,onSave,onClose,farmList,addFarm,crewList,addCrew}){
           showAddCrew&&e(AddCrewForm,{key:'add-crew',onAdd:handleAddCrew,onCancel:()=>setShowAddCrew(false)})
         )
       ),
-      e(LeadPickField,{selCrew,crewList,leadId,setLeadId}),
+      e(LeadPickField,{selCrew,crewList,leadId,setLeadId,updCrew}),
       submitErr&&e('div',{style:{padding:'0 16px 12px',fontSize:'13px',color:'var(--red)',fontWeight:600}},submitErr)
     ),
     e('div',{style:{position:'fixed',bottom:0,left:0,right:0,background:'var(--card)',borderTop:'1px solid var(--border)',padding:'12px 16px',display:'flex',gap:10,zIndex:10}},
@@ -9747,7 +10065,7 @@ function HomeScreen({jobs:allJobs,role,setRole,onJob,onNew,onDatabase,onSchedule
           e('button',{onClick:function(){setPwOffset(function(o){return o-1;});},style:navBtn},'\u2039 Prev'),
           e('div',{style:{fontWeight:700,fontSize:13}},fmtPeriodLabel(period.start,period.end)+(pwOffset===0?' \u00b7 current':'')),
           e('button',{onClick:function(){setPwOffset(function(o){return o+1;});},disabled:pwOffset>=0,style:Object.assign({},navBtn,{opacity:pwOffset>=0?0.4:1})},'Next \u203a')),
-        e('pre',{style:{fontFamily:'var(--m)',fontSize:11.5,whiteSpace:'pre-wrap',wordWrap:'break-word',padding:'0 16px 96px',lineHeight:1.55}},txt),
+        e(PayWeekBody,{jobs:jobs,period:period,txt:txt,pwView:pwView}),
         e('div',{style:{position:'fixed',bottom:0,left:0,right:0,display:'flex',gap:8,padding:'12px 16px',background:'var(--card)',borderTop:'1px solid var(--border)'}},
           e('button',{onClick:function(){doCopy(txt,setPwCopied);},style:ftBtn},pwCopied?'\u2713 Copied':'Copy'),
           pwView==='pay'&&e('button',{onClick:function(){doCopy(generatePayWeekCSV(jobs,period),setPwCsv);},style:ftBtn},pwCsv?'\u2713 CSV copied':'Copy CSV'),
@@ -9898,6 +10216,76 @@ function JobCard5({job,onClick,wb}){
 }
 /* The Pay Week sheet, lifted from HomeScreen by the patcher. The body between the two
    markers is the same text; setShowPayWeek(false) inside it closes through onClose. */
+/* == v5.0.5 (6 Dec 2026) PAY WEEK ON A PHONE ================================================
+   The screen view of the Pay Week Report. Reads payWeekJobData and adds it up exactly as
+   generatePayWeekReport and generatePayWeekCSV do; writes nothing. The text report stays the
+   thing that is copied, printed and cross-checked. */
+function payWeekView(jobs,period){
+  const per={};
+  (jobs||[]).forEach(job=>{const data=payWeekJobData(job,period);Object.keys(data).forEach(id=>{const w=data[id];
+    if(!per[id])per[id]={id,name:w.name,role:w.role,lines:[],piece:0,teamLoad:0,staffEarn:0,travel:0,stand:0,standSuper:0,tax:0,mess:0,sundries:0};
+    const p=per[id];p.lines=p.lines.concat(w.lines);
+    ['piece','teamLoad','staffEarn','travel','stand','standSuper','tax','mess','sundries'].forEach(k=>{p[k]+=w[k]||0;});});});
+  /* v5.0.6: totals first, in the order the workers were met - the text report's order - so the
+     floating-point sums are the same sums and the week NET agrees to the cent. */
+  const met=Object.values(per).filter(w=>w.lines.length||w.mess>0||w.sundries>0);
+  let tg=0,ts=0,tt=0,tm=0,tsu=0;
+  met.forEach(w=>{const g=w.piece+w.teamLoad+w.staffEarn+w.travel+w.stand;tg+=g;ts+=w.piece+w.teamLoad+w.staffEarn+w.standSuper;tt+=w.tax;tm+=w.mess;tsu+=w.sundries;});
+  const workers=met.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(w=>{
+    const gross=w.piece+w.teamLoad+w.staffEarn+w.travel+w.stand;
+    const superable=w.piece+w.teamLoad+w.staffEarn+w.standSuper;
+    return {id:w.id,name:w.name,role:w.role,sh:w.role==='Shearer'||w.role==='Crutcher',
+      lines:w.lines.slice().sort((a,b)=>{const ad=a.date||'9999',bd=b.date||'9999';return ad<bd?-1:ad>bd?1:0;}),
+      gross,superable,sup:superable*SUPER_RATE,tax:w.tax,mess:w.mess,sundries:w.sundries,net:gross-w.tax-w.mess-w.sundries};
+  });
+  return {workers,tot:{gross:tg,superable:ts,sup:ts*SUPER_RATE,tax:tt,mess:tm,sundries:tsu,net:tg-tt-tm-tsu}};
+}
+function pw5Money(n){const v=Number(n)||0;return (v<0?'-':'')+'$'+Math.abs(v).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,',');}
+function PayWeekBody({jobs,period,txt,pwView}){
+  /* Shed view = cards, Office view = the text. A phone opens on Shed view, a wide screen on Office view; the pick sticks on that device. */
+  const [asText,setAsText]=useState(()=>{const sv=lsGet('mg_pwview_'+CONTRACTOR_SLUG);return sv==='text'?true:sv==='cards'?false:(typeof window!=='undefined'&&window.innerWidth>=700);});
+  const pick=t=>{setAsText(t);lsSet('mg_pwview_'+CONTRACTOR_SLUG,t?'text':'cards');};
+  const pre=e('pre',{className:'pw5-pre'},txt);
+  if(pwView!=='pay')return e('div',{className:'pw5-wrap'},pre);
+  const seg=e('div',{className:'pw5-seg',role:'group','aria-label':'Report view'},
+    e('button',{type:'button','aria-pressed':!asText,className:'pw5-segb'+(!asText?' on':''),onClick:()=>pick(false)},'Shed view'),
+    e('button',{type:'button','aria-pressed':asText,className:'pw5-segb'+(asText?' on':''),onClick:()=>pick(true)},'Office view'));
+  if(asText)return e('div',{className:'pw5-wrap'},seg,pre);
+  const v=payWeekView(jobs,period);const $=pw5Money;
+  const dn=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  const fd=d=>{if(!d)return'';const p=d.split('-').map(Number);const dt=new Date(p[0],p[1]-1,p[2]);return dn[dt.getDay()]+' '+String(p[2]).padStart(2,'0')+'/'+String(p[1]).padStart(2,'0');};
+  const tl=String(txt||'').split('\n');
+  const wl=tl.find(l=>l.indexOf('Workers: ')===0)||'';
+  const sheds=wl.indexOf('Sheds: ')>=0?wl.split('Sheds: ')[1]:'';
+  const checks=tl.filter(l=>l.charAt(0)==='✓'||l.charAt(0)==='✗');
+  const ri=tl.indexOf('STAFF ROLE TOTALS');const roleLines=[];
+  if(ri>=0)for(let i=ri+1;i<tl.length&&tl[i].indexOf('  ')===0;i++)roleLines.push(tl[i].trim());
+  const kv=(k,val)=>e('span',{key:k,className:'pw5-kv'},k,e('b',null,val));
+  const sp='Super ('+(SUPER_RATE*100).toFixed(0)+'%)';
+  const foot=(w)=>[kv('Gross',$(w.gross)),Math.abs(w.superable-w.gross)>0.005?kv('Superable',$(w.superable)):null,kv(sp,$(w.sup)),
+    w.tax>0?kv('Tax','-'+$(w.tax)):null,w.mess>0?kv('Mess','-'+$(w.mess)):null,w.sundries>0?kv('Sundries','-'+$(w.sundries)):null];
+  const card=w=>e('div',{key:w.id,className:'pw5-card'},
+    e('div',{className:'pw5-head'},
+      e('div',null,e('div',{className:'pw5-name'},w.name),e('div',{className:'pw5-role'},w.role)),
+      e('div',{className:'pw5-net'},e('div',{className:'pw5-netl'},'Net'),e('div',{className:'pw5-netv'},$(w.net)))),
+    w.lines.map((ln,i)=>e('div',{key:i,className:'pw5-line'},
+      e('div',{className:'pw5-lmeta'},[fd(ln.date),ln.shed].filter(Boolean).join(' · ')),
+      e('div',{className:'pw5-lrow'},e('span',null,ln.item+' @ $'+Number(ln.rate).toFixed(2)),e('span',{className:'pw5-amt'},$(ln.amount))))),
+    e('div',{className:'pw5-foot'},foot(w)));
+  const sh=v.workers.filter(w=>w.sh),st=v.workers.filter(w=>!w.sh);
+  return e('div',{className:'pw5-wrap'},seg,
+    !v.workers.length?e('div',{className:'pw5-empty'},'No pay activity in this period.'):e(React.Fragment,null,
+      e('div',{className:'pw5-card pw5-sum'},
+        e('div',{className:'pw5-head'},
+          e('div',null,e('div',{className:'pw5-name'},'Week totals'),e('div',{className:'pw5-role'},v.workers.length+' worker'+(v.workers.length===1?'':'s'))),
+          e('div',{className:'pw5-net'},e('div',{className:'pw5-netl'},'Net'),e('div',{className:'pw5-netv'},$(v.tot.net)))),
+        e('div',{className:'pw5-foot'},foot(v.tot)),
+        sheds&&e('div',{className:'pw5-note'},'Sheds: '+sheds),
+        roleLines.length>0&&e('div',{className:'pw5-note'},roleLines.join(' · ')),
+        checks.map((c,i)=>e('div',{key:i,className:c.charAt(0)==='✗'?'pw5-bad':'pw5-ok'},c))),
+      sh.length>0&&e('div',{className:'pw5-sec'},'Shearers & crutchers'),sh.map(card),
+      st.length>0&&e('div',{className:'pw5-sec'},'Shed staff'),st.map(card)));
+}
 function PayWeekSheet5({jobs,contractorName,onClose,initialView}){
   const [pwOffset,setPwOffset]=useState(0);
   const [pwCopied,setPwCopied]=useState(false);
@@ -9943,7 +10331,7 @@ function PayWeekSheet5({jobs,contractorName,onClose,initialView}){
           e('button',{onClick:function(){setPwOffset(function(o){return o-1;});},style:navBtn},'\u2039 Prev'),
           e('div',{style:{fontWeight:700,fontSize:13}},fmtPeriodLabel(period.start,period.end)+(pwOffset===0?' \u00b7 current':'')),
           e('button',{onClick:function(){setPwOffset(function(o){return o+1;});},disabled:pwOffset>=0,style:Object.assign({},navBtn,{opacity:pwOffset>=0?0.4:1})},'Next \u203a')),
-        e('pre',{style:{fontFamily:'var(--m)',fontSize:11.5,whiteSpace:'pre-wrap',wordWrap:'break-word',padding:'0 16px 96px',lineHeight:1.55}},txt),
+        e(PayWeekBody,{jobs:jobs,period:period,txt:txt,pwView:pwView}),
         e('div',{style:{position:'fixed',bottom:0,left:0,right:0,display:'flex',gap:8,padding:'12px 16px',background:'var(--card)',borderTop:'1px solid var(--border)'}},
           e('button',{onClick:function(){doCopy(txt,setPwCopied);},style:ftBtn},pwCopied?'\u2713 Copied':'Copy'),
           pwView==='pay'&&e('button',{onClick:function(){doCopy(generatePayWeekCSV(jobs,period),setPwCsv);},style:ftBtn},pwCsv?'\u2713 CSV copied':'Copy CSV'),
@@ -10120,6 +10508,7 @@ function HomeScreen5({jobs:allJobs,role,setRole,onJob,onNew,onDatabase,onSchedul
   const byStart=(a,b)=>String(a.startDate||'').localeCompare(String(b.startDate||''));
   const running=jobs.filter(j=>h5RunningToday(j,today)).sort(byStart);
   let todayLine='';let leadShed=null;
+  let todayTally=null; /* v5.0.9 - {sh,cr,crew} for the whole-contractor view while a shed is running today */
   if(crewMode){
     if(myId){
       const on=mine.filter(j=>(j.status==='Active'||j.status==='Dispatched')&&(jobInWindow(j,today,today)||((((j.runs||{})[today])||[]).length>0)));
@@ -10135,8 +10524,9 @@ function HomeScreen5({jobs:allJobs,role,setRole,onJob,onNew,onDatabase,onSchedul
     if(role==='admin'){const pp=resolvePayDay(allJobs);if(pp.fq==='weekly')payClause='pay week closes '+DAY_FULL[(pp.pd+6)%7];}
     if(running.length>0)parts.push(running.length+' shed'+(running.length===1?'':'s')+' running');
     else if(payClause&&!isEmpty)parts.push('No sheds running today');
-    if(sh>0)parts.push(sh.toLocaleString()+' shorn today');
-    if(cr>0)parts.push(cr.toLocaleString()+' crutched today');
+    /* v5.0.9 - the day's counts are tiles above the sentence, not words inside it. Crew out =
+       the crew of the sheds running today, each person once (the old banner's rule). */
+    if(running.length>0)todayTally={sh,cr,crew:new Set(running.flatMap(j=>j.crew||[])).size};
     if(payClause&&parts.length)parts.push(payClause);
     todayLine=parts.join(' · ');
   }
@@ -10172,7 +10562,12 @@ function HomeScreen5({jobs:allJobs,role,setRole,onJob,onNew,onDatabase,onSchedul
         e('button',{type:'button',className:'h5-link',style:{alignSelf:'flex-start',margin:'0 0 -8px -6px'},onClick:dismissMoved},'Got it')),
       todayLine&&e('div',{className:'h5-box','data-h5':'today'},
         e('div',{className:'h5-lbl'},'Today'),
-        e('div',{style:{fontSize:16,fontWeight:500}},todayLine)),
+        todayTally&&e('div',{className:'h5-tally','data-h5':'tally'},
+          [['sh','Shorn',todayTally.sh],['cr','Crutched',todayTally.cr],['crew','Crew out',todayTally.crew]].map(x=>
+            e('div',{key:x[0],className:'h5-tile','data-h5-tile':x[0]},
+              e('div',{className:'h5-tile-n'},x[2]>0?x[2].toLocaleString():'\u2014'),
+              e('div',{className:'h5-tile-l'},x[1])))),
+        e('div',{style:todayTally?{fontSize:14,fontWeight:500,color:H5.sec}:{fontSize:16,fontWeight:500}},todayLine)),
       role==='admin'&&e('button',{type:'button',className:'h5-primary',onClick:onNew},H5IC.plus(),'New job'),
       leadShed&&e('button',{type:'button',className:'h5-primary',style:{height:52},onClick:()=>onJob(leadShed.id)},"Open today's board"),
       showSearch&&e('div',{style:{display:'flex',flexDirection:'column',gap:8}},
@@ -10227,7 +10622,8 @@ function HomeScreen5({jobs:allJobs,role,setRole,onJob,onNew,onDatabase,onSchedul
     :curTab==='tallies'?page('My tallies',e(MyTallies,{myId:tallyId,me:tallyMe,jobs}))
     :curTab==='stats'?page('Stats',[
         row('season','Season stats','Head, runs and days by person, shed or month',()=>setSub('season')),
-        row('trends','Tally Trends','Head counts per worker over the last four pay periods',()=>setSub('trends'))])
+        row('trends','Tally Trends','Head counts per worker over the last four pay periods',()=>setSub('trends')),
+        row('cost','Cost per shed','Average cost per head for every farm, shearing and crutching apart',()=>setSub('cost'))])
     :curTab==='more'?page('More',sub==='broadcast'
       ?[e('button',{key:'bk',type:'button',className:'h5-link',style:{alignSelf:'flex-start',margin:'0 0 0 -6px'},onClick:()=>setSub(null)},'← More'),
         e('div',{key:'t',style:{fontSize:15,color:H5.sec}},'Which shed is the message about? It goes to that shed’s crew.'),
@@ -10252,6 +10648,7 @@ function HomeScreen5({jobs:allJobs,role,setRole,onJob,onNew,onDatabase,onSchedul
     curTab==='pay'&&e(PayWeekSheet5,{jobs,contractorName,onClose:()=>setTab('jobs')}),
     curTab==='stats'&&sub==='season'&&e(SeasonStats,{jobs:allJobs,onClose:()=>setSub(null)}),
     curTab==='stats'&&sub==='trends'&&e(PayWeekSheet5,{jobs,contractorName,initialView:'tallies',onClose:()=>setSub(null)}),
+    curTab==='stats'&&sub==='cost'&&e(CostPerShed,{onClose:()=>setSub(null)}),
     curTab==='more'&&bcJob&&e(BroadcastModal,{job:bcJob,onClose:()=>setBcJob(null),farmList,crewList,role})
   );
 }
@@ -12022,6 +12419,14 @@ function App(){
   const addFarm=async f=>{setFarmList(p=>{const n=[...p,f];syncLookups(n,CREW);return n;});await dbSaveFarm(f).catch(()=>{});};
   const addCrew=async c=>{if(!c.pin&&crewPinsEnabled())c.pin=genCrewPin(); /* v4.6.12 auto-assign; v4.6.48 skipped when the contractor has crew PINs off */
   setCrewList(p=>{const n=[...p,c];syncLookups(FARMS,n);return n;});await dbSaveCrew(c).catch(()=>{});};
+  /* v5.0.7 - save a change to an EXISTING crew record from New Job / Edit Job (the lead picker
+     gives a PIN). Same steps as My Database's handleSaveCrew: lookup, state, dbSaveCrew (which
+     queues the write when the phone is offline). */
+  const updCrew=c=>{
+    const i=CREW.findIndex(x=>x.id===c.id);if(i>=0)CREW.splice(i,1,c);
+    setCrewList(p=>{const n=p.map(x=>x.id===c.id?c:x);syncLookups(FARMS,n);return n;});
+    dbSaveCrew(c).catch(()=>{});
+  };
   const gfl=id=>farmList.find(f=>f.id===id);
   const gcl=id=>crewList.find(c=>c.id===id);
   const selJob=jobs.find(j=>j.id===selJobId);
@@ -12243,8 +12648,8 @@ function App(){
     showBroadcast&&selJob&&e(BroadcastModal,{job:selJob,onClose:()=>setShowBroadcast(false),farmList,crewList,role}),
     previewId&&selJob&&e(JobCardView,{job:selJob,crewId:previewId,onClose:()=>setPreviewId(null),gfl,gcl}),
     showDatabase&&e(DatabaseScreen,{farmList,crewList,addFarm,addCrew,setFarmList,setCrewList,onClose:()=>setShowDatabase(false)}),
-    showNew&&e('div',{style:{position:'fixed',inset:0,background:'var(--bg)',zIndex:200,overflowY:'auto',WebkitOverflowScrolling:'touch'}},e(NewJobModal,{onClose:()=>setShowNew(false),onCreate:doCreate,farmList,crewList,addFarm,addCrew,jobs})),
-    showEdit&&selJob&&e('div',{style:{position:'fixed',inset:0,background:'var(--bg)',zIndex:200,overflowY:'auto',WebkitOverflowScrolling:'touch'}},e(EditJobScreen,{job:selJob,onClose:()=>setShowEdit(false),onSave:async updated=>{setJobs(p=>p.map(j=>j.id===updated.id?updated:j));await dbSaveJob(updated).catch(()=>{});setShowEdit(false);},farmList,addFarm,crewList,addCrew})),
+    showNew&&e('div',{style:{position:'fixed',inset:0,background:'var(--bg)',zIndex:200,overflowY:'auto',WebkitOverflowScrolling:'touch'}},e(NewJobModal,{onClose:()=>setShowNew(false),onCreate:doCreate,farmList,crewList,addFarm,addCrew,jobs,updCrew})),
+    showEdit&&selJob&&e('div',{style:{position:'fixed',inset:0,background:'var(--bg)',zIndex:200,overflowY:'auto',WebkitOverflowScrolling:'touch'}},e(EditJobScreen,{updCrew,job:selJob,onClose:()=>setShowEdit(false),onSave:async updated=>{setJobs(p=>p.map(j=>j.id===updated.id?updated:j));await dbSaveJob(updated).catch(()=>{});setShowEdit(false);},farmList,addFarm,crewList,addCrew})),
     /* Job PIN gate */
     jobPinPending&&e('div',{className:'pin-modal'},
       e('div',{className:'pin-modal-box'},
