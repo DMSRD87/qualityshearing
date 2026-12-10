@@ -775,10 +775,11 @@ const LS_TALLY_QUEUE='mg_tally_queue_'+CONTRACTOR_SLUG; /* per-cell offline queu
 const LS_TALLY_DEAD='mg_tally_dead_'+CONTRACTOR_SLUG; /* v4.6.3g — quarantined cells (permanent rejection). Replayed once on boot in case the server-side blocker (e.g. missing kind constraint) was since fixed. */
 const LS_TALLY_META_QUEUE='mg_tally_meta_queue_'+CONTRACTOR_SLUG; /* v4.6.4 — offline/failed mob metadata (type/desc) updates to existing count cells; flushed alongside the tally queue. */
 const ROLE_TIMEOUT_HOURS=12; /* auto-reset after 12h inactivity */
-const APP_VERSION='v5.0.10';
+const APP_VERSION='v5.0.13';
 /* v4.6.73r (18 Nov 2026): HOME SCREEN KNOWS ALL MY RECORDS. Craig (Knights) is three crew records on one phone; 'My jobs' only matched the one his phone picked, so Deltroit was missing. My jobs and My tallies now count every record that shares my phone number (same rule as broadcasts since 72m). Chat identity, Viewed markers and pay unchanged. */
 /* v4.6.73q (16 Nov 2026): 'Also works as' is a one-line picker - rows only for people with a second role, '+ Add a second role' opens Who / Also as. No change to data, save or pay. */
 /* v4.6.73p (16 Nov 2026): ONE PERSON, SEVERAL ROLES ON A JOB. Jamie (CJ) shears and pens the same day. crewDetails[id].extraRoles (optional) + 'Also works as' in Edit Job. The board, shed grid, ganger pick, summary and the shed-runs pay loop read any of the person's roles; shed runs are paid as the person's shed role (primary when it is one, else the first extra). pieceIds unchanged in effect (counts already paid to whoever has them). Stand fee stays primary-role only. Without extraRoles nothing changes: replay harness 0 pay differences across every job in the database. */
+/* v5.0.13 (10 Dec 2026): PAY SUMMARY, travel, mess and sundries ONCE per person. A person with piecework AND a shed role is printed under SHEARERS and under SHED STAFF, and each section added their travel and deducted their mess and sundries, so all three were doubled in the job's Pay Summary (Woolaway: Shearer + Penner, 9 travel days counted as 18). The SHED STAFF section now leaves them to the SHEARERS section and says so. The same section, and calcPeriodStats (Est. Payroll), now pay a Shearer's extra-role shed runs as the shed role they hold, as Pay Week always has (the summary was using the wool handler default; the estimate left the runs out). payWeekJobData (Pay Week, CSV, Xero) was always right and is untouched. (5.0.11 and 5.0.12 = lead sign-off, test site only.) */
 /* v5.0.10 (7 Dec 2026): JOB COST CALCULATOR, answer B is a MARK-UP on cost again (Lachlan: cost plus 20% is what contractors use; call the box Mark-up %; the % at the end is the margin). B = cost x (1 + mark-up/100); rates.chargeMarkupPct, starts at 20, so 20 in shows a 16.7% margin. rates.chargeMarginPct (v5.0.8, test site only) is no longer read. Nothing here feeds pay. */
 /* v5.0.9 (6 Dec 2026): 5.0 home, TODAY IS A RUNNING TALLY. For Admin, the shared Lead PIN and View with no name picked, when a shed is running today the Today card shows three tiles (Shorn, Crutched, Crew out) above the sentence, which keeps the sheds count and the pay-week clause. A designated lead and crew keep their one sentence. Same figures as before; screen only. */
 /* v5.0.8 (6 Dec 2026): JOB COST CALCULATOR. (1) The settings can be typed freely: on-costs, mark-up and fee per head could not be emptied (the starting value sprang back as the last digit was deleted), so a phone could only change the last digit - mark-up stopped at 29, the fee at 1.99; there was never a limit. (2) Answer B is a profit MARGIN on the charge (cost / (1 - m)), not a mark-up on cost: 20 in shows 20.0% out. rates.chargeMarginPct; chargeMarkupPct is no longer read. (3) Answer C: enter the rate you charge per head (rates.chargeRateShear / chargeRateCrutch) and see the margin it leaves. Nothing here feeds pay. */
@@ -3304,9 +3305,9 @@ function calcPeriodStats(job,period){
   /* v4.6.57 — team loading was missing here entirely */
   shIds.forEach(id=>{totalEarn+=teamLoadingEarn(job,rates,id,shIds,inP);});
   // Shed staff
-  job.crew.filter(id=>{const r=getJobRole(job,id);return r&&r!=='Shearer'&&r!=='Crutcher'&&r!=='Cook';}).forEach(id=>{
+  shedIdsOf(job).forEach(id=>{ /* v5.0.13 - as payWeekJobData: anyone with a shed role among their roles (was primary role only, so a Shearer + Penner's runs were left out) */
     const ov=(rates.crewOverrides||{})[id];const c=gc(id);if(!c)return;
-    const role=getJobRole(job,id);
+    const role=shedRoleOf(job,id); /* v5.0.13 - the role their runs are paid as */
     const defR=role==='Wool Classer'?rates.classerPerRun:role==='Penner'?rates.pennerPerRun:role==='Presser'?rates.presserPerRun:rates.woolHandlerPerRun;
     /* v4.6.66 — through the one resolver, so a per-role override applies here
        too. With none set this is identical to ov||defR||80. */
@@ -3352,7 +3353,7 @@ function calcPeriodStats(job,period){
     else{Object.entries(job.shedTallies[id]||{}).forEach(([date,runs])=>{if(!inP(date)||skip(date))return;
       /* v4.6.68 — classer per fleece on a big day */
       totalEarn+=(role==='Wool Classer')?classerDayEarn(job,id,date,runs,rpr).earn:runs*rpr;});}
-    totalEarn+=travelEarn(id);
+    if(getJobRole(job,id)!=='Cook')totalEarn+=travelEarn(id); /* v5.0.13 - a cook gets no travel (payWeekJobData), also when they hold an extra shed role */
   });
   /* v4.6.19 — cook: per day, whichever is greater of day rate vs per head.
      No travel (a cook is not a travelling shed hand under this arrangement). */
@@ -3363,7 +3364,9 @@ function calcPeriodStats(job,period){
     });
   });
   // Shearer travel
-  shIds.forEach(id=>{totalEarn+=travelEarn(id);});
+  /* v5.0.13 - travel once per person: the shed loop above has already covered anyone who holds a
+     shed role (and has a crew record). A shed hand with sheep counted is in shIds too and got it twice. */
+  shIds.forEach(id=>{if(shedRoleOf(job,id)&&gc(id))return;totalEarn+=travelEarn(id);});
   /* v4.6.5 - stand fees (BYO) included so header Est. Payroll matches printed gross */
   if(job.evos==='BYO'&&(rates.standFeePerDay||0)>0){
     const sd={};
@@ -3667,14 +3670,18 @@ function generateSummary(job,period){
   const staffRoleTot={}; /* v4.6.11j - role-combined display totals, assembled from per-worker figures */
   shedIds.forEach(id=>{
     const c=gc(id);if(!c)return;
-    const role=getJobRole(job,id);
+    const role=shedRoleOf(job,id)||getJobRole(job,id); /* v5.0.13 - the role their runs are paid as (was the primary role: a Shearer + Penner was priced, and headed, as a Shearer here) */
     const ov=(rates.crewOverrides||{})[id];
     const defR=role==='Wool Classer'?rates.classerPerRun:role==='Penner'?rates.pennerPerRun:role==='Presser'?rates.presserPerRun:rates.woolHandlerPerRun;
     /* v4.6.66 — through the one resolver, so a per-role override applies here
        too. With none set this is identical to ov||defR||80. */
     const rpr=shedRunRate(job,id,role);
     const totalRuns=Object.entries(job.shedTallies[id]||{}).filter(([d])=>inP(d)).reduce((a,[,b])=>a+b,0);
-    const travel=trvl(id);let earn=0,earnLine='';
+    /* v5.0.13 - a person with piecework is already printed under SHEARERS, with their travel,
+       mess and sundries. Those belong to the person once per job, not once per section: adding
+       them here as well doubled travel in the totals and took mess and sundries off twice. */
+    const inPiece=shIds.indexOf(id)>=0;
+    const travel=inPiece?0:trvl(id);let earn=0,earnLine='';
     if(role==='Presser'){
       /* v4.6.3c: cpk mode pays kg × pressCpk; standard mode keeps threshold logic
          v4.6.3d.1b: iterate union of dates across shedTallies + baleTallies + baleWeights.
@@ -3784,12 +3791,16 @@ function generateSummary(job,period){
     if(travelMode(id)==='km')sBadges.push('km');
     const sBadgeStr=sBadges.length?' ['+sBadges.join(' \u00b7 ')+']':'';
     L.push('');L.push(c.name+' \u2014 '+role+sBadgeStr);L.push(earnLine);
-    const tl=travelLine(id);if(tl)L.push(tl);
+    const tl=inPiece?null:travelLine(id);if(tl)L.push(tl);
+    if(inPiece){ /* v5.0.13 - say where they went, so two sections for one person still read as one pay */
+      const once=[];if(travelDayCount(id)>0)once.push('Travel');if(messFor(id).amount>0)once.push('Mess');if(sundriesFor(id).amount>0)once.push('Sundries');
+      if(once.length)L.push('  '+once.join(', ')+': counted once, with their piecework above');
+    }
     L.push('  GROSS TOTAL: $'+gross.toFixed(2));
     if(earn>0.005){L.push('  Superable earnings: $'+earn.toFixed(2));L.push('  Super guarantee ('+(SUPER_RATE*100).toFixed(0)+'%): $'+(earn*SUPER_RATE).toFixed(2));}
     if(taxPct>0)L.push('  Tax withheld ('+taxPct+'%): -$'+taxAmt.toFixed(2));
     /* v4.6.3f — post-tax deductions */
-    const mz=messFor(id),sz=sundriesFor(id);
+    const mz=inPiece?{amount:0,lines:[]}:messFor(id),sz=inPiece?{amount:0,lines:[]}:sundriesFor(id); /* v5.0.13 - once, under SHEARERS */
     totalMess+=mz.amount;totalSundries+=sz.amount;
     mz.lines.forEach(l=>L.push(l));
     sz.lines.forEach(l=>L.push(l));
