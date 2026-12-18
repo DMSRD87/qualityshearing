@@ -775,10 +775,11 @@ const LS_TALLY_QUEUE='mg_tally_queue_'+CONTRACTOR_SLUG; /* per-cell offline queu
 const LS_TALLY_DEAD='mg_tally_dead_'+CONTRACTOR_SLUG; /* v4.6.3g — quarantined cells (permanent rejection). Replayed once on boot in case the server-side blocker (e.g. missing kind constraint) was since fixed. */
 const LS_TALLY_META_QUEUE='mg_tally_meta_queue_'+CONTRACTOR_SLUG; /* v4.6.4 — offline/failed mob metadata (type/desc) updates to existing count cells; flushed alongside the tally queue. */
 const ROLE_TIMEOUT_HOURS=12; /* auto-reset after 12h inactivity */
-const APP_VERSION='v5.0.13';
+const APP_VERSION='v5.0.14';
 /* v4.6.73r (18 Nov 2026): HOME SCREEN KNOWS ALL MY RECORDS. Craig (Knights) is three crew records on one phone; 'My jobs' only matched the one his phone picked, so Deltroit was missing. My jobs and My tallies now count every record that shares my phone number (same rule as broadcasts since 72m). Chat identity, Viewed markers and pay unchanged. */
 /* v4.6.73q (16 Nov 2026): 'Also works as' is a one-line picker - rows only for people with a second role, '+ Add a second role' opens Who / Also as. No change to data, save or pay. */
 /* v4.6.73p (16 Nov 2026): ONE PERSON, SEVERAL ROLES ON A JOB. Jamie (CJ) shears and pens the same day. crewDetails[id].extraRoles (optional) + 'Also works as' in Edit Job. The board, shed grid, ganger pick, summary and the shed-runs pay loop read any of the person's roles; shed runs are paid as the person's shed role (primary when it is one, else the first extra). pieceIds unchanged in effect (counts already paid to whoever has them). Stand fee stays primary-role only. Without extraRoles nothing changes: replay harness 0 pay differences across every job in the database. */
+/* v5.0.14 (18 Dec 2026): CREW HOME keeps a shed that is running past its planned days. "My jobs" listed a crew member's jobs by planned days only (start + days allocated, two days back to a week ahead), so an over-run shed dropped off every crew phone on the third day after its planned end while still being tallied (Woolaway GILL-0114; the job-card text still opened it). The list, and the crew's Today line, now also keep any job the home counts as running today (h5RunningToday: Active with a planned day or a run today, or a run in the last three days once the planned days are used up). Same line fixed on the old home. No pay, tally, save, SMS or Xero code touched. */
 /* v5.0.13 (10 Dec 2026): PAY SUMMARY, travel, mess and sundries ONCE per person. A person with piecework AND a shed role is printed under SHEARERS and under SHED STAFF, and each section added their travel and deducted their mess and sundries, so all three were doubled in the job's Pay Summary (Woolaway: Shearer + Penner, 9 travel days counted as 18). The SHED STAFF section now leaves them to the SHEARERS section and says so. The same section, and calcPeriodStats (Est. Payroll), now pay a Shearer's extra-role shed runs as the shed role they hold, as Pay Week always has (the summary was using the wool handler default; the estimate left the runs out). payWeekJobData (Pay Week, CSV, Xero) was always right and is untouched. (5.0.11 and 5.0.12 = lead sign-off, test site only.) */
 /* v5.0.10 (7 Dec 2026): JOB COST CALCULATOR, answer B is a MARK-UP on cost again (Lachlan: cost plus 20% is what contractors use; call the box Mark-up %; the % at the end is the margin). B = cost x (1 + mark-up/100); rates.chargeMarkupPct, starts at 20, so 20 in shows a 16.7% margin. rates.chargeMarginPct (v5.0.8, test site only) is no longer read. Nothing here feeds pay. */
 /* v5.0.9 (6 Dec 2026): 5.0 home, TODAY IS A RUNNING TALLY. For Admin, the shared Lead PIN and View with no name picked, when a shed is running today the Today card shows three tiles (Shorn, Crutched, Crew out) above the sentence, which keeps the sheds count and the pay-week clause. A designated lead and crew keep their one sentence. Same figures as before; screen only. */
@@ -9907,7 +9908,7 @@ function HomeScreen({jobs:allJobs,role,setRole,onJob,onNew,onDatabase,onSchedule
         const me=(CREW||[]).find(c=>c.id===myId);
         const from=addDays(localToday(),-2),to=addDays(localToday(),7);
         const myIds=myRecordIds(myId); /* v4.6.72r */
-        const mine=jobs.filter(j=>j.status!=='Draft'&&(j.crew||[]).some(id=>myIds.includes(id))&&jobInWindow(j,from,to))
+        const mine=jobs.filter(j=>j.status!=='Draft'&&(j.crew||[]).some(id=>myIds.includes(id))&&(jobInWindow(j,from,to)||h5RunningToday(j,localToday()))) /* v5.0.14 */
           .sort((a,b)=>String(a.startDate||'').localeCompare(String(b.startDate||'')));
         return e('div',null,
           e('div',{style:{display:'flex',alignItems:'center',justifyContent:'space-between',margin:'6px 0 2px'}},
@@ -10510,7 +10511,8 @@ function HomeScreen5({jobs:allJobs,role,setRole,onJob,onNew,onDatabase,onSchedul
   /* crew: own jobs, two days back and a week ahead, across all of this person's records (as HomeScreen) */
   const mine=(crewMode&&myId)?(function(){
     const from=addDays(today,-2),to=addDays(today,7);const ids=myRecordIds(myId);
-    return jobs.filter(j=>j.status!=='Draft'&&(j.crew||[]).some(id=>ids.includes(id))&&jobInWindow(j,from,to))
+    /* v5.0.14 - or running today: a shed past its planned days stays on the crew's board while it is being tallied */
+    return jobs.filter(j=>j.status!=='Draft'&&(j.crew||[]).some(id=>ids.includes(id))&&(jobInWindow(j,from,to)||h5RunningToday(j,today)))
       .sort((a,b)=>String(a.startDate||'').localeCompare(String(b.startDate||'')));
   })():[];
 
@@ -10522,7 +10524,7 @@ function HomeScreen5({jobs:allJobs,role,setRole,onJob,onNew,onDatabase,onSchedul
   let todayTally=null; /* v5.0.9 - {sh,cr,crew} for the whole-contractor view while a shed is running today */
   if(crewMode){
     if(myId){
-      const on=mine.filter(j=>(j.status==='Active'||j.status==='Dispatched')&&(jobInWindow(j,today,today)||((((j.runs||{})[today])||[]).length>0)));
+      const on=mine.filter(j=>(j.status==='Active'||j.status==='Dispatched')&&(jobInWindow(j,today,today)||((((j.runs||{})[today])||[]).length>0)||h5RunningToday(j,today))); /* v5.0.14 */
       todayLine=on.length?("You're on "+jobName(on[0])+dayBit(on[0])):'No shed today';
     }
   }else if(role==='shed_lead'&&_leadScope){
